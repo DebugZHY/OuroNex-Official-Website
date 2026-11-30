@@ -122,11 +122,16 @@ def function_body(source: str, name: str) -> str:
 class UnifiedBackgroundSourceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.source = HOME_JS.read_text(encoding="utf-8")
+        gateway = HOME_JS.read_text(encoding="utf-8")
+        pages = HOME_JS.parent / "pages" / "home"
+        cls.source = "\n".join(path.read_text(encoding="utf-8") for path in (
+            HOME_JS, pages / "availability.js", pages / "backgrounds.js", pages / "sections.js",
+            HOME_JS.parent / "shared" / "backgrounds.js",
+        ))
         cls.index = INDEX_HTML.read_text(encoding="utf-8")
         cls.init_body = function_body(cls.source, "init")
         cls.update_active_body = function_body(cls.source, "updateActive")
-        cls.exports = re.search(r"return Object\.freeze\(\{(.*?)\n  \}\);", cls.source, re.S)
+        cls.exports = re.search(r"export \{([^}]+)\}", gateway)
 
     # -- shared container --------------------------------------------------
 
@@ -254,7 +259,7 @@ class UnifiedBackgroundSourceTests(unittest.TestCase):
         block = self.exports.group(1)
         for name in HELPER_EXPORTS + NEW_EXPORTS:
             with self.subTest(export=name):
-                self.assertRegex(block, r"\b%s\s*:" % re.escape(name))
+                self.assertIn(name, {entry.strip() for entry in block.split(",")})
         self.assertIn("shouldIgnoreWheel", self.source)
         self.assertIn("shouldUseNativeScroll", self.source)
 
@@ -279,7 +284,7 @@ class UnifiedBackgroundSourceTests(unittest.TestCase):
             "COMING_SOON_SELECTOR",
             "DOMParser",
             "parseSvg",
-            "injectBackground",
+            "loadBackground",
             "initSectionMotion",
             "MOTION_ITEM_SELECTOR",
             "data-home-section",

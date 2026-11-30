@@ -1,0 +1,246 @@
+/* Bot status for the showcase.
+ *
+ * The colour sits on the lower-right corner of every sidebar avatar, and the same state is
+ * written in words under the Bot's name, so it is legible at a glance and to a screen reader.
+ * Both are keyed off the one attribute group-status.js writes from sidaGroupChat.status(id):
+ * the dot is drawn on the avatar box the bundle already renders, and the word arrived with
+ * that row — no node is inserted and nothing can feed back. Colours follow the app: idle
+ * neutral, working blue, done green, attention amber.
+ */
+
+.bt-side [data-bot-id] {--sc-dot: #8f99a6}
+.bt-side [data-bot-id][data-project-status="working"] {--sc-dot: var(--bt-accent, #4d6bfe)}
+.bt-side [data-bot-id][data-project-status="done"] {--sc-dot: var(--bt-green, #00c972)}
+.bt-side [data-bot-id][data-project-status="attention"] {--sc-dot: #e6ab12}
+.bt-side [data-room-status="idle"] {--sc-dot: #8f99a6}
+.bt-side [data-room-status="working"] {--sc-dot: var(--bt-accent, #4d6bfe)}
+.bt-side [data-room-status="done"] {--sc-dot: var(--bt-green, #00c972)}
+.bt-side [data-room-status] .bt-row-preview {display: none}
+
+/* One badge per avatar. The bundle wraps its mascot in an outer .bt-mark, so the dot is drawn
+   on that outer box only — never on both levels. */
+.bt-side [data-bot-id] > .bt-mark {position: relative; overflow: visible}
+.bt-side [data-bot-id] > .bt-mark::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  width: clamp(9px, calc(var(--bt-size, 36px) * .26), 13px);
+  height: clamp(9px, calc(var(--bt-size, 36px) * .26), 13px);
+  border-radius: 50%;
+  background: var(--sc-dot);
+  box-shadow: 0 0 0 2px var(--bt-sidebar, #fff);
+  pointer-events: none;
+  transition: background-color .2s ease;
+}
+
+/* The same state in words, on the line under the name. */
+.bt-side [data-status-label]::after {
+  content: attr(data-status-label);
+  display: block;
+  flex: 1 0 100%;
+  margin-top: 1px;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--sc-dot) 78%, var(--bt-ink));
+}
+.bt-side .bt-row:has([data-status-label]) {height: auto}
+.bt-side .bt-tile-name[data-status-label] {max-width: 100%; overflow: visible}
+
+.bt-side .bt-tile[data-bot-id="global-bot:sida"] {
+  box-sizing:border-box;
+  flex-direction:row;
+  justify-content:center;
+  gap:10px;
+  width:min(216px,100%);
+  padding:8px 10px;
+}
+.sc-main-caption {
+  display:grid;
+  grid-template-columns:auto auto;
+  align-items:center;
+  justify-content:start;
+  gap:2px 6px;
+  text-align:left;
+}
+.sc-main-caption[data-status-label]::after {grid-column:1 / -1;white-space:nowrap}
+
+/* The word already states the state, so the bundle's own dot, its alert mark and the message
+   preview would only repeat it; the star keeps the top-right corner, clear of our dot. */
+.bt-side .bt-row:has([data-status-label]) :is(.bt-badge-working, .bt-badge-alert),
+.bt-side .bt-row[data-bot-id] .bt-row-preview,
+.bt-side .bt-tile:has([data-status-label]) :is(.bt-badge-working, .bt-badge-alert) {display: none}
+.bt-mark > .bt-badge-main {
+  top: calc(var(--bt-size, 36px) * -.07);
+  bottom: auto;
+}
+
+
+/* Work in progress breathes slowly; still under reduced motion or quiet mode. */
+@media (prefers-reduced-motion: no-preference) {
+  .bt-side [data-bot-id][data-project-status="working"] > .bt-mark::after {
+    animation: sc-dot-breathe 2.6s ease-in-out infinite;
+  }
+  body[data-bt-motion="quiet"] .bt-side [data-bot-id][data-project-status="working"] > .bt-mark::after {
+    animation: none;
+  }
+}
+@keyframes sc-dot-breathe {
+  0%, 100% {box-shadow: 0 0 0 2px var(--bt-sidebar, #fff)}
+  55% {box-shadow: 0 0 0 2px var(--bt-sidebar, #fff), 0 0 0 5px color-mix(in srgb, var(--sc-dot) 26%, transparent)}
+}
+
+/* ---- group room activity card, first child of .dsb-composer-root -------- */
+
+/* .dsb-composer-root centres its children; the composer itself is capped at 992 px, so the
+ * card takes the composer's left edge by offsetting the same centring. */
+.dsb-composer-root > .sc-room-status {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  width: min(320px, 100%);
+  margin: 0 0 6px;
+  margin-left: max(0px, calc(50% - min(496px, 50%)));
+  padding: 5px 10px;
+  border: 1px solid var(--bt-line-2, rgba(20, 20, 20, .15));
+  border-radius: 12px;
+  background: var(--bt-card, #fff);
+  color: var(--bt-ink-2, rgba(20, 20, 20, .6));
+  font: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .06);
+}
+
+.dsb-composer-root > button.sc-room-status {cursor: pointer; text-align: left}
+.dsb-composer-root > button.sc-room-status:hover {border-color: var(--bt-accent, #3571d3)}
+.dsb-composer-root > button.sc-room-status:focus-visible {outline: 2px solid var(--bt-accent, #3571d3); outline-offset: 2px}
+
+.sc-room-status .sc-working-spinner {
+  box-sizing: border-box;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid color-mix(in srgb, var(--bt-green, #00c972) 26%, transparent);
+  border-top-color: var(--bt-green, #00c972);
+  border-radius: 50%;
+  animation: sc-working-spin .9s linear infinite;
+}
+@keyframes sc-working-spin {to {transform: rotate(1turn)}}
+@media (prefers-reduced-motion: reduce) {
+  .sc-room-status .sc-working-spinner {animation: none}
+}
+
+.sc-room-status .sc-workers {display: flex; align-items: center; flex: none}
+.sc-room-status .sc-workers > .bt-mark {
+  flex: none;
+  border-radius: 50%;
+  background: var(--bt-card, #fff);
+  box-shadow: 0 0 0 2px var(--bt-card, #fff);
+}
+.sc-room-status .sc-workers > .bt-mark + .bt-mark {margin-left: -7px}
+.sc-room-status .sc-workers svg {display: block; width: 100%; height: 100%}
+
+.sc-room-status .sc-room-count {
+  flex: none;
+  color: var(--bt-ink, #141414);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sc-room-status .sc-room-names {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- group room messages ------------------------------------------------- */
+
+.dsb-chat[data-showcase-bot-id="room:steel-review"] {--sc-author-size:40px}
+.dsb-chat .bt-group-msg {display:grid;grid-template-columns:var(--sc-author-size,60px) minmax(0,1fr);column-gap:10px;row-gap:3px;align-items:start}
+body .dsb-chat .dsb-flow .bt-group-msg[data-bot-id] > button.bt-lead {grid-column:1;grid-row:1 / span 2;visibility:visible;align-self:start;width:var(--sc-author-size,60px);height:var(--sc-author-size,60px)}
+.bt-group-msg > .bt-lead > .bt-mark {max-width:100%;max-height:100%}
+body .dsb-chat .dsb-flow .bt-group-msg[data-bot-id] > .bt-group-name {grid-column:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:0;line-height:18px;font-size:13px;font-weight:600}
+.dsb-chat .bt-group-msg .bt-bubble a[href^="https://bots.local/"]::before {content:'@';display:inline;position:static;width:auto;height:auto;margin:0;background:none;mask:none}
+.dsb-chat .bt-group-msg > .bt-astack {grid-column:2;min-width:0}
+.dsb-chat .dsb-flow .bt-bubble:not(:has(a[href^="#file-"],a[href^="#demo-"])) {
+  width: fit-content;
+  max-width: 100%;
+  text-wrap: wrap;
+}
+.dsb-chat .dsb-flow .bt-ububble {width:fit-content;max-width:min(60ch,86%);overflow-wrap:anywhere}
+.dsb-chat .dsb-flow .lc-card {width:min(100%,560px)}
+.sc-author-role,.sc-row-role {color:var(--bt-ink-2);font-size:11px;font-weight:400}
+.sc-row-role {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-room-status strong,.sc-room-status .sc-workers {flex:none}
+.sc-worker-names {flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-working-spinner {box-sizing:border-box;flex:0 0 14px;height:14px;border:2px solid var(--bt-line-2,#d5ded9);border-top-color:var(--bt-accent,#3571d3);border-radius:50%;animation:sc-working-spin .9s linear infinite}
+@keyframes sc-working-spin {to {transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce) {.sc-working-spinner {animation:none}}
+
+.sc-pending-attachment {display:inline-flex;align-items:center;gap:7px;border:1px solid currentColor;border-radius:8px;padding:4px 8px;font-size:12px;line-height:18px}
+.sc-pending-attachment {align-self:flex-start;margin:0 0 5px;background:var(--bt-card,#fff);color:var(--bt-ink-2)}
+.sc-pending-attachment::before {content:'PDF';font-weight:600;font-size:10px}
+.sc-user-uploads {display:flex;flex-wrap:wrap;gap:6px;max-width:100%;margin:6px 0}
+.sc-upload-chip {display:inline-flex;align-items:center;gap:7px;border:1px solid currentColor;border-radius:8px;padding:4px 8px;font-size:12px;line-height:18px;color:inherit;overflow-wrap:anywhere;cursor:default}
+.sc-upload-chip::before {content:attr(data-type);font-size:10px;font-weight:600}
+.bt-urow > .sc-user-uploads {align-self:flex-end;justify-content:flex-end;margin:0;color:var(--bt-ink)}
+.bt-urow > .sc-user-uploads .sc-upload-chip {background:var(--bt-card,#fff);border-color:var(--bt-line-2);text-decoration:none}
+
+.sc-from-room {gap:4px}
+.sc-from-room > .bt-urow {width:100%;margin:0}
+.sc-relay-head,.sc-room-origin {display:flex;align-items:center;gap:6px}
+.sc-relay-head {font-size:12px;color:var(--bt-ink-2)}
+.sc-room-origin {padding:0;border:0;background:none;color:var(--bt-ink);font:inherit;font-weight:600;cursor:pointer}
+.sc-from-room .bt-ububble:has(a[href^="#file-"]) {background:var(--bt-card,#fff);border:1px solid var(--bt-line-2);color:var(--bt-ink)}
+.sc-from-room .bt-ububble ul {list-style:none;margin:0;padding:0}
+/* Documentation passages and their official PDF targets. */
+.dsb-flow .sc-doc-answer {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:8px;
+}
+.sc-doc-answer {--sc-doc-secondary:#e9eef5;--sc-doc-secondary-ink:#1f242e}
+.sc-doc-answer a {color:inherit;text-decoration:none}
+.sc-doc-answer .sc-doc-number,.sc-doc-answer .sc-doc-clause {color:var(--sc-doc-secondary-ink)}
+.sc-doc-primary,.sc-doc-chips {display:flex;align-items:center;flex-wrap:wrap;gap:8px;max-width:100%}
+.sc-doc-primary > span,.sc-doc-evidence summary {font-size:12px;line-height:16px;color:var(--bt-ink-2);font-weight:500}
+.sc-doc-chips {gap:6px;padding-top:4px}
+.sc-doc-icon {width:14px;height:14px;flex:none}
+.sc-doc-answer .sc-doc-chip {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  max-width:100%;
+  box-sizing:border-box;
+  padding:4px 8px;
+  border:1px solid #91b5ef;
+  border-radius:8px;
+  background:#f5f9ff;
+  color:#174489;
+  font-size:12px;
+  line-height:18px;
+  font-weight:500;
+  overflow-wrap:anywhere;
+}
+.sc-doc-primary .sc-doc-chip {background:#e0edff;border-color:#79a4e7}
+.sc-doc-answer .sc-doc-chip:hover {background:#d3e6ff;border-color:#4379ca}
+.sc-doc-answer .sc-doc-marker {display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:16px;height:16px;border:1px solid #527fbd;border-radius:999px;padding:0 1px;margin-inline:1px;background:#dbeaff;color:#174489;vertical-align:super;font-size:12px;font-weight:600;line-height:1}
+.sc-doc-evidence {align-self:stretch;border:1px solid var(--bt-line-2);border-radius:12px;background:var(--bt-card);overflow:hidden}
+.sc-doc-evidence summary {display:flex;align-items:center;gap:8px;padding:0 12px;min-height:40px;cursor:pointer;list-style:none;font-weight:400}
+.sc-doc-evidence summary::-webkit-details-marker {display:none}.sc-doc-chevron {margin-left:auto;width:16px;height:16px}.sc-doc-evidence[open] .sc-doc-chevron {transform:rotate(180deg)}
+.sc-doc-answer .sc-doc-evidence ol {list-style:none;margin:0;padding:0}.sc-doc-evidence li,.sc-doc-evidence footer {border-top:1px solid var(--bt-line-2)}
+.sc-doc-row {display:flex;align-items:flex-start;gap:12px;padding:12px}.sc-doc-row b {font-weight:500}.sc-doc-row small {display:block;font-size:12px;line-height:16px;margin-top:4px;color:var(--bt-ink-2)}
+.sc-doc-number,.sc-doc-clause {background:var(--sc-doc-secondary,#f4f4f5)}.sc-doc-number {display:grid;place-items:center;flex:0 0 20px;height:20px;margin-top:4px;border-radius:50%;font-size:12px;font-weight:500}
+.sc-doc-clause,.sc-doc-page-tag {display:inline-block;padding:2px 8px;border:1px solid transparent;border-radius:6px;font-size:12px;line-height:18px}.sc-doc-page-tag {border-color:var(--bt-line-2)}
+.sc-doc-evidence footer {padding:8px 12px;color:var(--bt-ink-2);font-size:12px;line-height:16px}
+.sc-doc-answer .sc-doc-marker:hover {background:#c3dcff;border-color:#3766a8}
+.sc-doc-row:hover,.sc-doc-evidence summary:hover {background:var(--bt-hover)}
+.sc-doc-answer :is(a,summary):focus-visible {outline:2px solid var(--bt-accent);outline-offset:-2px}

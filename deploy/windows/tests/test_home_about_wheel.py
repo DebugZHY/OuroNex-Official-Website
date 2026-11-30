@@ -134,10 +134,11 @@ class HomeWheelSourceTests(unittest.TestCase):
         cls.source = HOME_JS.read_text(encoding="utf-8")
 
     def test_helper_is_exported_for_regression_harnesses(self):
-        self.assertIn("function shouldUseNativeScroll(", self.source)
+        metrics = (HOME_JS.parent / "pages" / "home" / "scene-metrics.js").read_text(encoding="utf-8")
+        self.assertIn("function shouldUseNativeScroll(", metrics)
         self.assertRegex(
             self.source,
-            r"shouldUseNativeScroll:\s*shouldUseNativeScroll",
+            r"export \{[^}]*\bshouldUseNativeScroll\b",
             "the pure helper must be exported on the public API object",
         )
 

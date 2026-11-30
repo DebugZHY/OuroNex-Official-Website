@@ -8,6 +8,7 @@ import math
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
+from uuid import UUID
 
 from django.core.exceptions import ImproperlyConfigured
 
@@ -18,10 +19,8 @@ REPO_ROOT = BASE_DIR.parent
 DEV_SECRET_KEY = 'django-insecure-ouronex-local-development-only-do-not-deploy'
 DEV_ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'testserver']
 VALIDATOR_NAMES = (
-    'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    'django.contrib.auth.password_validation.MinimumLengthValidator',
+    'accounts.password_policy.PasswordPolicyValidator',
     'django.contrib.auth.password_validation.CommonPasswordValidator',
-    'django.contrib.auth.password_validation.NumericPasswordValidator',
 )
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -29,6 +28,7 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'accounts.admin_access.AdminAccessMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -244,6 +244,38 @@ def build_config(environ=None):
 
 CONFIG = build_config()
 globals().update(CONFIG)
+
+EMAIL_HOST = _env_value(os.environ, 'OURONEX_SMTP_HOST', '')
+EMAIL_HOST_USER = _env_value(os.environ, 'OURONEX_SMTP_USER', '')
+EMAIL_HOST_PASSWORD = os.environ.get('OURONEX_SMTP_PASSWORD', '')
+DEFAULT_FROM_EMAIL = _env_value(os.environ, 'OURONEX_EMAIL_FROM', '')
+EMAIL_TIMEOUT = 10
+if EMAIL_HOST:
+    email_security = _env_value(os.environ, 'OURONEX_SMTP_SECURITY', 'starttls').lower()
+    if email_security not in ('starttls', 'ssl'):
+        raise ImproperlyConfigured('OURONEX_SMTP_SECURITY must be starttls or ssl.')
+    EMAIL_USE_TLS = email_security == 'starttls'
+    EMAIL_USE_SSL = email_security == 'ssl'
+    EMAIL_PORT = _positive_int(os.environ, 'OURONEX_SMTP_PORT', 465 if EMAIL_USE_SSL else 587)
+
+if CONFIG['DEBUG'] and (email_file_path := _env_value(os.environ, 'OURONEX_DEV_EMAIL_FILE_PATH')):
+    EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
+    EMAIL_FILE_PATH = email_file_path
+    DEFAULT_FROM_EMAIL = DEFAULT_FROM_EMAIL or 'no-reply@example.invalid'
+elif _env_value(os.environ, 'OURONEX_SMTP_AUTH') == 'microsoft-oauth':
+    EMAIL_BACKEND = 'backend.mail.MicrosoftOAuthEmailBackend'
+    try:
+        OURONEX_SMTP_TENANT_ID = str(UUID(_required(os.environ, 'OURONEX_SMTP_TENANT_ID')))
+        OURONEX_SMTP_CLIENT_ID = str(UUID(_required(os.environ, 'OURONEX_SMTP_CLIENT_ID')))
+    except ValueError:
+        raise ImproperlyConfigured('Microsoft SMTP OAuth tenant and client IDs must be UUIDs.') from None
+    OURONEX_SMTP_CLIENT_SECRET = _required(os.environ, 'OURONEX_SMTP_CLIENT_SECRET')
+    EMAIL_HOST_USER = _required(os.environ, 'OURONEX_SMTP_USER')
+    DEFAULT_FROM_EMAIL = _required(os.environ, 'OURONEX_EMAIL_FROM')
+    EMAIL_HOST = 'smtp.office365.com'
+    EMAIL_PORT = 587
+    EMAIL_USE_TLS = True
+    EMAIL_USE_SSL = False
 
 INSTALLED_APPS = [
     'django.contrib.admin',

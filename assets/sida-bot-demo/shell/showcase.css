@@ -1,0 +1,30 @@
+/* Static showcase: the rail keeps SIDA's hover fill and tooltips, but only Bot is live. */
+[data-project-rail] button{cursor:default}
+
+/* The desktop shell reserves this space for native window controls. */
+[data-bar-caption-space] {
+  display: flex;
+  align-self: stretch;
+  margin-inline-end: -.75rem;
+  color: var(--foreground, #252525);
+  user-select: none;
+}
+[data-bar-caption-space] > span {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+[data-bar-caption-space] > span::before,
+.caption-close::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 10px;
+  border-top: 1px solid currentColor;
+}
+[data-bar-caption-space] > .caption-maximize::before {
+  box-sizing: border-box;
+  height: 10px;
+  border: 1px solid currentColor;
+}
+.caption-close::before { transform: rotate(45deg); }
+.caption-close::after { transform: rotate(-45deg); }

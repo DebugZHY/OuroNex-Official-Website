@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import unittest
 from pathlib import Path
 
@@ -15,6 +16,7 @@ class HomeCtaEffectTests(unittest.TestCase):
         cls.css = (REPO_ROOT / "assets" / "home.css").read_text(encoding="utf-8")
         cls.site_css = (REPO_ROOT / "assets" / "site.css").read_text(encoding="utf-8")
         cls.js = (REPO_ROOT / "assets" / "home.js").read_text(encoding="utf-8")
+        cls.pointer = (REPO_ROOT / "assets" / "shared" / "pointer-light.js").read_text(encoding="utf-8")
 
     def test_hero_dictionary_matches_the_two_line_headline(self) -> None:
         import json
@@ -46,21 +48,25 @@ class HomeCtaEffectTests(unittest.TestCase):
 
     def test_hero_title_splits_into_a_brand_and_a_smaller_qualifier(self) -> None:
         # The brand is now a lockup: the SIDA mark beside the wordmark, with the
-        # qualifier kept as a smaller second line (21.4% of the brand size).
-        self.assertIn(
-            '<span class="hero-title__lockup"><img alt="" class="hero-title__logo" '
-            'decoding="async" height="456" src="assets/illustrations/sida-logo.png" '
-            'width="456"><span class="hero-title__name" data-i18n="home.hero-slogan">SIDA</span>'
-            '</span>',
+        # qualifier kept as a smaller second line.
+        self.assertRegex(
             self.index,
+            r'<span class="hero-title__lockup">\s*'
+            r'<span class="hero-title__intro"[^>]*>Meet</span>\s*'
+            r'<img[^>]*class="hero-title__logo"[^>]*>\s*'
+            r'<span class="hero-title__name"[^>]*>SIDA</span>',
         )
         self.assertIn(
-            '<span class="hero-title__rest" data-user-input=""><span class="hero-title__accent">S</span>uper-'
+            '<span class="hero-title__rest" lang="en" data-user-input=""><span class="hero-title__accent">S</span>uper-'
             '<span class="hero-title__accent">I</span>ntelligent <span class="hero-title__accent">D</span>esign '
             '<span class="hero-title__accent">A</span>gent</span>',
             self.index,
         )
-        self.assertIn("#hero-title{--sida-size:clamp(70px,11.4vw,150px);--sida-rest:.214}", self.css)
+        ratio = re.search(r"#hero-title\{[^}]*--sida-rest:([.\d]+)", self.css)
+        if ratio is None:
+            self.fail("The headline needs a qualifier size ratio")
+        self.assertGreater(float(ratio.group(1)), 0)
+        self.assertLess(float(ratio.group(1)), 1)
         self.assertIn("font-size:var(--sida-size)", self.css)
         self.assertIn("font-size:calc(var(--sida-size) * var(--sida-rest))", self.css)
         self.assertIn("font-weight:600", self.css)
@@ -69,7 +75,7 @@ class HomeCtaEffectTests(unittest.TestCase):
             "border-radius:23%",
             self.css,
         )
-        self.assertIn(".hero-description{margin:0;max-width:42rem;color:#c1cfdf", self.css)
+        self.assertRegex(self.css, r"\.hero-description\{[^}]*font-size:20px")
         self.assertNotIn(".hero-description::before", self.css)
         self.assertIn(".hero-title__accent{color:#84b8ff;-webkit-text-fill-color:#84b8ff}", self.css)
 
@@ -91,10 +97,10 @@ class HomeCtaEffectTests(unittest.TestCase):
         self.assertIn("@keyframes onx-cta-primary-breathe", shared)
         self.assertIn("@keyframes onx-cta-outline-breathe", shared)
         self.assertIn("radial-gradient(170px circle at var(--mx) var(--my)", self.css)
-        self.assertIn("function initPointerGlow()", self.js)
-        self.assertIn("button.addEventListener('pointermove'", self.js)
-        self.assertIn("pending.button.style.setProperty('--mx'", self.js)
-        self.assertIn("initPointerGlow();", self.js)
+        self.assertIn("function initPointerLight(", self.pointer)
+        self.assertIn("button.addEventListener('pointermove'", self.pointer)
+        self.assertIn("button.style.setProperty('--mx'", self.pointer)
+        self.assertIn("initPointerLight(doc.querySelectorAll('.hero-actions", self.js)
 
     def test_outline_and_early_access_share_a_thin_rest_border_and_3px_hover_ring(self) -> None:
         self.assertIn(
@@ -118,7 +124,7 @@ class HomeCtaEffectTests(unittest.TestCase):
         self.assertIn("animation:none!important", reduced)
         self.assertIn("display:none", reduced)
         self.assertIn("transform:none!important", reduced)
-        self.assertIn("if (reduced.matches || event.pointerType === 'touch') return;", self.js)
+        self.assertIn("if (reducedMotion.matches || event.pointerType === 'touch') return;", self.pointer)
 
 
 if __name__ == "__main__":

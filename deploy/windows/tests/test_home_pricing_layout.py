@@ -8,7 +8,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 HOME_CSS = REPO_ROOT / "assets" / "home.css"
-SITE_JS = REPO_ROOT / "assets" / "site.js"
+POINTER_JS = REPO_ROOT / "assets" / "shared" / "pointer-light.js"
 
 # The price section was scaled down from the 34/52/20px ramp to this one.
 BASE_TYPE = {"plan-description": "15px", "plan-currency": "15px", "plan-interval": "15px"}
@@ -137,8 +137,9 @@ class SubscribeGlowTests(unittest.TestCase):
         )
 
     def test_site_js_feeds_the_pointer_position(self) -> None:
-        script = SITE_JS.read_text(encoding="utf-8")
-        self.assertIn(".plan-mini .plan-action", script)
+        script = POINTER_JS.read_text(encoding="utf-8")
+        page = (REPO_ROOT / "assets" / "home.js").read_text(encoding="utf-8")
+        self.assertIn(".plan-mini .plan-action", page)
         self.assertIn("setProperty('--mx'", script)
         self.assertIn("setProperty('--my'", script)
 

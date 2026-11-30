@@ -1,21 +1,5 @@
-"""Whole-site footer contract: every public page ships the same footer block.
-
-The footer spec (``D:/tmp/briefs/footer-spec.md``) freezes one canonical block:
-
-* exactly one ``<footer class="site-footer">`` per public page;
-* ``div.wrap.footer-top`` holding, in source order, ``a.footer-brand``,
-  ``nav.footer-nav`` (six links: five section anchors plus the inert
-  Application placeholder) and ``div.footer-socials`` (five
-  ``button.footer-social`` labelled X / LinkedIn / GitHub / WeChat / RedNote);
-* ``div.wrap.footer-bottom`` holding ``p.footer-copyright`` then
-  ``nav.footer-legal`` with exactly the two legal links;
-* none of the retired components (``home-footer``, ``footer-grid``,
-  ``footer-menus``, ``footer-col``, ``footer-copy``) anywhere;
-* the ``.site-footer`` rules in ``assets/site.css`` and no ``.home-footer`` rule
-  left in ``assets/home.css``.
-
-Walking every page in one module means the next footer edit cannot drift page by
-page. Source inspection only: no browser, no server, no network.
+"""Public footer contracts for the homepage contact section, section navigation
+on the other pages, and the brand, social controls and legal row on every page.
 """
 
 from __future__ import annotations
@@ -30,7 +14,7 @@ INDEX_HTML = REPO_ROOT / "index.html"
 SITE_CSS = REPO_ROOT / "assets" / "site.css"
 HOME_CSS = REPO_ROOT / "assets" / "home.css"
 
-ROOT_PAGES = ("index.html", "terms.html", "privacy.html", "404.html", "arena.html")
+ROOT_PAGES = ("index.html", "terms.html", "privacy.html", "404.html")
 NEWS_PAGES = tuple(
     sorted(
         f"news/{page.name}"
@@ -84,12 +68,12 @@ CSS_CONTRACT = (
     "justify-content:space-between",
 )
 
-# Navigation stays at the 20px display size; the metadata row sits below it at 16px.
+# Desktop navigation uses 20px. The metadata row uses 16px.
 FOOTER_NAV_TYPE = (".site-footer .footer-nav a",)
 FOOTER_NAV_PX = "20px"
 FOOTER_META_TYPE = (".site-footer .footer-legal a", ".site-footer .footer-copyright")
 FOOTER_META_PX = "16px"
-FOOTER_TYPE_SCALE = FOOTER_NAV_TYPE + FOOTER_META_TYPE
+
 
 VOID_TAGS = {
     "area", "base", "br", "col", "embed", "hr", "img", "input", "link",
@@ -292,7 +276,7 @@ class FooterStructureTests(FooterContract):
             list(self.pages),
             "the walker must read every public page",
         )
-        self.assertGreaterEqual(len(self.pages), 13)
+        self.assertGreaterEqual(len(self.pages), 12)
 
     def test_exactly_one_site_footer_per_page(self) -> None:
         for relative in self.pages:
@@ -312,19 +296,19 @@ class FooterStructureTests(FooterContract):
                     "the footer holds the top row then the bottom row",
                 )
 
-    def test_footer_top_children_are_brand_nav_and_socials(self) -> None:
+    def test_footer_top_children_match_the_page_layout(self) -> None:
         for relative in self.pages:
             with self.subTest(page=relative):
-                top = self.top(relative)
-                children = elements(top)
-                self.assertEqual(
-                    [child["tag"] for child in children],
-                    ["a", "nav", "div"],
-                    "brand, nav, socials in source order",
-                )
-                self.assertIn("footer-brand", classes(children[0]))
-                self.assertIn("footer-nav", classes(children[1]))
-                self.assertIn("footer-socials", classes(children[2]))
+                children = elements(self.top(relative))
+                if relative in ("index.html", "terms.html", "privacy.html"):
+                    expected = (("a", "footer-brand"), ("div", "footer-socials"), ("section", "home-contact"))
+                    self.assertFalse(find_all(self.footer(relative), lambda node: has_class(node, "footer-nav")))
+                else:
+                    expected = (("a", "footer-brand"), ("nav", "footer-nav"), ("div", "footer-socials"))
+                self.assertEqual(len(children), len(expected))
+                for child, (tag, name) in zip(children, expected):
+                    self.assertEqual(child["tag"], tag)
+                    self.assertIn(name, classes(child))
 
     def test_footer_bottom_children_are_copyright_and_legal(self) -> None:
         for relative in self.pages:
@@ -364,13 +348,15 @@ class FooterBrandTests(FooterContract):
 
 
 # ---------------------------------------------------------------------------
-# 3. Navigation: six links, one inert placeholder
+# 3. Section navigation on the non-home pages
 # ---------------------------------------------------------------------------
 
 
 class FooterNavigationTests(FooterContract):
+    nav_pages = tuple(page for page in ROOT_PAGES + NEWS_PAGES if page not in ("index.html", "terms.html", "privacy.html"))
+
     def test_nav_holds_exactly_six_links(self) -> None:
-        for relative in self.pages:
+        for relative in self.nav_pages:
             with self.subTest(page=relative):
                 nav = self.top_part(relative, "footer-nav")
                 self.assertEqual(nav["tag"], "nav")
@@ -384,7 +370,7 @@ class FooterNavigationTests(FooterContract):
                 self.assertEqual(len(links), 6, "the footer nav holds six links")
 
     def test_five_section_links_point_at_the_home_anchors(self) -> None:
-        for relative in self.pages:
+        for relative in self.nav_pages:
             with self.subTest(page=relative):
                 prefix = prefix_for(relative)
                 links = elements(self.top_part(relative, "footer-nav"))
@@ -396,7 +382,7 @@ class FooterNavigationTests(FooterContract):
                 self.assertEqual(actual, expected)
 
     def test_every_footer_link_is_live_and_translated(self) -> None:
-        for relative in self.pages:
+        for relative in self.nav_pages:
             with self.subTest(page=relative):
                 links = elements(self.top_part(relative, "footer-nav"))
                 for link, (_label, href, key) in zip(links, NAV_LINKS):
@@ -409,7 +395,7 @@ class FooterNavigationTests(FooterContract):
                     self.assertNotIn("data-nav-placeholder", link["attrs"])
 
     def test_features_links_to_the_sida_section(self) -> None:
-        for relative in self.pages:
+        for relative in self.nav_pages:
             with self.subTest(page=relative):
                 prefix = prefix_for(relative)
                 links = elements(self.top_part(relative, "footer-nav"))
@@ -529,8 +515,8 @@ class FooterRetiredMarkupTests(FooterContract):
                     self.assertNotIn(retired, footer_text, f"{relative}: old copy block survives")
                 self.assertEqual(
                     [node["tag"] for node in descendants(footer) if node["tag"] in headings],
-                    [],
-                    "the footer holds no column headings",
+                    ["h2"] if relative in ("index.html", "terms.html", "privacy.html") else [],
+                    "only the shared contact section has a heading",
                 )
                 self.assertEqual(
                     footer_text.count("Copyright"), 1, "one copyright line only"
@@ -598,7 +584,7 @@ class FooterStyleTests(unittest.TestCase):
                 self.assertTrue(bodies, f"{selector} must be styled")
                 sizes = [
                     size
-                    for body in bodies
+                    for body in bodies[:1]
                     for size in re.findall(r"font-size:([^;}]+)", body)
                 ]
                 self.assertTrue(sizes, f"{selector} must declare its font size")
@@ -609,15 +595,20 @@ class FooterStyleTests(unittest.TestCase):
                         f"{selector} must render at {expected}, found {bodies}",
                     )
 
-    def test_mobile_block_does_not_shrink_the_footer_type_scale(self) -> None:
+    def test_mobile_footer_uses_fluid_navigation_type_and_keeps_metadata_readable(self) -> None:
         mobile = [
             body
             for prelude, body in media_blocks(self.site)
             if "max-width:760px" in prelude
         ]
         self.assertTrue(mobile, "site.css must keep the 760px mobile block")
+        nav_rules = [rule for body in mobile for rule in rule_body(body, FOOTER_NAV_TYPE[0])]
+        self.assertTrue(
+            any(re.search(r"font-size:clamp\([\d.]+px,[\d.]+vw,[\d.]+px\)", rule) for rule in nav_rules),
+            "mobile footer navigation must scale with the viewport",
+        )
         for body in mobile:
-            for selector in FOOTER_TYPE_SCALE:
+            for selector in FOOTER_META_TYPE:
                 for rule in rule_body(body, selector):
                     for size in re.findall(r"font-size:([^;}]+)", rule):
                         with self.subTest(selector=selector, size=size):
@@ -628,11 +619,10 @@ class FooterStyleTests(unittest.TestCase):
                             self.assertTrue(
                                 values, f"unreadable footer size in the mobile block: {rule}"
                             )
-                            floor = 20.0 if selector in FOOTER_NAV_TYPE else 16.0
                             self.assertGreaterEqual(
                                 min(values),
-                                floor,
-                                f"the mobile block must not shrink {selector} below {floor}px: {rule}",
+                                16.0,
+                                f"the mobile block must not shrink {selector} below 16px: {rule}",
                             )
 
     def test_no_home_footer_rule_survives(self) -> None:

@@ -1,0 +1,208 @@
+{
+ "files": [
+  {
+   "path": "orderdesk/pricing.py",
+   "firstLine": 34,
+   "before": [
+    "class PriceRules:",
+    "    \"\"\"Base prices per SKU, read from the ops-maintained CSV.\"\"\"",
+    "",
+    "    def __init__(self, rows=None, path=None):",
+    "        self._rows = rows",
+    "        self._path = path",
+    "",
+    "    def _parse(self):",
+    "        if self._rows is not None:",
+    "            return {r[\"sku\"]: float(r[\"base_price\"]) for r in self._rows}",
+    "        with open(self._path, newline=\"\", encoding=\"utf-8\") as fh:",
+    "            return {r[\"sku\"]: float(r[\"base_price\"]) for r in csv.DictReader(fh)}",
+    "",
+    "    def base_price(self, sku):",
+    "        \"\"\"Current base price for a SKU; the catalogue default when unknown.\"\"\"",
+    "        prices = self._parse()",
+    "        if sku in prices:",
+    "            return prices[sku]",
+    "        return DEFAULT_BASE_PRICE"
+   ],
+   "after": [
+    "class PriceRules:",
+    "    \"\"\"Base prices per SKU, read from the ops-maintained CSV.\"\"\"",
+    "",
+    "    def __init__(self, rows=None, path=None):",
+    "        if rows is not None:",
+    "            self._prices = {r[\"sku\"]: float(r[\"base_price\"]) for r in rows}",
+    "        else:",
+    "            with open(path, newline=\"\", encoding=\"utf-8\") as fh:",
+    "                self._prices = {r[\"sku\"]: float(r[\"base_price\"])",
+    "                                for r in csv.DictReader(fh)}",
+    "",
+    "    def base_price(self, sku):",
+    "        \"\"\"Base price for a SKU; the catalogue default when unknown.\"\"\"",
+    "        price = self._prices.get(sku)",
+    "        if price is not None:",
+    "            return price",
+    "        return DEFAULT_BASE_PRICE"
+   ],
+   "edits": [
+    {
+     "at": 4,
+     "remove": 8,
+     "insert": [
+      "        if rows is not None:",
+      "            self._prices = {r[\"sku\"]: float(r[\"base_price\"]) for r in rows}",
+      "        else:",
+      "            with open(path, newline=\"\", encoding=\"utf-8\") as fh:",
+      "                self._prices = {r[\"sku\"]: float(r[\"base_price\"])",
+      "                                for r in csv.DictReader(fh)}"
+     ]
+    },
+    {
+     "at": 14,
+     "remove": 4,
+     "insert": [
+      "        \"\"\"Base price for a SKU; the catalogue default when unknown.\"\"\"",
+      "        price = self._prices.get(sku)",
+      "        if price is not None:",
+      "            return price"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "orderdesk/customers.py",
+   "firstLine": 19,
+   "before": [
+    "    def __init__(self, rows=None, path=None):",
+    "        self._customers = []",
+    "        if rows is not None:",
+    "            self._customers = [self._from_row(r) for r in rows]",
+    "        elif path is not None:",
+    "            with open(path, newline=\"\", encoding=\"utf-8\") as fh:",
+    "                for row in csv.DictReader(fh):",
+    "                    self._customers.append(self._from_row(row))",
+    "",
+    "    @staticmethod",
+    "    def _from_row(row):",
+    "        if isinstance(row, Customer):",
+    "            return row",
+    "        tier = (row.get(\"tier\") or DEFAULT_TIER).strip().lower()",
+    "        return Customer(row[\"customer_id\"].strip(), row[\"name\"].strip(),",
+    "                        row[\"region\"].strip(), tier)",
+    "",
+    "    def __len__(self):",
+    "        return len(self._customers)",
+    "",
+    "    def __iter__(self):",
+    "        return iter(self._customers)",
+    "",
+    "    def lookup(self, customer_id):",
+    "        \"\"\"Return the contractual record for an id, or None.\"\"\"",
+    "        for customer in self._customers:",
+    "            if customer.customer_id == customer_id:",
+    "                return customer",
+    "        return None"
+   ],
+   "after": [
+    "    def __init__(self, rows=None, path=None):",
+    "        self._customers = []",
+    "        self._by_id = {}",
+    "        if rows is not None:",
+    "            for r in rows:",
+    "                customer = self._from_row(r)",
+    "                self._customers.append(customer)",
+    "                self._by_id.setdefault(customer.customer_id, customer)",
+    "        elif path is not None:",
+    "            with open(path, newline=\"\", encoding=\"utf-8\") as fh:",
+    "                for row in csv.DictReader(fh):",
+    "                    customer = self._from_row(row)",
+    "                    self._customers.append(customer)",
+    "                    self._by_id.setdefault(customer.customer_id, customer)",
+    "",
+    "    @staticmethod",
+    "    def _from_row(row):",
+    "        if isinstance(row, Customer):",
+    "            return row",
+    "        tier = (row.get(\"tier\") or DEFAULT_TIER).strip().lower()",
+    "        return Customer(row[\"customer_id\"].strip(), row[\"name\"].strip(),",
+    "                        row[\"region\"].strip(), tier)",
+    "",
+    "    def __len__(self):",
+    "        return len(self._customers)",
+    "",
+    "    def __iter__(self):",
+    "        return iter(self._customers)",
+    "",
+    "    def lookup(self, customer_id):",
+    "        \"\"\"Return the contractual record for an id, or None.",
+    "",
+    "        The index is built once at load with the first occurrence of each",
+    "        id, so file order still decides which row is contractual.",
+    "        \"\"\"",
+    "        return self._by_id.get(customer_id)"
+   ],
+   "edits": [
+    {
+     "at": 2,
+     "remove": 0,
+     "insert": [
+      "        self._by_id = {}"
+     ]
+    },
+    {
+     "at": 3,
+     "remove": 1,
+     "insert": [
+      "            for r in rows:",
+      "                customer = self._from_row(r)",
+      "                self._customers.append(customer)",
+      "                self._by_id.setdefault(customer.customer_id, customer)"
+     ]
+    },
+    {
+     "at": 7,
+     "remove": 1,
+     "insert": [
+      "                    customer = self._from_row(row)",
+      "                    self._customers.append(customer)",
+      "                    self._by_id.setdefault(customer.customer_id, customer)"
+     ]
+    },
+    {
+     "at": 24,
+     "remove": 5,
+     "insert": [
+      "        \"\"\"Return the contractual record for an id, or None.",
+      "",
+      "        The index is built once at load with the first occurrence of each",
+      "        id, so file order still decides which row is contractual.",
+      "        \"\"\"",
+      "        return self._by_id.get(customer_id)"
+     ]
+    }
+   ]
+  }
+ ],
+ "terminal": [
+  {
+   "command": "python -m pytest -q",
+   "output": [
+    "...................",
+    "19 passed in 0.20s"
+   ]
+  },
+  {
+   "command": "python bench.py --rows 50000",
+   "output": [
+    "before  median 44.55 s",
+    "after   median 0.13 s   343x faster"
+   ]
+  },
+  {
+   "command": "sha256sum export-before.csv export-after.csv",
+   "output": [
+    "5b311788edee…  export-before.csv",
+    "5b311788edee…  export-after.csv   identical"
+   ]
+  }
+ ]
+}

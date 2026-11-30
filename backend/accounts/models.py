@@ -40,6 +40,29 @@ class Profile(models.Model):
         return f'/profile/avatar/?v={version}'
 
 
+class EarlyAccessRequest(models.Model):
+    class MailStatus(models.TextChoices):
+        LEGACY = 'legacy', 'Notification not requested'
+        PENDING = 'pending', 'Pending'
+        SENDING = 'sending', 'Sending'
+        ACCEPTED = 'accepted', 'Accepted by mail backend'
+        FAILED = 'failed', 'Send failed'
+
+    name = models.CharField(max_length=200)
+    email = models.EmailField()
+    organisation = models.CharField(max_length=255, blank=True)
+    phone = models.CharField(max_length=64, blank=True)
+    role = models.CharField(max_length=128, blank=True)
+    team = models.CharField(max_length=128, blank=True)
+    notes = models.TextField(max_length=5000, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    mail_status = models.CharField(max_length=12, choices=MailStatus.choices, default=MailStatus.LEGACY)
+    mail_attempt_at = models.DateTimeField(null=True, blank=True)
+
+    def __str__(self):
+        return self.name
+
+
 class Plan(models.Model):
     PLAN_CHOICES = [
         ('free', 'Free'),
@@ -155,3 +178,17 @@ class AuthToken(models.Model):
         token.last_used_at = now
         token.save(update_fields=['last_used_at'])
         return token
+
+
+class PasswordResetCode(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    digest = models.CharField(max_length=64)
+    issued_at = models.DateTimeField()
+    attempts = models.PositiveSmallIntegerField(default=0)
+
+
+class RegistrationEmailCode(models.Model):
+    email = models.EmailField(unique=True)
+    digest = models.CharField(max_length=64)
+    issued_at = models.DateTimeField()
+    attempts = models.PositiveSmallIntegerField(default=0)

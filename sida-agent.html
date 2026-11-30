@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#faf9f5" />
+    <meta
+      name="description"
+      content="Meet SIDA, a general-purpose AI agent for engineering teams. Start in Chat or Bot, coordinate people’s work through tasks, workflows and experts, and keep the deliverables in Files."
+    />
+    <title>SIDA — Agent for Engineering | OuroNex</title>
+    <link rel="icon" href="assets/ouronex-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/sida-agent/page.css" />
+    <link rel="stylesheet" href="assets/sida-agent/stage.css" />
+    <link rel="stylesheet" href="assets/sida-agent/workspace.css" />
+    <script defer src="assets/sida-agent/copy.js"></script>
+    <script defer src="assets/sida-agent/stage.js"></script>
+    <script defer src="assets/sida-agent/workspace.js"></script>
+    <script defer src="assets/sida-agent/page.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="a-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" /></symbol>
+        <symbol id="a-diag" viewBox="0 0 24 24"><path d="M5 19 18 6M7 6h11v11" /></symbol>
+        <symbol id="a-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></symbol>
+        <symbol id="a-play" viewBox="0 0 24 24">
+          <path d="M8 5.5 18.5 12 8 18.5z" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="a-pause" viewBox="0 0 24 24"><path d="M8.5 6v12m7-12v12" stroke-width="2.8" /></symbol>
+        <symbol id="a-replay" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" /></symbol>
+        <symbol id="a-chat" viewBox="0 0 24 24">
+          <path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
+          <path d="M7 9h9m-9 4h6" />
+        </symbol>
+        <symbol id="a-bot" viewBox="0 0 24 24">
+          <rect x="3.5" y="7" width="17" height="13" rx="4" />
+          <path d="M12 7V3m-1 0h2m-6 9h1m7 0h1m-7 4h6" />
+        </symbol>
+        <symbol id="a-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8.5 13h7m-7 4h5" /></symbol>
+        <symbol id="a-table" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M3 9h18m-18 5h18m-11-5v11" />
+        </symbol>
+        <symbol id="a-flow" viewBox="0 0 24 24">
+          <circle cx="5" cy="6" r="2" />
+          <circle cx="18" cy="12" r="2" />
+          <circle cx="5" cy="18" r="2" />
+          <path d="M7 6h2a4 4 0 0 1 4 4v2h3m-9 6h2a4 4 0 0 0 4-4v-2" />
+        </symbol>
+        <symbol id="a-source" viewBox="0 0 24 24"><path d="M5 4h13v16H5zM8 8h7m-7 4h6m-6 4h3" /></symbol>
+        <symbol id="a-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3" /></symbol>
+        <symbol id="a-close" viewBox="0 0 24 24"><path d="m5.5 5.5 13 13m0-13-13 13" /></symbol>
+        <symbol id="a-language" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <ellipse cx="12" cy="12" rx="4" ry="9" />
+          <path d="M3 12h18" />
+        </symbol>
+        <symbol id="a-case" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zm0 0v9l9 5 9-5V8m-9 5v9" /></symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#main" data-t="skip">跳到正文</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="index.html" data-site aria-label="OuroNex"
+          ><img src="assets/ouronex-mark.svg" width="42" height="21" alt="" /><span>OuroNex</span></a
+        >
+        <nav class="main-nav" data-a="nav" aria-label="本页导航">
+          <a href="#agent" data-t="navAgent">认识 SIDA</a><a href="#architecture" data-t="navArch">产品架构</a
+          ><a href="#uses" data-t="navUse">应用场景</a>
+        </nav>
+        <div class="nav-actions">
+          <details class="language" id="language">
+            <summary data-a="lang" aria-label="选择语言">
+              <svg class="icon"><use href="#a-language" /></svg><span id="locale-name">简中</span
+              ><svg class="icon chevron"><use href="#a-chevron" /></svg>
+            </summary>
+            <div class="menu language-menu" role="group" aria-label="Language / 语言">
+              <button type="button" data-lang="zh-CN" lang="zh-Hans" aria-pressed="true">简体中文</button
+              ><button type="button" data-lang="zh-TW" lang="zh-Hant" aria-pressed="false">繁體中文</button
+              ><button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+            </div>
+          </details>
+          <a href="early-access.html" data-site class="nav-cta"
+            ><span data-t="accessShort">申请体验</span><svg class="icon"><use href="#a-diag" /></svg
+          ></a>
+          <details class="mobile-menu">
+            <summary data-a="nav" aria-label="本页导航"><i></i><i></i></summary>
+            <nav class="menu">
+              <a href="#agent" data-t="navAgent">认识 SIDA</a
+              ><a href="#architecture" data-t="navArch">产品架构</a><a href="#uses" data-t="navUse">应用场景</a
+              ><a href="early-access.html" data-site data-t="accessShort">申请体验</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="opening" id="agent" aria-labelledby="headline">
+        <div class="wrap landing">
+          <div class="intro">
+            <div class="signature">
+              <span class="brand-signal" aria-hidden="true"><i></i><i></i><i></i></span
+              ><span lang="en">Agent for Engineering</span>
+            </div>
+            <h1 id="headline">
+              <span data-t="titleStart">交代一件事，</span
+              ><span class="headline-end"><em>SIDA</em><span data-t="titleEnd"> 接着做。</span></span>
+            </h1>
+            <p class="intro-body" data-t="intro">
+              SIDA 是为工程团队打造的通用 AI Agent。在 Chat 开个新对话，或让有长期记忆的 Bot
+              接上次的工作。两者都能拆任务、调工具、交付文件。
+            </p>
+            <div class="hero-links">
+              <a class="btn primary" id="watch" href="#story"
+                ><span class="play-disc"
+                  ><svg class="icon"><use href="#a-play" /></svg></span
+                ><span data-t="watch">看 SIDA 接手</span></a
+              ><a class="sub-link" href="#architecture"
+                ><span data-t="explore">探索工作台</span><svg class="icon"><use href="#a-arrow" /></svg
+              ></a>
+            </div>
+          </div>
+          <figure class="studio" id="story" aria-labelledby="studio-title" tabindex="-1">
+            <div class="studio-header">
+              <span class="studio-name" id="studio-title"
+                ><i class="live-dot" aria-hidden="true"></i
+                ><span data-t="playbackKind">工作方式演示</span></span
+              >
+              <div class="mode-picker" role="group" data-a="modePicker" aria-label="选择叙事入口">
+                <button type="button" data-mode="chat" aria-pressed="true">
+                  <svg class="icon"><use href="#a-chat" /></svg>Chat</button
+                ><button type="button" data-mode="bot" aria-pressed="false">
+                  <svg class="icon"><use href="#a-bot" /></svg>Bot
+                </button>
+              </div>
+            </div>
+            <div class="stage-art" id="stage-art" aria-hidden="true">
+              <img
+                src="assets/illustrations/sida-transparent.png"
+                width="365"
+                height="443"
+                class="fallback-mascot"
+                alt=""
+              />
+            </div>
+            <figcaption class="story-caption">
+              <div class="speaker" id="speaker">你 → Chat</div>
+              <div class="dialogue">
+                <strong id="line">“把这几份反馈整理成一页简报，再列出跟进项。”</strong>
+                <p id="cue">开一个会话，就能把材料和目标交给 SIDA。</p>
+              </div>
+              <button class="open-result" type="button" id="open-result" hidden data-a="seeFiles">
+                <svg class="icon"><use href="#a-file" /></svg><span data-t="seeFiles">看交付</span>
+              </button>
+            </figcaption>
+            <div class="controls">
+              <div class="chapters" role="group" data-a="chapters" aria-label="叙事章节">
+                <button type="button" data-chapter="0" aria-pressed="true">
+                  <i></i><span data-t="ch0">开口</span></button
+                ><button type="button" data-chapter="1" aria-pressed="false">
+                  <i></i><span data-t="ch1">分工</span></button
+                ><button type="button" data-chapter="2" aria-pressed="false">
+                  <i></i><span data-t="ch2">协作</span></button
+                ><button type="button" data-chapter="3" aria-pressed="false">
+                  <i></i><span data-t="ch3">交付</span>
+                </button>
+              </div>
+              <button id="play" class="transport" type="button" aria-label="播放演示">
+                <svg class="icon"><use href="#a-play" /></svg>
+              </button>
+            </div>
+          </figure>
+        </div>
+      </section>
+      <nav class="map-band" aria-labelledby="map-title">
+        <div class="wrap band-inner">
+          <p id="map-title" data-t="mapTitle">SIDA 的工作台</p>
+          <a href="#architecture" data-jump="chat"
+            ><span data-t="g0">从哪开始</span><b>Chat <i>·</i> Bot</b></a
+          ><a href="#architecture" data-jump="tasks"
+            ><span data-t="g1">怎样组织工作</span><b>Tasks <i>·</i> Workflows <i>·</i> Experts</b></a
+          ><a href="#architecture" data-jump="market"
+            ><span data-t="g2">用什么，产出什么</span><b>Market <i>·</i> Files</b></a
+          >
+        </div>
+      </nav>
+      <section class="architecture wrap" id="architecture" aria-labelledby="arch-title">
+        <header class="section-head">
+          <div>
+            <p class="section-key" lang="en">SIDA Workspace</p>
+            <h2 id="arch-title" data-t="archTitle">一次对话，怎样变成一项工作？</h2>
+          </div>
+          <p data-t="archBody">从 Chat 或 Bot 都能开始。点一个模块，试试它在同一件事里负责哪一步。</p>
+        </header>
+        <div id="workbench">
+          <div class="arch-fallback">
+            <p>Chat · Bot</p>
+            <p>Tasks · Workflows · Experts</p>
+            <p>Market · Files</p>
+          </div>
+        </div>
+        <div class="desktop-link">
+          <span data-t="projectNote">项目把会话、任务与文件归在一起，也可以先聊、稍后再归档。</span
+          ><a href="workflow-stages/sida-demo.html" id="real-ui" target="_blank" rel="noopener"
+            ><span data-t="realUi">打开工作台界面（英文）</span><svg class="icon"><use href="#a-diag" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="uses" id="uses" aria-labelledby="uses-title">
+        <div class="wrap">
+          <header class="section-head">
+            <div>
+              <p class="section-key" data-t="usesKey">应用场景</p>
+              <h2 id="uses-title" data-t="usesTitle">换件事，仍是同一个 Agent。</h2>
+            </div>
+            <p data-t="usesBody">目标决定要用的工具和专家。看看同一种交接方式，怎样得到不同的成果。</p>
+          </header>
+          <div class="use-layout">
+            <div class="case-picker" role="group" data-a="casePicker" aria-label="选择应用场景">
+              <button type="button" data-case="feedback" aria-pressed="true">
+                <svg class="icon"><use href="#a-chat" /></svg><span data-t="feedback">整理客户反馈</span
+                ><svg class="icon case-arrow"><use href="#a-arrow" /></svg>
+              </button>
+              <button type="button" data-case="meeting" aria-pressed="false">
+                <svg class="icon"><use href="#a-flow" /></svg><span data-t="meeting">准备交接会议</span
+                ><svg class="icon case-arrow"><use href="#a-arrow" /></svg>
+              </button>
+              <button type="button" data-case="engineering" aria-pressed="false">
+                <svg class="icon"><use href="#a-case" /></svg><span data-t="engineering">复核结构设计</span
+                ><svg class="icon case-arrow"><use href="#a-arrow" /></svg>
+              </button>
+            </div>
+            <article class="case-sheet" id="case-sheet" aria-labelledby="case-title">
+              <div class="case-main">
+                <span class="case-meta" id="case-meta">Chat / Files</span>
+                <h3 id="case-title">让零散意见变成一页简报</h3>
+                <p id="case-summary">先找出大家反复提到的问题，再为每项跟进工作留下负责人和依据。</p>
+                <a class="case-action" id="case-action" href="#files-feedback"
+                  ><span id="case-link-text">打开样例文件</span><svg class="icon"><use href="#a-arrow" /></svg
+                ></a>
+              </div>
+              <div class="case-object" aria-hidden="true">
+                <div class="file-object">
+                  <div class="file-top">
+                    <svg class="icon"><use href="#a-file" /></svg><span id="object-ext">MD</span>
+                  </div>
+                  <b id="object-name">brief.md</b>
+                  <div id="object-summary">反馈简报</div>
+                  <div class="paper-lines"><i></i><i></i><i></i></div>
+                </div>
+                <img
+                  class="engineering-plate"
+                  src="assets/sida-showcase/frame.png"
+                  width="1024"
+                  height="432"
+                  loading="lazy"
+                  alt=""
+                  hidden
+                />
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="closing">
+        <div class="wrap closing-inner">
+          <div>
+            <p class="section-key" lang="en">OuroNex / SIDA</p>
+            <h2 data-t="closeTitle">下一件事，你想交给 SIDA 吗？</h2>
+          </div>
+          <a class="btn bright" href="early-access.html" data-site
+            ><span data-t="access">申请抢先体验</span><svg class="icon"><use href="#a-diag" /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="index.html" data-site aria-label="OuroNex"
+          ><img src="assets/ouronex-mark.svg" width="34" height="17" alt="" /><span>OuroNex</span></a
+        >
+        <nav>
+          <a href="#plan" id="plan-link" data-t="planLink">改版说明</a
+          ><a href="privacy.html" data-site data-t="privacy">隐私</a
+          ><a href="terms.html" data-site data-t="terms">条款</a>
+        </nav>
+      </div>
+    </footer>
+    <dialog id="files-dialog" aria-labelledby="files-title">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">Files</span>
+          <h2 id="files-title" data-t="sampleTitle">这次委托的文件</h2>
+        </div>
+        <button type="button" class="icon-button" data-close data-a="close" aria-label="关闭">
+          <svg class="icon"><use href="#a-close" /></svg>
+        </button>
+      </div>
+      <div class="file-tabs" role="group" data-a="fileNav" aria-label="选择文件内容">
+        <button type="button" data-file="brief" aria-pressed="true" data-t="fileBrief">交付正文</button
+        ><button type="button" data-file="actions" aria-pressed="false" data-t="fileActions">跟进清单</button
+        ><button type="button" data-file="source" aria-pressed="false" data-t="fileSource">输入材料</button>
+      </div>
+      <div class="reader" id="reader"></div>
+      <div class="modal-foot">
+        <span data-t="fileNotice">演示样例 · 可下载</span
+        ><button class="btn ink" type="button" id="download">
+          <svg class="icon"><use href="#a-download" /></svg><span data-t="download">下载当前文件</span>
+        </button>
+      </div>
+    </dialog>
+    <dialog id="plan-dialog" lang="zh-Hans" aria-labelledby="plan-title">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">OuroNex / SIDA</span>
+          <h2 id="plan-title">首页改版说明</h2>
+        </div>
+        <button type="button" class="icon-button" data-close data-a="close" aria-label="关闭">
+          <svg class="icon"><use href="#a-close" /></svg>
+        </button>
+      </div>
+      <div class="plan-body">
+        <h3>首页要回答的问题</h3>
+        <p>
+          工程团队可以把哪些工作交给 SIDA？访客先认识能接任务的
+          Agent，然后看见它怎样组织工作，最后再选择想深入的应用。首页标题采用「交代一件事，SIDA
+          接着做」，副标题写清「为工程团队打造的通用 AI Agent」。
+        </p>
+        <p>现首页一开始便让访客面对已经打开的项目、面板和工作记录。第一次来的人很难判断谁发起了委托、眼下在做什么、怎样知道事情做完了。新版把这三条线索放到同一个故事里。完整桌面界面从工作台下方单独进入。</p>
+        <h3>开场用两种入口讲同一个目标</h3>
+        <ol>
+          <li>
+            <b>0–6 秒，开口。</b> 访客选择 Chat 或 Bot。Chat 接新委托，Bot
+            带着此前保存的约定接续工作。切换入口可以重看另一种开头，两种入口都能把任务做完。
+          </li>
+          <li>
+            <b>6–12 秒，分工。</b> 反馈摘要和跟进表各有负责人、各有写入范围。Tasks
+            的认领机制在两个会话要改同一个文件时指出冲突。在工作台里可以亲自选择按序执行，或停止原任务、释放文件并交给另一个会话。
+          </li>
+          <li>
+            <b>12–19 秒，协作。</b> 工作流串起核对、成文、归档三个阶段。需要判断的阶段加载 Expert
+            的知识、技能和工具，也可以用脚本完成确定性操作。Market 提供可选能力。
+          </li>
+          <li>
+            <b>19–25 秒，交付。</b> 两份文件进入
+            Files。访客能打开正文、追溯输入、下载清单。下次带着新反馈回来，可以从 Bot 继续。
+          </li>
+        </ol>
+        <h3>用可操作的工作台理解七个模块</h3>
+        <p>
+          第一层放并列的 Chat、Bot。第二层放组织工作用的 Tasks、Workflows、Experts。第三层放
+          Market、Files，分别解释「能力从哪来」和「输入、交付物放在哪」。每个模块只展示一项可试的操作。项目提供归属与索引，访客进入对话不设建项门槛。
+        </p>
+        <h3>工程案例在访客理解产品以后出现</h3>
+        <p>
+          应用区依次给出客户反馈、会议交接、结构复核三种委托。选择工程场景才展示钢框架，沿用上一版独立详情页。工程用来说明同一个
+          Agent 可以调用专业软件、交付可复核成果。
+        </p>
+        <h3>验收看访客能否复述与操作</h3>
+        <p>
+          建议先找 8 位首次访问者。看完首屏 5 秒后，至少 6 位能说出这是什么产品、从哪里开始。看完开场后，至少 6
+          位能说明 Bot
+          怎样续接工作，并独立找到一份交付物和它的来源。用「哪一步让你以为它只是聊天或建模工具？」定位下一轮改动。这些是待测目标。
+        </p>
+        <p>
+          把页面接入官网时，先替换首屏展示窗和功能入口，把完整工作台留作按需打开的深度体验。下一步接入应用案例与现有抢先体验表单。用手机、键盘和系统的减少动态效果模式各走一遍，逐项核对简报结论、跟进项和原始材料。
+        </p>
+        <p>本地演示使用预设材料。正式发布前，用同一份反馈跑一遍可发布版本，复核 Bot 跨会话记忆、任务冲突处置、模板复用与导出文件。参考 AionUi 每段只演示一个动作的节奏，以及 OpenBot 用角色交接解释分工的做法。<a href="https://www.aionui.com/en" target="_blank" rel="noopener">AionUi</a> · <a href="https://openbot.run/" target="_blank" rel="noopener">OpenBot</a></p>
+      </div>
+    </dialog>
+  </body>
+</html>

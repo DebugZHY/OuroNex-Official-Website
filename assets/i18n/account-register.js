@@ -55,9 +55,9 @@ window.OuroNexI18n = Object.assign(window.OuroNexI18n || {}, {
     "zh-CN": "登录",
     "zh-TW": "登入"
   },
-  "account-register.answer.a16a4e": {
-    "en": "Answer",
-    "zh-CN": "答案",
-    "zh-TW": "答案"
+  "account-register.resend-code": {
+    "en": "Resend code",
+    "zh-CN": "重新发送",
+    "zh-TW": "重新傳送"
   }
 });

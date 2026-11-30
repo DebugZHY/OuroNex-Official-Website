@@ -1,9 +1,89 @@
 // Generated from assets/i18n/dynamic.json. Edit the JSON, then run python scripts/i18n_compile.py.
 window.OuroNexI18n = Object.assign(window.OuroNexI18n || {}, {
-  "dynamic.message.username-password-required": {
-    "en": "Username and password are required.",
-    "zh-CN": "请输入用户名和密码。",
-    "zh-TW": "請輸入用戶名和密碼。"
+  "dynamic.message.reset-code-sent": {
+    "en": "If this email can be used for recovery, a verification code will be sent.",
+    "zh-CN": "如果此邮箱可用于找回密码，验证码将发送到该邮箱。",
+    "zh-TW": "如果此電郵可用於找回密碼，驗證碼將傳送到該電郵。"
+  },
+  "dynamic.message.reset-email-unavailable": {
+    "en": "Password reset email is temporarily unavailable.",
+    "zh-CN": "暂时无法发送密码重置邮件。",
+    "zh-TW": "暫時無法傳送密碼重設電郵。"
+  },
+  "dynamic.message.reset-email-invalid": {
+    "en": "Enter a valid email address.",
+    "zh-CN": "请输入有效的邮箱地址。",
+    "zh-TW": "請輸入有效的電郵地址。"
+  },
+  "dynamic.message.reset-code-invalid": {
+    "en": "The code is invalid or expired. Request a new code if needed.",
+    "zh-CN": "验证码不正确或已过期，请按需重新获取。",
+    "zh-TW": "驗證碼不正確或已過期，請按需重新取得。"
+  },
+  "dynamic.password.check-failed": {
+    "en": "Could not check the password. Try again.",
+    "zh-CN": "暂时无法检查密码，请重试。",
+    "zh-TW": "暫時無法檢查密碼，請重試。"
+  },
+  "dynamic.password.requirements": {
+    "en": "New password requirements",
+    "zh-CN": "新密码要求",
+    "zh-TW": "新密碼要求"
+  },
+  "dynamic.password.length": {
+    "en": "Use 12 to 128 characters.",
+    "zh-CN": "长度为 12–128 个字符。",
+    "zh-TW": "長度為 12–128 個字元。"
+  },
+  "dynamic.password.case": {
+    "en": "At least one uppercase (A–Z) and one lowercase letter (a–z).",
+    "zh-CN": "至少包含一个大写字母（A–Z）和一个小写字母（a–z）。",
+    "zh-TW": "至少包含一個大寫字母（A–Z）和一個小寫字母（a–z）。"
+  },
+  "dynamic.password.digit": {
+    "en": "At least one digit (0–9).",
+    "zh-CN": "至少包含一个数字（0–9）。",
+    "zh-TW": "至少包含一個數字（0–9）。"
+  },
+  "dynamic.password.symbol": {
+    "en": "At least one ASCII symbol, e.g. !, @, # or %.",
+    "zh-CN": "至少包含一个半角标点，例如 !、@、# 或 %。",
+    "zh-TW": "至少包含一個半形標點，例如 !、@、# 或 %。"
+  },
+  "dynamic.password.identifier": {
+    "en": "Exclude your username and email prefix (before @) if 4+ characters, ignoring case.",
+    "zh-CN": "用户名和邮箱前缀（@ 前）达到 4 个字符时，不得包含其中任一完整值，不区分大小写。",
+    "zh-TW": "用戶名和電郵前綴（@ 前）達到 4 個字元時，不得包含其中任一完整值，不區分大小寫。"
+  },
+  "dynamic.password.blocklist": {
+    "en": "Must pass the common-password blocklist check.",
+    "zh-CN": "不得使用常见密码黑名单中的密码。",
+    "zh-TW": "不得使用常見密碼黑名單中的密碼。"
+  },
+  "dynamic.password.blocklisted": {
+    "en": "This password is too common.",
+    "zh-CN": "此密码在常见密码黑名单中。",
+    "zh-TW": "此密碼在常見密碼黑名單中。"
+  },
+  "dynamic.message.reset-complete": {
+    "en": "Password reset. You can now log in.",
+    "zh-CN": "密码已重置，可以使用新密码登录。",
+    "zh-TW": "密碼已重設，可以使用新密碼登入。"
+  },
+  "dynamic.message.registration-fields-required": {
+    "en": "Username, email, password and confirmation are required.",
+    "zh-CN": "请填写用户名、邮箱、密码和确认密码。",
+    "zh-TW": "請填寫用戶名、電郵地址、密碼和確認密碼。"
+  },
+  "dynamic.message.registration-code-sent": {
+    "en": "If this email can be used to register, a verification code will be sent.",
+    "zh-CN": "如果此邮箱可用于注册，你将收到验证码。",
+    "zh-TW": "如果此電郵地址可用於註冊，你將收到驗證碼。"
+  },
+  "dynamic.message.registration-mail-unavailable": {
+    "en": "Registration email is temporarily unavailable.",
+    "zh-CN": "注册验证码邮件暂时无法发送。",
+    "zh-TW": "註冊驗證碼電郵暫時無法傳送。"
   },
   "dynamic.message.passwords-do-not-match": {
     "en": "Passwords do not match.",
@@ -29,6 +109,26 @@ window.OuroNexI18n = Object.assign(window.OuroNexI18n || {}, {
     "en": "Invalid username or password.",
     "zh-CN": "用户名或密码不正确。",
     "zh-TW": "用戶名或密碼不正確。"
+  },
+  "dynamic.message.web-login-account-not-found": {
+    "en": "No account found. Check your sign-in details or try your username.",
+    "zh-CN": "未找到账号。请核对登录信息，或改用用户名登录。",
+    "zh-TW": "找不到帳號。請核對登入資料，或改用用戶名登入。"
+  },
+  "dynamic.message.web-login-wrong-password": {
+    "en": "The password is incorrect.",
+    "zh-CN": "密码不正确。",
+    "zh-TW": "密碼不正確。"
+  },
+  "dynamic.message.web-login-account-unavailable": {
+    "en": "This account is unavailable for password login.",
+    "zh-CN": "此账号暂无法使用密码登录。",
+    "zh-TW": "此帳號暫無法使用密碼登入。"
+  },
+  "dynamic.message.login-consent-required": {
+    "en": "Accept the Terms of Service and Privacy Policy to log in.",
+    "zh-CN": "请先同意服务条款和隐私政策再登录。",
+    "zh-TW": "請先同意服務條款和隱私政策再登入。"
   },
   "dynamic.message.username-updated": {
     "en": "Username updated.",

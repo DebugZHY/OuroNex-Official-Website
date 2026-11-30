@@ -789,7 +789,7 @@ class HeroActionsTest(CssAssertions):
     def test_actions_use_fixed_download_heights(self) -> None:
         rules = find_rules(HOME_CSS, self.PRIMARY)
         heights = [rule["height"] for rule in rules if "height" in rule]
-        self.assertEqual(heights, ["60px", "56px"], heights)
+        self.assertEqual(heights, ["60px", "48px"], heights)
         for rule in rules:
             if "height" in rule:
                 self.assertEqual(rule.get("min-height"), "0", rule)

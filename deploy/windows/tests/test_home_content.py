@@ -710,10 +710,11 @@ class AboutRetiredTeamTests(AboutFixtures):
                 self.assertNotIn(source, self.index, f"{source} is still referenced")
                 self.assertFalse((REPO_ROOT / source).exists(), f"{source} must be deleted")
 
-    def test_footer_is_untouched(self):
-        self.assertIsNotNone(self.footer, ".site-footer must stay inside #about")
-        self.assertEqual(self.footer["attrs"].get("class"), "site-footer")
-        self.assertTrue(find_by_class(self.footer, "footer-nav"), "the footer navigation must stay")
+    def test_about_contains_the_home_contact_footer(self):
+        if self.footer is None:
+            self.fail(".site-footer must stay inside #about")
+        self.assertEqual(len(find_by_class(self.footer, "home-contact")), 1)
+        self.assertFalse(find_by_class(self.footer, "footer-nav"))
         self.assertTrue(find_by_class(self.footer, "footer-socials"), "the footer socials must stay")
         self.assertTrue(find_by_class(self.footer, "footer-legal"), "the legal links must stay")
 

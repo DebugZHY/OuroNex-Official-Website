@@ -40,8 +40,10 @@ STYLES = {
         "/assets/token-usage.css",
     ),
 }
+FONT_PRELOAD = "/assets/shared/font-preload.js"
 SCRIPTS = {
     "profile.html": (
+        FONT_PRELOAD,
         "/assets/i18n/shared.js",
         "/assets/i18n/dynamic.js",
         "/assets/i18n/account-dashboard.js",
@@ -49,6 +51,7 @@ SCRIPTS = {
         "/assets/i18n.js",
     ),
     "security.html": (
+        FONT_PRELOAD,
         "/assets/i18n/shared.js",
         "/assets/i18n/dynamic.js",
         "/assets/i18n/account-dashboard.js",
@@ -56,6 +59,7 @@ SCRIPTS = {
         "/assets/i18n.js",
     ),
     "token_usage.html": (
+        FONT_PRELOAD,
         "/assets/i18n/shared.js",
         "/assets/i18n/dynamic.js",
         "/assets/i18n/account-dashboard.js",

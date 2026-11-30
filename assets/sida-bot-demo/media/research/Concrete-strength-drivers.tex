@@ -1,0 +1,196 @@
+% Concrete-strength-drivers.tex
+% Reproducible analysis paper. Compile: xelatex (x2) with fig-a..fig-d.pdf,
+% numbers.tex and tables.tex (all in figures.zip) in the same folder.
+% Every numeric value in the text comes from numbers.tex/tables.tex, which are
+% generated from work/results.json by work/make_tex.py.
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,margin=22mm,columnsep=7mm]{geometry}
+\usepackage{newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{url}
+\urlstyle{same}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{microtype}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\parskip}{0pt}
+\title{What drives concrete compressive strength?\\
+A reproducible analysis of \Nrows{} laboratory mixes}
+\author{SIDA Research Scientist}
+\date{27 November 2026}
+\input{numbers.tex}
+
+\begin{document}
+\twocolumn[{%
+  \maketitle
+  \begin{abstract}
+We re-analyse the public Yeh concrete compressive-strength dataset
+(\Nrows{} laboratory mixes, eight mix variables and age) to identify which
+variables drive strength, how accurately strength can be predicted, and how
+well the classic Abrams water-to-cement law describes the data. Gradient-boosted
+trees predict strength with ten-fold cross-validated RMSE \GBcv{}~MPa
+($R^2=\GBcvR{}$), ahead of random forests (RMSE \RFcv{}~MPa) and linear
+regression (\LRcv{}~MPa). Permutation importance ranks age (\PIAge), cement
+(\PICem) and water (\PIWat) as the dominant drivers. On the \Nabrams{}
+twenty-eight-day mixes, the Abrams fit $f_c=A/B^{\,w/c}$ yields $A=\AbramsA$~MPa,
+$B=\AbramsB$ and $R^2=\AbramsR$: the law reproduces the mean downward trend but
+explains under half the variance, whereas replacing cement by the total binder
+raises $R^2$ to \AbramsWBR. All code, data references and results are released
+for exact reproduction.
+\end{abstract}
+\vspace{4mm}
+}]
+
+\section{Introduction}
+Concrete compressive strength governs structural design, and a century of
+practice links it to the water-to-cement ratio: Abrams' water--cement ratio
+rule states that strength falls as the ratio rises \cite{abrams1918}. Modern
+regression methods promise both accurate prediction from mix variables and a
+quantified ranking of the variables that matter. Yeh's neural-network study
+\cite{yeh1998} originated the dataset re-analysed here and reported that age
+and ingredients predict strength well.
+
+This paper is a transparent, reproducible re-analysis of that public benchmark,
+not a claim of new engineering knowledge. Its purpose is a fully inspectable
+chain from raw data to every table and figure, addressing three questions:
+(1)~which mix variables drive strength, (2)~how well can strength be predicted
+from those variables alone, and (3)~does the data agree with Abrams' law?
+
+\section{Data and methods}
+\textbf{Data.} We use the Concrete Compressive Strength dataset
+\cite{ucimlrepo}, distributed by the UCI Machine Learning Repository (dataset
+id~165) under a CC~BY~4.0 licence. The dataset contains \Nrows{} laboratory mixes with
+eight mix variables---cement, blast-furnace slag, fly ash, water,
+superplasticizer, coarse and fine aggregate contents---plus age and measured
+cylinder strength (\StrMin{}--\StrMax{}~MPa over ages \AgeMin{}--\AgeMax{}
+days; \Nabrams{} mixes are tested at 28 days). We derive the water-to-cement
+ratio $w/c$ and the water-to-binder ratio $w/b$, with binder $=$ cement $+$ slag $+$ fly ash.
+
+\textbf{Models.} Three regressors are compared: multiple linear regression;
+a random forest \cite{breiman2001} (400 trees, minimum leaf size 2); and a
+stochastic gradient boosting machine \cite{friedman2001} (500 trees, learning
+rate 0.05, depth 3, subsample 0.8). All experiments use one fixed seed (42).
+Performance is the mean $\pm$ standard deviation over ten-fold cross-validation
+(RMSE, MAE, $R^2$), with a held-out split of \Ntrain{}/\Ntest{} mixes for the
+final plots. Variable rankings come from permutation importance on the held-out
+split (20 repeats), and effect shapes from partial dependence: for age, the
+model's partial dependence \cite{sklearn} over a 40-point grid; for $w/b$, each
+mixture's water is reset in turn so that its $w/b$ follows a common grid while
+its binder and all other variables stay fixed.
+
+\textbf{Abrams' law.} On the twenty-eight-day subset we fit
+$f_c=A/B^{\,w/c}$ by log-linear least squares, and the same functional form
+with $w/b$ for comparison.
+
+\section{Results}
+Table~\ref{tab:cv} reports cross-validation and held-out scores. Gradient
+boosting is the most accurate model: cross-validated RMSE \GBcv{}~MPa with
+$R^2=\GBcvR{}$, and held-out RMSE \TestRMSE{}~MPa, MAE \TestMAE{}~MPa,
+$R^2=\TestR$ (Fig.~\ref{fig:pred}). Linear regression is far behind
+(RMSE \LRcv{}~MPa), confirming that strength is a strongly non-linear function
+of the mix variables \cite{yeh1998}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig-a}
+\caption{Twenty-eight-day strength against water-to-cement ratio for the
+\Nabrams{} mixes, with the fitted Abrams curve $f_c=\AbramsA/\AbramsB^{\,w/c}$.}
+\label{fig:abrams}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig-b}
+\caption{Held-out predictions of the \BestName{} model against measured
+strength (\Ntest{} mixes, RMSE \TestRMSE{}~MPa).}
+\label{fig:pred}
+\end{figure}
+
+Permutation importance (Fig.~\ref{fig:perm}) identifies three dominant drivers:
+age (\PIAge), cement content (\PICem) and water content (\PIWat), followed by
+slag (\PISlag); the two aggregate variables contribute little. Univariate
+correlations are modest (cement \CorCem, water \CorWat, age \CorAge,
+superplasticizer \CorSP), so the models profit from interactions rather than
+any single linear effect.
+
+The partial-dependence curves (Fig.~\ref{fig:pdp}) show strength rising with
+age from about \AgeLo{}~MPa at 3~days to \AgeHi{}~MPa at one year, saturating
+after roughly 90~days, and falling monotonically as $w/b$ rises from about
+\WBHi{}~MPa to \WBLo{}~MPa across the observed range.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig-c}
+\caption{Permutation importance of the \BestName{} model on the held-out split
+(mean decrease in $R^2$ over 20 repeats; whiskers $\pm$1 standard deviation).}
+\label{fig:perm}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig-d}
+\caption{Partial dependence of predicted strength on age and on water-to-binder
+ratio (common grid; per-mixture binder held fixed).}
+\label{fig:pdp}
+\end{figure}
+
+Table~\ref{tab:abrams} and Fig.~\ref{fig:abrams} give the Abrams fits on the
+twenty-eight-day mixes. The $w/c$ form captures the mean decay
+($B=\AbramsB>1$; Spearman rank correlation $r_s=\Spearman$ between $w/c$ and
+strength) but explains only $R^2=\AbramsR$ of the variance: mixes of equal
+$w/c$ differ widely in strength. Replacing cement by the total binder raises
+the fit to $R^2=\AbramsWBR$, so supplementary cementitious materials carry
+real signal beyond dilution of the water ratio.
+
+\input{tables.tex}
+
+\section{Discussion and limitations}
+The analysis answers the three questions directly. First, strength is driven
+chiefly by age, cement and water---a result consistent with hydration physics
+and with Abrams' rule, and visible both in permutation importance and in the
+monotone $w/b$ partial dependence. Second, the nine recorded variables predict
+strength with cross-validated $R^2=\GBcvR$; the gradient boosting machine
+exploits interactions that linear regression cannot (RMSE \GBcv{} vs.\
+\LRcv{}~MPa), in line with Yeh's original neural-network results \cite{yeh1998}.
+Third, the data agree with Abrams' law qualitatively---strength decreases with
+$w/c$ and the fitted decay constant is physically sensible---but $w/c$ alone
+explains under half of the variance at 28 days; binder definition, slag and
+fly ash, and admixture use all shift strength at fixed $w/c$.
+
+Several limitations bound these conclusions. The dataset is a single
+laboratory collection without cement type, source, or curing metadata, and its
+age distribution is unbalanced (\Nabrams{} of \Nrows{} mixes at 28~days).
+Permutation importance and partial dependence describe association, not causal
+effects, and partial dependence marginalises over correlated variables. The
+models are fit to observations only; they are not design rules and carry no
+safety factors. Finally, the strong predictability shown here does not
+transfer automatically to other materials, climates or testing regimes.
+
+\section{Data and code availability}
+The dataset is redistributable under CC~BY~4.0 from the UCI Machine Learning
+Repository (dataset id 165). The accompanying analysis script uses a fixed seed
+of 42 and produces the results used to generate the tables and figures.
+Software versions are scikit-learn \SkVer, pandas \PdVer{} and numpy \NpVer.
+
+\begin{thebibliography}{9}\small
+\bibitem{yeh1998} I.-C. Yeh, Modeling of strength of high-performance concrete
+using artificial neural networks, Cement and Concrete Research 28~(12) (1998)
+1797--1808. \url{doi:10.1016/S0008-8846(98)00165-3}
+\bibitem{abrams1918} D. A. Abrams, Design of Concrete Mixtures, Structural
+Materials Research Laboratory, Lewis Institute, Chicago, Bulletin No.~1, 1918.
+\bibitem{breiman2001} L. Breiman, Random forests, Machine Learning 45~(1)
+(2001) 5--32. \url{doi:10.1023/A:1010933404324}
+\bibitem{friedman2001} J. H. Friedman, Greedy function approximation: a
+gradient boosting machine, The Annals of Statistics 29~(5) (2001)
+1189--1232. \url{doi:10.1214/aos/1013203451}
+\bibitem{ucimlrepo} D. Dua and C. Graff, UCI Machine Learning Repository,
+University of California, Irvine, 2019.
+\url{https://archive.ics.uci.edu}
+\bibitem{sklearn} F. Pedregosa et al., Scikit-learn: machine learning in
+Python, Journal of Machine Learning Research 12 (2011) 2825--2830.
+\end{thebibliography}
+
+
+\end{document}

@@ -6,50 +6,37 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title data-i18n="account-login.log-in-ouronex.210c98">Log in — OuroNex</title>
 <link href="/assets/ouronex-mark.svg" rel="icon" type="image/svg+xml"/>
-<link href="/assets/site.css" rel="stylesheet"/>
-<link href="/assets/i18n.css" rel="stylesheet"/><!-- cjk font preload --><script>(function(){try{var lang=localStorage.getItem('ouronex.language');if(lang!=='zh-CN'&&lang!=='zh-TW')return;var link=document.createElement('link');link.rel='preload';link.as='font';link.type='font/woff2';link.crossOrigin='anonymous';link.href=lang==='zh-TW'?'/assets/fonts/noto-sans-tc-cjk.woff2':'/assets/fonts/noto-sans-sc-cjk.woff2';document.head.appendChild(link);}catch(e){}})();</script><script defer="" src="/assets/i18n/shared.js"></script><script defer="" src="/assets/i18n/dynamic.js"></script><script defer="" src="/assets/i18n/account-login.js"></script><script defer="" src="/assets/i18n.js"></script><script defer="" src="/assets/site.js"></script><script defer="" src="/assets/auth-bg.js"></script>
-<style>
-    .card, .card * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { min-height: 100vh; }
-    .auth-main { min-height: calc(100vh - var(--header-height)); display: flex; align-items: center; justify-content: center; padding: calc(var(--header-height) + 48px) 24px 48px; }
-    .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 40px; width: 100%; max-width: 400px; }
-    .card h1 { font-size: 24px; font-weight: 600; margin-bottom: 8px; color: #f8fafc; }
-    .sub { color: #94a3b8; font-size: 14px; margin-bottom: 24px; }
-    .card label { display: block; font-size: 13px; font-weight: 500; color: #cbd5e1; margin-bottom: 6px; }
-    .card input { width: 100%; padding: 10px 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: #f1f5f9; font-size: 14px; margin-bottom: 16px; }
-    input:focus { outline: none; border-color: #3b82f6; }
-    .card button { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .card button:hover { background: #1d4ed8; }
-    .error { background: #7f1d1d; color: #fecaca; padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
-    .link { text-align: center; margin-top: 16px; font-size: 13px; color: #94a3b8; }
-    .link a { color: #3b82f6; text-decoration: none; }
-    .link a:hover { text-decoration: underline; }
-    @media (max-width: 760px) { .auth-main { padding: calc(var(--header-height) + 32px) 20px 32px; } .card { padding: 28px; } }
-  </style>
+{% include 'accounts/_auth_assets.html' with dictionary='account-login' only %}
+<script defer src="/assets/pages/auth/forms.js"></script>
 </head>
 <body class="auth-page" data-i18n-page="account-login" data-page="login">
 {% include 'accounts/_background.html' %}
 <a class="skip-link" href="#main"><span data-i18n="shared.skip-to-content.0a4470">Skip to content</span></a>
-{% include 'accounts/_site_header.html' %}
 <main class="auth-main" id="main">
+{% include 'accounts/_auth_brand.html' %}
 <div class="card">
-<h1><span data-i18n="account-login.log-in.f7c400">Log in</span></h1>
-<p class="sub"><span data-i18n="account-login.access-your-ouronex-dashboard.1ec8a4">Access your OuroNex dashboard</span></p>
-    {% if messages %}
-      {% for message in messages %}
-        <div class="error" data-i18n-dynamic>{{ message }}</div>
-      {% endfor %}
-    {% endif %}
-    <form method="post">
+<h1 data-i18n="account-login.password-login">Account login</h1>
+{% include 'accounts/_messages.html' %}
+<form data-account-login method="post">
 {% csrf_token %}
-<label for="username"><span data-i18n="account-login.username.84c290">Username</span></label>
-<input autofocus="" id="username" name="username" required="" type="text"/>
-<label for="password"><span data-i18n="account-login.password.8be3c9">Password</span></label>
-<input id="password" name="password" required="" type="password"/>
+<input aria-label="Username or email address" autocomplete="username" autocapitalize="none" data-i18n-aria-label="account-login.identifier-label" data-i18n-placeholder="account-login.identifier-placeholder" id="username" maxlength="254" name="username" placeholder="Enter your username or email address" required spellcheck="false" type="text" value="{{ identifier }}"/>
+<div class="password-field">
+<input aria-label="Password" autocomplete="current-password" data-i18n-aria-label="account-login.password.8be3c9" data-i18n-placeholder="account-login.password-placeholder" id="password" name="password" placeholder="Enter your password" required type="password"/>
+{% include 'accounts/_password_toggle.html' with field='password' only %}
+</div>
+<div class="auth-consent">
+<input id="accept-terms" name="accept_terms" required type="checkbox" value="yes" {% if terms_accepted %}checked{% endif %}/>
+<label for="accept-terms"><span data-i18n="account-login.agree-prefix">I have read and agree to the</span> <a href="/terms.html" target="_blank" rel="noopener" data-i18n="shared.terms-of-service.3f9c1a">Terms of Service</a> <span data-i18n="account-login.agree-and">and</span> <a href="/privacy.html" target="_blank" rel="noopener" data-i18n="shared.privacy-policy.6b2d4e">Privacy Policy</a></label>
+</div>
 <button type="submit"><span data-i18n="account-login.log-in.f7c400">Log in</span></button>
 </form>
-<p class="link"><span data-i18n="account-login.no-account.06184f">No account?</span> <a href="/register/"><span data-i18n="account-login.create-one.7dbf3d">Create one</span></a></p>
+<div class="auth-links">
+<a href="/password-reset/" data-i18n="account-login.forgot-password">Forgot password?</a>
+<span><span data-i18n="account-login.no-account.06184f">No account?</span> <a href="/register/" data-i18n="account-login.create-one.7dbf3d">Create one</a></span>
 </div>
+</div>
+{% include 'components/_language-switcher.html' %}
 </main>
+{% include 'accounts/_auth_copyright.html' %}
 </body>
 </html>

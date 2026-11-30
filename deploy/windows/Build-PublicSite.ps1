@@ -95,6 +95,19 @@ function ConvertTo-SafeRelativePath {
 $forbiddenSegments = @('backend', 'scripts', 'docs', 'deploy', '_scratch', '.git', '.github', 'node_modules', 'venv', '.venv', 'staticfiles', 'exports')
 $forbiddenNames = @('.env', '.env.example', '.env.local', 'package-manifest.json', 'manage.py', 'requirements.txt', 'start-local.cmd', '.gitignore', 'db.sqlite3')
 $forbiddenExtensions = @('.py', '.pyc', '.pyo', '.ps1', '.psm1', '.psd1', '.bat', '.cmd', '.sh', '.sqlite3', '.sqlite3-wal', '.sqlite3-shm', '.db', '.log', '.json', '.md', '.yml', '.yaml', '.toml', '.ini', '.cfg', '.bak', '.zip', '.7z', '.pem', '.pfx', '.key', '.crt')
+$publicDataFiles = @(
+    'workflow-stages/models/transmission-tower.meta.json'
+    'assets/sida-bot-demo/media/Steel-frame-model.json'
+    'assets/sida-bot-demo/media/code/change-summary.md'
+    'assets/sida-bot-demo/media/code/live-edit.json'
+    'assets/sida-bot-demo/media/research/analysis.py'
+    'assets/sida-bot-demo/media/research/figures.zip'
+    'assets/sida-bot-demo/media/slides/notes.json'
+    'assets/sida-bot-demo/media/team/HK-steel-code-digest.md'
+    'assets/sida-bot-demo/media/team/Trial-beam-actions.json'
+    'assets/sida-bot-demo/media/team/Trial-joint-review.json'
+    'assets/sida-bot-demo/media/web/Open-day-site.zip'
+)
 
 function Test-ForbiddenRelativePath {
     param([string]$RelativePath)
@@ -104,8 +117,7 @@ function Test-ForbiddenRelativePath {
     }
     $name = $segments[$segments.Count - 1].ToLowerInvariant()
     if ($forbiddenNames -contains $name) { return "file name '$name'" }
-    # The public model viewer loads this metadata alongside the GLB asset.
-    if ($RelativePath -eq 'workflow-stages/models/transmission-tower.meta.json') { return $null }
+    if ($publicDataFiles -ccontains $RelativePath) { return $null }
     $ext = [System.IO.Path]::GetExtension($name)
     if ($ext -and ($forbiddenExtensions -contains $ext)) { return "extension '$ext'" }
     return $null

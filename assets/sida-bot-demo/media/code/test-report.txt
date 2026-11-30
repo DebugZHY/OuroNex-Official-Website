@@ -1,0 +1,51 @@
+===== TEST RUN: BEFORE THE FIX (baseline commit b5d4dbd, 17 tests) =====
+testpaths: tests
+collecting ... collected 17 items
+
+tests/test_export.py::test_read_orders_parses_rows PASSED                [  5%]
+tests/test_export.py::test_read_orders_rejects_non_positive_qty PASSED   [ 11%]
+tests/test_export.py::test_export_writes_header_and_rows PASSED          [ 17%]
+tests/test_export.py::test_export_total_matches_column_sum PASSED        [ 23%]
+tests/test_export.py::test_export_missing_customer_uses_unknown_row PASSED [ 29%]
+tests/test_export.py::test_export_bytes_are_deterministic PASSED         [ 35%]
+tests/test_units.py::test_base_price_returns_rule_value PASSED           [ 41%]
+tests/test_units.py::test_base_price_unknown_sku_uses_default PASSED     [ 47%]
+tests/test_units.py::test_discount_pct_by_tier PASSED                    [ 52%]
+tests/test_units.py::test_discount_unknown_tier_is_zero PASSED           [ 58%]
+tests/test_units.py::test_line_net_applies_discount PASSED               [ 64%]
+tests/test_units.py::test_tax_rate_known_region PASSED                   [ 70%]
+tests/test_units.py::test_tax_rate_unknown_region_is_default PASSED      [ 76%]
+tests/test_units.py::test_lookup_finds_customer PASSED                   [ 82%]
+tests/test_units.py::test_lookup_missing_customer_returns_none PASSED    [ 88%]
+tests/test_units.py::test_duplicate_ids_keep_first_row PASSED            [ 94%]
+tests/test_units.py::test_directory_len_and_iteration PASSED             [100%]
+
+============================= 17 passed in 0.05s ==============================
+
+===== TEST RUN: AFTER THE FIX (working tree: 17 original + 2 new regression guards) =====
+rootdir: D:\Development\OuroNex-Official-Website\_scratch\sida-bot-showcase\demos\code\work\orderdesk
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 19 items
+
+tests/test_export.py::test_read_orders_parses_rows PASSED                [  5%]
+tests/test_export.py::test_read_orders_rejects_non_positive_qty PASSED   [ 10%]
+tests/test_export.py::test_export_writes_header_and_rows PASSED          [ 15%]
+tests/test_export.py::test_export_total_matches_column_sum PASSED        [ 21%]
+tests/test_export.py::test_export_missing_customer_uses_unknown_row PASSED [ 26%]
+tests/test_export.py::test_export_bytes_are_deterministic PASSED         [ 31%]
+tests/test_regression.py::test_export_matches_committed_baseline PASSED  [ 36%]
+tests/test_regression.py::test_export_scales_linearly_with_account_size PASSED [ 42%]
+tests/test_units.py::test_base_price_returns_rule_value PASSED           [ 47%]
+tests/test_units.py::test_base_price_unknown_sku_uses_default PASSED     [ 52%]
+tests/test_units.py::test_discount_pct_by_tier PASSED                    [ 57%]
+tests/test_units.py::test_discount_unknown_tier_is_zero PASSED           [ 63%]
+tests/test_units.py::test_line_net_applies_discount PASSED               [ 68%]
+tests/test_units.py::test_tax_rate_known_region PASSED                   [ 73%]
+tests/test_units.py::test_tax_rate_unknown_region_is_default PASSED      [ 78%]
+tests/test_units.py::test_lookup_finds_customer PASSED                   [ 84%]
+tests/test_units.py::test_lookup_missing_customer_returns_none PASSED    [ 89%]
+tests/test_units.py::test_duplicate_ids_keep_first_row PASSED            [ 94%]
+tests/test_units.py::test_directory_len_and_iteration PASSED             [100%]
+
+============================= 19 passed in 0.20s ==============================

@@ -214,7 +214,7 @@
 
 @media (max-width: 760px) {
   .application-section {
-    --solutions-workflow-height: 900px;
+    --solutions-workflow-height: clamp(420px, calc(100svh - var(--header-height) - 10rem), 720px);
   }
 
   .application-section .application-layout {
@@ -234,5 +234,19 @@
 
   .application-section .application-panel__header {
     padding-bottom: 1.5rem;
+  }
+
+  .application-section .enterprise-examples > .application-panel__header {
+    padding-bottom: .5rem;
+  }
+
+  .application-section .application-panel__header > .enterprise-examples__title {
+    font-size: 1.625rem;
+  }
+
+  .application-section .enterprise-examples .plan-description {
+    margin-top: .375rem;
+    font-size: .9375rem;
+    line-height: 1.4;
   }
 }

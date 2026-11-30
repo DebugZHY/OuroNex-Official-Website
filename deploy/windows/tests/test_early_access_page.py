@@ -7,27 +7,33 @@ import re
 import unittest
 from pathlib import Path
 
+if __package__:
+    from .test_home_footer import descendants, has_class, normalised_text, parse
+else:
+    from test_home_footer import descendants, has_class, normalised_text, parse
+
 REPO_ROOT = Path(__file__).resolve().parents[3]
 INDEX = REPO_ROOT / "index.html"
 PAGE = REPO_ROOT / "early-access.html"
 CSS = REPO_ROOT / "assets" / "early-access.css"
 SCRIPT = REPO_ROOT / "assets" / "early-access.js"
 MANIFEST = REPO_ROOT / "package-manifest.json"
-PRIVACY = REPO_ROOT / "privacy.html"
+AUTH = REPO_ROOT / "backend" / "templates" / "accounts"
 
-REQUIRED = ("name", "organisation", "email")
-OPTIONAL = ("phone", "role", "team", "notes")
+REQUIRED = ("name", "email")
+OPTIONAL = ("organisation", "phone", "role", "team", "notes")
 
 
 def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def block(markup: str, tag: str, class_name: str) -> str:
-    match = re.search(rf'<{tag} class="{class_name}">.*?</{tag}>', markup, re.S)
-    if match is None:
-        raise AssertionError(f"no <{tag} class=\"{class_name}\"> block")
-    return match.group(0)
+def one(nodes, *, tag=None, cls=None):
+    matches = [node for node in nodes if (not tag or node['tag'] == tag)
+               and (not cls or has_class(node, cls))]
+    if len(matches) != 1:
+        raise AssertionError(f"Expected one {tag or ''}.{cls or ''}, found {len(matches)}")
+    return matches[0]
 
 
 class EarlyAccessPageTests(unittest.TestCase):
@@ -35,59 +41,77 @@ class EarlyAccessPageTests(unittest.TestCase):
         self.assertTrue(PAGE.exists(), PAGE)
         markup = read(PAGE)
         self.assertIn("<title>Request early access — OuroNex</title>", markup)
-        self.assertIn('href="https://ouronex.com/early-access.html" rel="canonical"', markup)
-        self.assertIn('class="access-page"', markup)
+        self.assertIn('href="https://ouronex.ai/early-access.html" rel="canonical"', markup)
+        self.assertNotRegex(markup, r'{%|{{', 'The public page must render as static HTML')
         self.assertIn('data-i18n-page="early-access"', markup)
-        for sheet in ("site.css", "home.css", "i18n.css", "early-access.css"):
-            self.assertIn(f'href="/assets/{sheet}"', markup, sheet)
-        for script in ("i18n/shared.js", "i18n/early-access.js", "i18n.js", "site.js", "early-access.js"):
-            self.assertIn(f'src="/assets/{script}"', markup, script)
+        shared = read(AUTH / '_auth_assets.html').replace('{{ dictionary }}', 'early-access')
+
+        def assets(html):
+            return {(n['tag'], n['attrs'].get('src') or n['attrs'].get('href'), n['attrs'].get('type'))
+                    for n in descendants(parse(html)) if n['tag'] == 'script'
+                    or (n['tag'] == 'link' and n['attrs'].get('rel') == 'stylesheet')}
+        expected = assets(shared) | {('script', '/assets/pages/auth/forms.js', None),
+                                     ('script', '/assets/early-access.js', None),
+                                     ('link', '/assets/early-access.css', None)}
+        self.assertEqual(expected - assets(markup), set())
 
     def test_page_has_one_heading_and_the_shared_chrome(self):
-        markup = read(PAGE)
-        self.assertEqual(markup.count("<h1>"), 1)
-        legal = read(PRIVACY)
-        self.assertEqual(block(markup, "header", "site-header"),
-                         block(legal, "header", "site-header"),
-                         "the header must be the shared site header")
+        body = one(descendants(parse(read(PAGE))), tag='body', cls='auth-page')
+        children = body['children']
+        background = one(children, cls='auth-background')
+        self.assertIn('data-auth-background', background['attrs'])
+        main = one(children, tag='main', cls='auth-main--credentials')
+        self.assertTrue(has_class(main, 'auth-main'))
+        brand = one(main['children'], tag='a', cls='auth-login-brand')
+        self.assertTrue(has_class(brand, 'brand'))
+        reference = one(descendants(parse(read(AUTH / '_auth_brand.html'))), tag='a')
+        self.assertEqual(brand['attrs']['href'], reference['attrs']['href'])
+        self.assertEqual(one(descendants(brand), tag='img')['attrs']['src'],
+                         one(descendants(reference), tag='img')['attrs']['src'])
+        self.assertEqual(normalised_text(brand), normalised_text(reference))
+        card = one(main['children'], cls='card')
+        one(descendants(card), tag='form')
+        self.assertIs(one(descendants(body), tag='h1'), one(descendants(card), tag='h1'))
+        switcher = one(main['children'], cls='language-switcher')
+        self.assertLess(main['children'].index(brand), main['children'].index(card))
+        self.assertLess(main['children'].index(card), main['children'].index(switcher))
+        self.assertCountEqual([n['attrs'].get('data-lang') for n in descendants(switcher) if n['tag'] == 'button'],
+                              ['en', 'zh-CN', 'zh-TW'])
+        footer = one(children, tag='footer', cls='auth-copyright')
+        self.assertLess(children.index(main), children.index(footer))
+        self.assertEqual(normalised_text(footer), normalised_text(parse(read(AUTH / '_auth_copyright.html'))))
 
-    def test_footer_keeps_only_the_legal_row(self):
-        """The page closes on the divider, the copyright and the two legal links."""
-        footer = block(read(PAGE), "footer", "site-footer")
-        self.assertIn('class="wrap footer-bottom"', footer)
-        self.assertNotIn("footer-top", footer, "no brand row on this page")
-        self.assertNotIn("footer-nav", footer, "no section links on this page")
-        self.assertNotIn("footer-social", footer, "no social icons on this page")
-        self.assertIn("Copyright © 2026 OuroNex Technology Company Limited. All Rights Reserved.", footer)
-        for href, label in (("terms.html", "Terms of Service"), ("privacy.html", "Privacy Policy")):
-            with self.subTest(href=href):
-                self.assertRegex(footer, rf'href="{href}"[^>]*>\s*<span[^>]*>{label}</span>')
-        source = read(PRIVACY)
-        tail = block(source, "footer", "site-footer").split('<div class="wrap footer-bottom">', 1)[1]
-        expected = '<footer class="site-footer">\n<div class="wrap footer-bottom">' + tail
-        squash = lambda markup: re.sub(r"\s+", " ", markup).strip()
-        self.assertEqual(squash(footer), squash(expected),
-                         "the kept row is the site footer's own bottom row")
-
-    def test_form_carries_the_four_customer_fields(self):
-        markup = read(PAGE)
-        names = re.findall(r'<(?:input|select|textarea)[^>]*\bname="([a-z]+)"', markup)
-        self.assertEqual(names, list(REQUIRED) + list(OPTIONAL))
-
-        required = re.findall(r'<input[^>]*\bname="([a-z]+)"[^>]*\brequired=""', markup)
-        self.assertEqual(sorted(required), sorted(REQUIRED),
-                         "only name, organisation and email are required")
-        for field in OPTIONAL:
-            with self.subTest(field=field):
-                self.assertNotIn(f'name="{field}" required', markup)
-
-        email = re.search(r'<input[^>]*name="email"[^>]*>', markup).group(0)
-        self.assertIn('type="email"', email)
-        self.assertIn('autocomplete="email"', email)
-        self.assertIn('aria-required="true"', email)
-        phone = re.search(r'<input[^>]*name="phone"[^>]*>', markup).group(0)
-        self.assertIn('type="tel"', phone)
-        self.assertIn('autocomplete="tel"', phone)
+    def test_form_only_requires_name_and_email(self):
+        form = one(descendants(parse(read(PAGE))), tag='form')
+        nodes = descendants(form)
+        controls = [n['attrs'] for n in nodes if n['tag'] in ('input', 'select', 'textarea')]
+        dial_code = one([n for n in nodes if n['attrs'].get('id') == 'access-dial-code'], tag='select')
+        self.assertEqual(dial_code['attrs']['autocomplete'], 'tel-country-code')
+        self.assertNotIn('name', dial_code['attrs'])
+        defaults = [n['attrs'] for n in descendants(dial_code) if 'selected' in n['attrs']]
+        self.assertEqual([(n['data-region'], n['value']) for n in defaults], [('HK', '+852')])
+        controls.remove(dial_code['attrs'])
+        self.assertEqual([c.get('name') for c in controls], list(REQUIRED + OPTIONAL))
+        labels = [n for n in nodes if n['tag'] == 'label']
+        for control in controls:
+            name = control['name']
+            with self.subTest(field=name):
+                required = name in REQUIRED
+                self.assertEqual('required' in control, required)
+                self.assertEqual(control.get('aria-required') == 'true', required)
+                label = one([n for n in labels if n['attrs'].get('for') == control['id']], tag='label')
+                markers = [n for n in descendants(label) if has_class(n, 'required-marker')]
+                self.assertEqual(len(markers), int(required))
+                if required:
+                    self.assertEqual((markers[0]['tag'], normalised_text(markers[0])), ('sup', '*'))
+                else:
+                    self.assertNotIn('*', normalised_text(label))
+        self.assertEqual(sum(has_class(n, 'required-marker') for n in nodes), len(REQUIRED))
+        self.assertNotRegex(normalised_text(form), r'(?i)\boptional\b')
+        self.assertFalse(any(n['attrs'].get('data-i18n') == 'early-access.form.optional' for n in nodes))
+        by_name = {c['name']: c for c in controls}
+        self.assertEqual((by_name['email']['type'], by_name['email']['autocomplete']), ('email', 'email'))
+        self.assertEqual((by_name['phone']['type'], by_name['phone']['autocomplete']), ('tel', 'tel-national'))
 
     def test_every_control_has_a_bound_label_and_an_error_slot(self):
         markup = read(PAGE)
@@ -100,15 +124,18 @@ class EarlyAccessPageTests(unittest.TestCase):
         for field in REQUIRED + ("phone",):
             self.assertIn(f'id="access-{field}-error"', markup)
 
-    def test_validation_is_client_side_only(self):
+    def test_form_submits_to_django_with_csrf(self):
         script = read(SCRIPT)
         self.assertIn("novalidate", read(PAGE))
-        for rule in ("name:", "organisation:", "email:", "phone:"):
+        for rule in ("name:", "email:", "phone:"):
             self.assertIn(rule, script, rule)
         self.assertIn("e.preventDefault()", script.replace("event.preventDefault()", "e.preventDefault()"))
-        self.assertNotIn("fetch(", script)
-        self.assertNotIn("XMLHttpRequest", script)
-        self.assertNotIn("navigator.sendBeacon", script)
+        form = one(descendants(parse(read(PAGE))), tag='form')
+        self.assertEqual(form['attrs']['action'], '/api/v1/early-access/')
+        self.assertEqual(form['attrs']['method'].lower(), 'post')
+        self.assertIn("fetch(form.action", script)
+        self.assertIn("X-CSRFToken", script)
+        self.assertIn("result.ok !== true", script)
         self.assertIn('role="status"', read(PAGE))
         self.assertIn("data-access-done", script)
 
@@ -124,31 +151,29 @@ class EarlyAccessPageTests(unittest.TestCase):
         hero = re.search(r'<div class="hero-actions">.*?</div>', markup, re.S).group(0)
         self.assertNotIn("<button", hero, "the hero CTA row may only hold links")
 
-    def test_styles_hold_the_form_layout(self):
+    def test_submit_matches_the_shared_credentials_button(self):
+        form = one(descendants(parse(read(PAGE))), tag='form')
+        submit = one([n for n in descendants(form) if n['attrs'].get('type') == 'submit'], tag='button')
+        self.assertIn(submit, form['children'], 'Shared auth button effects target a direct child of form')
+
+    def test_required_markers_use_the_label_color(self):
         css = read(CSS)
-        self.assertIn(".access-form {", css)
-        self.assertIn("grid-template-columns: repeat(2, minmax(0, 1fr));", css)
-        self.assertIn("min-height: 52px;", css)
-        self.assertIn("border-radius: 999px;", css)
-        self.assertIn("box-shadow: 0 0 0 3px rgba(114, 158, 255, .18);", css)
-        self.assertIn("@media (max-width: 1080px)", css)
-        self.assertIn("@media (max-width: 720px)", css)
-        self.assertIn("@media (prefers-reduced-motion: reduce)", css)
+        self.assertRegex(css, r'\.required-marker\s*\{[^}]*\bcolor\s*:\s*(?:inherit|currentColor)\s*[;}]')
+        for label in descendants(parse(read(PAGE))):
+            if label['tag'] == 'sup' and has_class(label, 'required-marker'):
+                self.assertNotRegex(label['attrs'].get('style', ''), r'(?i)(?:^|;)\s*color\s*:')
 
-    def test_chrome_styles_come_from_the_home_page_rules(self):
-        """The bar and the footer must be styled by the home page rules, not by a page-local copy."""
-        home = read(REPO_ROOT / "assets" / "home.css")
-        for rule in (".access-page .site-header{", ".access-page .nav-shell{",
-                     ".access-page .brand img{", ".access-page .nav-primary a{",
-                     ".access-page .site-footer{", ".access-page .site-footer>.wrap{"):
-            with self.subTest(rule=rule):
-                self.assertIn(rule, home)
-        self.assertIn(".access-page{--header-height:96px}", home)
-
-        page_css = read(CSS)
-        self.assertNotIn("background: rgba(8, 14, 23, .9)", page_css,
-                         "the bar must not repaint the home page header")
-        self.assertNotIn("backdrop-filter: blur(18px)", page_css)
+    def test_shared_card_pointer_and_button_effects_are_wired(self):
+        forms = REPO_ROOT / 'assets/pages/auth'
+        script = read(forms / 'forms.js')
+        self.assertIn("querySelectorAll('.auth-main .card')", script)
+        self.assertIn('shared/pointer-light.js', script)
+        self.assertIn('initPointerLight(authCards', script)
+        css = read(forms / 'forms.css').replace('"', "'")
+        button = ".auth-main .card form > button[type='submit']"
+        for state in (':focus-visible', ':enabled:active', ':enabled:hover::before'):
+            with self.subTest(state=state):
+                self.assertIn(button + state, css)
 
     def test_hero_pills_share_one_shape(self):
         markup = read(INDEX)

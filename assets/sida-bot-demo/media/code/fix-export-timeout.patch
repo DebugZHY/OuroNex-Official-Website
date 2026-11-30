@@ -1,0 +1,172 @@
+diff --git a/orderdesk/customers.py b/orderdesk/customers.py
+index ac879b0..2dd3abc 100644
+--- a/orderdesk/customers.py
++++ b/orderdesk/customers.py
+@@ -18,12 +18,18 @@ class CustomerDirectory:
+ 
+     def __init__(self, rows=None, path=None):
+         self._customers = []
++        self._by_id = {}
+         if rows is not None:
+-            self._customers = [self._from_row(r) for r in rows]
++            for r in rows:
++                customer = self._from_row(r)
++                self._customers.append(customer)
++                self._by_id.setdefault(customer.customer_id, customer)
+         elif path is not None:
+             with open(path, newline="", encoding="utf-8") as fh:
+                 for row in csv.DictReader(fh):
+-                    self._customers.append(self._from_row(row))
++                    customer = self._from_row(row)
++                    self._customers.append(customer)
++                    self._by_id.setdefault(customer.customer_id, customer)
+ 
+     @staticmethod
+     def _from_row(row):
+@@ -40,8 +46,9 @@ class CustomerDirectory:
+         return iter(self._customers)
+ 
+     def lookup(self, customer_id):
+-        """Return the contractual record for an id, or None."""
+-        for customer in self._customers:
+-            if customer.customer_id == customer_id:
+-                return customer
+-        return None
++        """Return the contractual record for an id, or None.
++
++        The index is built once at load with the first occurrence of each
++        id, so file order still decides which row is contractual.
++        """
++        return self._by_id.get(customer_id)
+diff --git a/orderdesk/pricing.py b/orderdesk/pricing.py
+index 6ccb4a5..44a0f09 100644
+--- a/orderdesk/pricing.py
++++ b/orderdesk/pricing.py
+@@ -1,8 +1,8 @@
+ """Pricing, tier discounts and regional tax.
+ 
+-The price rules file is maintained by sales ops, who hotfix it during the
+-day. Every pricing call reads the current file rather than a snapshot taken
+-at startup, so a mid-run rules edit is picked up by the nightly export.
++The price rules file is maintained by sales ops and is hotfixed during the
++day; the export constructs a fresh engine for each run, so an edit made
++before the run starts is the one the run uses.
+ """
+ 
+ import csv
+@@ -35,20 +35,18 @@ class PriceRules:
+     """Base prices per SKU, read from the ops-maintained CSV."""
+ 
+     def __init__(self, rows=None, path=None):
+-        self._rows = rows
+-        self._path = path
+-
+-    def _parse(self):
+-        if self._rows is not None:
+-            return {r["sku"]: float(r["base_price"]) for r in self._rows}
+-        with open(self._path, newline="", encoding="utf-8") as fh:
+-            return {r["sku"]: float(r["base_price"]) for r in csv.DictReader(fh)}
++        if rows is not None:
++            self._prices = {r["sku"]: float(r["base_price"]) for r in rows}
++        else:
++            with open(path, newline="", encoding="utf-8") as fh:
++                self._prices = {r["sku"]: float(r["base_price"])
++                                for r in csv.DictReader(fh)}
+ 
+     def base_price(self, sku):
+-        """Current base price for a SKU; the catalogue default when unknown."""
+-        prices = self._parse()
+-        if sku in prices:
+-            return prices[sku]
++        """Base price for a SKU; the catalogue default when unknown."""
++        price = self._prices.get(sku)
++        if price is not None:
++            return price
+         return DEFAULT_BASE_PRICE
+ 
+     @staticmethod
+diff --git a/tests/fixtures/expected_small_export.csv b/tests/fixtures/expected_small_export.csv
+new file mode 100644
+index 0000000..e80070f
+--- /dev/null
++++ b/tests/fixtures/expected_small_export.csv
+@@ -0,0 +1,13 @@
++order_id,customer_name,region,tier,sku,qty,unit_price,discount_pct,line_net,tax_pct,line_total
++ORD-0000001,Alden Depot,South,silver,SKU-0073,16,415.13,2.50,6476.03,6.50,6896.97
++ORD-0000002,Pike Partners,West,standard,SKU-0293,9,358.13,0.00,3223.17,7.50,3464.91
++ORD-0000003,Juno Supply,East,silver,SKU-0222,7,273.19,2.50,1864.52,7.00,1995.04
++ORD-0000004,Harbor Wholesale,North,silver,SKU-0327,37,431.11,2.50,15552.29,8.00,16796.48
++ORD-0000005,Larch Wholesale,Central,standard,SKU-0149,24,142.62,0.00,3422.88,5.00,3594.02
++ORD-0000006,Pike Partners,West,standard,SKU-0127,39,278.65,0.00,10867.35,7.50,11682.40
++ORD-0000007,UNKNOWN,,standard,SKU-0326,31,11.87,0.00,367.97,0.00,367.97
++ORD-0000008,Juno Supply,East,silver,SKU-0119,45,192.39,2.50,8441.11,7.00,9031.99
++ORD-0000009,Harbor Wholesale,North,silver,SKU-0398,13,388.42,2.50,4923.22,8.00,5317.08
++ORD-0000010,Iris Depot,Central,standard,SKU-0321,37,256.51,0.00,9490.87,5.00,9965.41
++ORD-0000011,Iris Depot,Central,standard,SKU-0279,33,409.27,0.00,13505.91,5.00,14181.21
++ORD-0000012,Onyx Supply,East,silver,SKU-0011,10,434.88,2.50,4240.08,7.00,4536.89
+diff --git a/tests/test_regression.py b/tests/test_regression.py
+new file mode 100644
+index 0000000..65344e4
+--- /dev/null
++++ b/tests/test_regression.py
+@@ -0,0 +1,60 @@
++"""Regression guards for the export-timeout fix.
++
++The nightly export once re-read the price rules file on every order row and
++scanned the customer list linearly per row, so large accounts timed out.
++These guards keep that class of defect from coming back.
++"""
++
++import hashlib
++import pathlib
++import time
++
++from orderdesk.customers import CustomerDirectory
++from orderdesk.export import export_orders
++from orderdesk.gendata import make_dataset
++from orderdesk.orders_io import read_orders
++from orderdesk.pricing import PriceRules, TaxTable
++
++FIXTURE = pathlib.Path(__file__).parent / "fixtures" / "expected_small_export.csv"
++FIXTURE_SHA256 = "f548eb8843b045c672bcc335be56a10d8a2536b5f6ba21f6c0b4122bd4bfd268"
++
++
++def _export(directory, out_path):
++    """Run the full export on a generated dataset; return the wall time."""
++    orders = read_orders(directory / "orders.csv")
++    customers = CustomerDirectory(path=directory / "customers.csv")
++    prices = PriceRules(path=directory / "rules.csv")
++    taxes = TaxTable(path=directory / "taxes.csv")
++    start = time.perf_counter()
++    export_orders(orders, customers, prices, taxes, out_path)
++    return time.perf_counter() - start
++
++
++def test_export_matches_committed_baseline(tmp_path):
++    """Byte-for-byte the same export as before the performance fix."""
++    make_dataset(tmp_path / "fixed", orders=12, customers=12,
++                 sku_count=400, seed=141)
++    out = tmp_path / "export.csv"
++    _export(tmp_path / "fixed", out)
++    produced = out.read_bytes()
++    assert hashlib.sha256(produced).hexdigest() == FIXTURE_SHA256
++    assert produced == FIXTURE.read_bytes()
++
++
++def test_export_scales_linearly_with_account_size(tmp_path):
++    """Doubling orders and customers must cost about 2x, not 4x.
++
++    The per-row rescans made export time quadratic in account size; a fresh
++    regression would push this ratio back toward 4.
++    """
++    def best(orders, customers):
++        directory = tmp_path / f"d{orders}"
++        make_dataset(directory, orders=orders, customers=customers,
++                     sku_count=40, seed=31)
++        return min(_export(directory, tmp_path / f"o{orders}-{i}.csv")
++                   for i in range(3))
++
++    small, large = best(1500, 1500), best(3000, 3000)
++    assert large < 5.0, f"absolute guard: 3000-row export took {large:.2f} s"
++    assert large / small < 2.7, (
++        f"export cost is superlinear again: {small:.3f} s -> {large:.3f} s")

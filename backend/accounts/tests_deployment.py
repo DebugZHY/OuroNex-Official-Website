@@ -4,7 +4,6 @@ All secrets and database paths in this module are non-secret dummy values.
 """
 import importlib
 import json
-import re
 import shutil
 import subprocess
 import tempfile
@@ -23,18 +22,10 @@ PROD_DB = 'D:/tmp/' + TEMP_PREFIX + 'dummy/db.sqlite3'
 VALID_SECRET = 'dummy-only-not-a-real-secret-A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8S9t0'
 CSRF_MIDDLEWARE = 'django.middleware.csrf.CsrfViewMiddleware'
 VALIDATOR_NAMES = {
-    'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    'django.contrib.auth.password_validation.MinimumLengthValidator',
+    'accounts.password_policy.PasswordPolicyValidator',
     'django.contrib.auth.password_validation.CommonPasswordValidator',
-    'django.contrib.auth.password_validation.NumericPasswordValidator',
 }
 CONTACT_URL_MARKERS = ('contact.html', '/contact/')
-CONTACT_CONTROL_KEYS = (
-    'shared.contact.b37456',
-    'arena.tell-us-what-you-need.9ef53e',
-)
-ANCHOR_PATTERN = re.compile(r'<a\b[^>]*>.*?</a>', re.IGNORECASE | re.DOTALL)
-HREF_PATTERN = re.compile(r'href="([^"]*)"', re.IGNORECASE)
 
 
 def repo_root():
@@ -58,9 +49,8 @@ def manifest_paths():
 
 def retained_public_pages():
     root = repo_root()
-    pages = [root / '404.html', root / 'arena.html']
-    pages.extend(sorted((root / 'news').glob('*.html')))
-    return [page for page in pages if page.is_file()]
+    return [root / path for path in sorted(manifest_paths())
+            if path == '404.html' or (path.startswith('news/') and path.endswith('.html'))]
 
 
 def production_env(**overrides):
@@ -407,7 +397,7 @@ class PublicSitePageTests(TestCase):
     def test_manifest_allowlisted_pages_and_assets_are_served(self):
         for path, content_type in (
             ('/index.html', 'text/html'),
-            ('/arena.html', 'text/html'),
+            ('/terms.html', 'text/html'),
             ('/assets/site.css', 'text/css'),
         ):
             with self.subTest(path=path):
@@ -444,7 +434,7 @@ class PublicSitePageTests(TestCase):
     def test_retired_pages_return_404(self):
         for page in (
             'news.html', 'platform.html', 'pricing.html', 'business.html', 'about-us.html',
-            'contact.html', 'contact/',
+            'contact.html', 'contact/', 'arena.html', 'assets/i18n/arena.js',
         ):
             with self.subTest(page=page):
                 self.assertEqual(self.client.get('/' + page).status_code, 404, page)
@@ -481,7 +471,7 @@ class PublicSitePageTests(TestCase):
         ]}), encoding='utf-8')
         with mock.patch.object(public_site, 'public_manifest_path', return_value=manifest):
             self.assertEqual(self.client.get('/').status_code, 200)
-            self.assertEqual(self.client.get('/arena.html').status_code, 404)
+            self.assertEqual(self.client.get('/terms.html').status_code, 404)
             self.assertEqual(self.client.head('/backend/db.sqlite3').status_code, 404)
 
     def test_missing_manifest_fails_closed(self):
@@ -501,6 +491,7 @@ class SitemapAndManifestIntegrityTests(SimpleTestCase):
     def test_sitemap_omits_the_retired_contact_page(self):
         sitemap = (repo_root() / 'sitemap.xml').read_text(encoding='utf-8')
         self.assertNotIn('contact', sitemap.lower())
+        self.assertNotIn('arena.html', sitemap.lower())
 
     def test_sitemap_entries_are_manifest_listed_public_files(self):
         sitemap = (repo_root() / 'sitemap.xml').read_text(encoding='utf-8')
@@ -530,35 +521,24 @@ class SitemapAndManifestIntegrityTests(SimpleTestCase):
             if path == 'contact.html' or path.endswith('/contact.html') or path.startswith('contact/')
         ]
         self.assertEqual(retired, [])
+        self.assertNotIn('arena.html', paths)
+        self.assertNotIn('assets/i18n/arena.js', paths)
 
 
 class RetainedContactControlTests(SimpleTestCase):
     def test_owned_public_pages_do_not_reference_the_retired_contact_url(self):
         pages = retained_public_pages()
-        self.assertGreaterEqual(len(pages), 9)
+        self.assertGreaterEqual(len(pages), 8)
         for page in pages:
             with self.subTest(page=page.name):
                 text = page.read_text(encoding='utf-8')
                 for marker in CONTACT_URL_MARKERS:
                     self.assertNotIn(marker, text)
 
-    # arena.html keeps its own in-page "Tell us what you need" link; everywhere else the
-    # legacy alert anchor is retired in favour of the data-coming-soon buttons.
-    LEGACY_ALERT_LINKS = {'arena.html': 1}
-
     def test_waiting_list_controls_are_coming_soon_buttons(self):
         for page in retained_public_pages():
             text = page.read_text(encoding='utf-8')
             with self.subTest(page=page.name):
-                legacy = [
-                    tag for tag in ANCHOR_PATTERN.findall(text)
-                    if any(key in tag for key in CONTACT_CONTROL_KEYS)
-                ]
-                self.assertEqual(len(legacy), self.LEGACY_ALERT_LINKS.get(page.name, 0), legacy)
-                for anchor in legacy:
-                    href = HREF_PATTERN.search(anchor)
-                    self.assertIsNotNone(href, anchor)
-                    self.assertNotIn('contact', href.group(1).lower(), anchor)
                 self.assertGreaterEqual(
                     text.count('data-coming-soon'), 1,
                     'the page must ask through a coming-soon button',

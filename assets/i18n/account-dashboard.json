@@ -14,40 +14,10 @@
     "zh-CN": "仪表板",
     "zh-TW": "儀表板"
   },
-  "account-dashboard.profile.ff4fc0": {
-    "en": "Profile",
-    "zh-CN": "个人资料",
-    "zh-TW": "個人資料"
-  },
-  "account-dashboard.security.f25ce1": {
-    "en": "Security",
-    "zh-CN": "安全",
-    "zh-TW": "安全性"
-  },
   "account-dashboard.subscription.8fde48": {
     "en": "Subscription",
     "zh-CN": "订阅",
     "zh-TW": "訂閱"
-  },
-  "account-dashboard.plans.cf2e5f": {
-    "en": "Plans",
-    "zh-CN": "套餐",
-    "zh-TW": "方案"
-  },
-  "account-dashboard.usage.0bb186": {
-    "en": "Usage",
-    "zh-CN": "用量",
-    "zh-TW": "用量"
-  },
-  "account-dashboard.account.85dfa3": {
-    "en": "Account",
-    "zh-CN": "账户",
-    "zh-TW": "帳戶"
-  },
-  "account-dashboard.sign-out.dc1649": {
-    "en": "Sign out",
-    "zh-CN": "退出登录",
-    "zh-TW": "登出"
   },
   "account-dashboard.welcome-back.8c8b73": {
     "en": "Welcome back,",

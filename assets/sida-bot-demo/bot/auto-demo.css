@@ -1,0 +1,40 @@
+/* The scripted pointer for the first-run demo: a small arrow that crosses the page to the
+ * Groupwork card. Only auto-demo.js creates it; it is decoration, never a control. */
+.sc-auto-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 2px 3px rgba(24, 35, 68, 0.28));
+}
+.sc-auto-cursor > svg {
+  display: block;
+  transform-origin: 2px 2px;
+}
+.sc-auto-cursor.is-press > svg {
+  transform: scale(0.88);
+}
+.sc-auto-ripple {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 2px solid var(--bt-accent, #3454ce);
+  border-radius: 50%;
+  opacity: 0;
+}
+.sc-auto-cursor.is-press .sc-auto-ripple {
+  animation: sc-auto-ripple 320ms ease-out;
+}
+@keyframes sc-auto-ripple {
+  from { opacity: 0.55; transform: scale(0.25); }
+  to { opacity: 0; transform: scale(1.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-auto-cursor,
+  .sc-auto-cursor.is-press .sc-auto-ripple { animation: none; }
+}

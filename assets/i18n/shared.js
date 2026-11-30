@@ -1,5 +1,40 @@
 // Generated from assets/i18n/shared.json. Edit the JSON, then run python scripts/i18n_compile.py.
 window.OuroNexI18n = Object.assign(window.OuroNexI18n || {}, {
+  "home.contact-title": {
+    "en": "Contact us",
+    "zh-CN": "联系我们",
+    "zh-TW": "聯絡我們"
+  },
+  "home.contact-website": {
+    "en": "Website",
+    "zh-CN": "官方网站",
+    "zh-TW": "官方網站"
+  },
+  "home.contact-email": {
+    "en": "Email",
+    "zh-CN": "电子邮箱",
+    "zh-TW": "電郵"
+  },
+  "home.contact-phone": {
+    "en": "Phone",
+    "zh-CN": "电话",
+    "zh-TW": "電話"
+  },
+  "shared.send-code": {
+    "en": "Send code",
+    "zh-CN": "获取验证码",
+    "zh-TW": "取得驗證碼"
+  },
+  "shared.dismiss-message": {
+    "en": "Dismiss message",
+    "zh-CN": "关闭提示",
+    "zh-TW": "關閉提示"
+  },
+  "shared.show-password": {
+    "en": "Show password",
+    "zh-CN": "显示密码",
+    "zh-TW": "顯示密碼"
+  },
   "shared.skip-to-content.0a4470": {
     "en": "Skip to content",
     "zh-CN": "跳至主要内容",
@@ -80,11 +115,6 @@ window.OuroNexI18n = Object.assign(window.OuroNexI18n || {}, {
     "zh-CN": "页面",
     "zh-TW": "頁面"
   },
-  "shared.arena.1a4ba8": {
-    "en": "Arena",
-    "zh-CN": "竞技场",
-    "zh-TW": "競技場"
-  },
   "shared.company.7a1994": {
     "en": "Company",
     "zh-CN": "公司",
@@ -159,5 +189,40 @@ window.OuroNexI18n = Object.assign(window.OuroNexI18n || {}, {
     "en": "Solutions",
     "zh-CN": "解决方案",
     "zh-TW": "解決方案"
+  },
+  "shared.pricing": {
+    "en": "Pricing",
+    "zh-CN": "价格",
+    "zh-TW": "價格"
+  },
+  "shared.account.85dfa3": {
+    "en": "Account",
+    "zh-CN": "账户",
+    "zh-TW": "帳戶"
+  },
+  "shared.plans.cf2e5f": {
+    "en": "Plans",
+    "zh-CN": "套餐",
+    "zh-TW": "方案"
+  },
+  "shared.profile.ff4fc0": {
+    "en": "Profile",
+    "zh-CN": "个人资料",
+    "zh-TW": "個人資料"
+  },
+  "shared.security.f25ce1": {
+    "en": "Security",
+    "zh-CN": "安全",
+    "zh-TW": "安全性"
+  },
+  "shared.sign-out.dc1649": {
+    "en": "Sign out",
+    "zh-CN": "退出登录",
+    "zh-TW": "登出"
+  },
+  "shared.usage.0bb186": {
+    "en": "Usage",
+    "zh-CN": "用量",
+    "zh-TW": "用量"
   }
 });

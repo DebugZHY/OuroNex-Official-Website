@@ -29,7 +29,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[3]
 TEMPLATES = REPO_ROOT / "backend" / "templates"
 
-ROOT_PAGES = ("index.html", "terms.html", "privacy.html", "404.html", "arena.html")
+ROOT_PAGES = ("index.html", "terms.html", "privacy.html", "404.html")
 NEWS_PAGES = tuple(
     sorted(f"news/{page.name}" for page in (REPO_ROOT / "news").glob("*.html"))
 )
@@ -38,7 +38,7 @@ ALL_PAGES = ROOT_PAGES + NEWS_PAGES
 # Six links on every page: five Home sections plus the Application section.
 SIX_LINK_PAGES = ALL_PAGES
 # Kept as the stand-alone subset so the shared footer/header contract stays explicit.
-FIVE_LINK_PAGES = ("404.html", "arena.html") + NEWS_PAGES
+FIVE_LINK_PAGES = ("404.html",) + NEWS_PAGES
 
 # label -> Home section fragment
 HEADER_NAV = (
@@ -94,7 +94,7 @@ class HeaderNavigationTests(unittest.TestCase):
 
     def test_every_public_page_is_walked(self) -> None:
         self.assertEqual(list(self.markup), list(ALL_PAGES))
-        self.assertGreaterEqual(len(self.markup), 13)
+        self.assertGreaterEqual(len(self.markup), 12)
 
     def test_six_link_pages_hold_the_public_order(self) -> None:
         for relative in SIX_LINK_PAGES:
@@ -195,7 +195,7 @@ class HeaderChromeAlwaysVisibleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.css = (REPO_ROOT / "assets" / "site.css").read_text(encoding="utf-8")
-        cls.js = (REPO_ROOT / "assets" / "site.js").read_text(encoding="utf-8")
+        cls.js = (REPO_ROOT / "assets" / "shared" / "header.js").read_text(encoding="utf-8")
 
     def test_no_rule_conceals_the_header_clusters(self) -> None:
         self.assertNotIn("--nav-reveal", self.css, "the reveal variable is retired")
@@ -208,6 +208,6 @@ class HeaderChromeAlwaysVisibleTests(unittest.TestCase):
             )
 
     def test_script_leaves_the_header_alone(self) -> None:
-        self.assertNotIn("--nav-reveal", self.js, "site.js must not publish a reveal value")
-        self.assertNotIn("is-nav-concealed", self.js, "site.js must not hide the clusters")
+        self.assertNotIn("--nav-reveal", self.js, "header.js must not publish a reveal value")
+        self.assertNotIn("is-nav-concealed", self.js, "header.js must not hide the clusters")
         self.assertNotIn("navReveal", self.js, "the per-page opt-out is gone with the reveal")

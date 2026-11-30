@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Structures Lab Open Day · 14 March</title>
+  <meta name="description" content="Structures Lab Open Day, 14 March: live load tests, short talks, hands-on benches and an interactive beam you can load yourself. Free entry, all ages.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1224" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Structures Lab Open Day, back to top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="8" class="bm-bg"/>
+          <path d="M6 14 Q16 21 26 14" class="bm-beam"/>
+          <path d="M16 5 v8 m-3.2 -3.2 l3.2 3.4 l3.2 -3.4" class="bm-load"/>
+          <path d="M6 16.5 l-3 5.5 h6 z M26 16.5 l-3 5.5 h6 z" class="bm-sup"/>
+        </svg>
+        <span class="brand-text">Structures Lab <span class="brand-thin">Open Day</span></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Page sections">
+        <a href="#see">What you will see</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#demo">Beam demo</a>
+        <a class="btn btn-small" href="#signup">Sign up</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Open day · 14 March · 10:00 to 16:00</p>
+          <h1 id="hero-title">See what
+            <span class="bent">holds<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 4 Q50 16 98 4"/></svg></span>
+            the world up.</h1>
+          <p class="lead">For one day the structures laboratory opens its doors. Watch a steel beam loaded until it gives way, feel a shake table move, and bend a beam yourself.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#signup">Reserve a free place
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#demo">Try the beam demo</a>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <svg class="rig" id="rig" viewBox="0 0 620 460" role="img" aria-labelledby="rig-title">
+            <title id="rig-title">A beam on two supports being pushed down by a hydraulic actuator inside a steel reaction frame, with a readout of load and deflection.</title>
+            <defs>
+              <pattern id="rig-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+                <circle cx="1.2" cy="1.2" r="1.2" class="rig-dot"/>
+              </pattern>
+              <pattern id="rig-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="9" class="rig-hatchline"/>
+              </pattern>
+              <radialGradient id="rig-fade" cx="50%" cy="50%" r="60%">
+                <stop offset="55%" stop-color="#fff"/>
+                <stop offset="100%" stop-color="#000"/>
+              </radialGradient>
+              <mask id="rig-mask"><rect width="620" height="460" fill="url(#rig-fade)"/></mask>
+            </defs>
+
+            <rect width="620" height="460" fill="url(#rig-dots)" mask="url(#rig-mask)"/>
+
+            <!-- strong floor -->
+            <rect x="12" y="410" width="420" height="20" fill="url(#rig-hatch)"/>
+            <rect x="12" y="396" width="420" height="14" rx="2" class="rig-solid"/>
+
+            <!-- reaction frame -->
+            <rect x="40" y="92" width="20" height="296" class="rig-steel"/>
+            <rect x="384" y="92" width="20" height="296" class="rig-steel"/>
+            <rect x="28" y="388" width="44" height="8" class="rig-solid"/>
+            <rect x="372" y="388" width="44" height="8" class="rig-solid"/>
+            <rect x="24" y="52" width="396" height="40" rx="3" class="rig-steel"/>
+            <path d="M24 61h396M24 83h396" class="rig-thin"/>
+            <path d="M150 61v22M294 61v22" class="rig-thin"/>
+            <g class="rig-bolt">
+              <circle cx="45" cy="67" r="2.2"/><circle cx="55" cy="67" r="2.2"/><circle cx="45" cy="77" r="2.2"/><circle cx="55" cy="77" r="2.2"/>
+              <circle cx="389" cy="67" r="2.2"/><circle cx="399" cy="67" r="2.2"/><circle cx="389" cy="77" r="2.2"/><circle cx="399" cy="77" r="2.2"/>
+            </g>
+
+            <!-- signal cable -->
+            <path id="rig-cable" d="M244 247 C 320 247, 368 190, 444 190" class="rig-cable"/>
+
+            <!-- actuator -->
+            <rect x="208" y="92" width="28" height="12" class="rig-solid"/>
+            <rect id="rig-rod" x="215" y="170" width="14" height="72" class="rig-rod"/>
+            <rect x="198" y="102" width="48" height="74" rx="5" class="rig-act"/>
+            <path d="M198 118h48M198 160h48" class="rig-act-line"/>
+            <g id="rig-head">
+              <rect x="200" y="240" width="44" height="14" rx="3" class="rig-solid"/>
+              <rect x="212" y="254" width="20" height="8" rx="1.5" class="rig-solid"/>
+            </g>
+
+            <!-- supports -->
+            <rect x="92" y="314" width="40" height="82" class="rig-steel"/>
+            <rect x="312" y="308" width="40" height="88" class="rig-steel"/>
+            <path d="M112 286 L126 314 H98 Z" class="rig-solid"/>
+            <circle cx="332" cy="297" r="10" class="rig-steel"/>
+            <circle cx="332" cy="297" r="2.4" class="rig-solid"/>
+
+            <!-- displacement transducer -->
+            <rect x="206" y="388" width="32" height="8" class="rig-solid"/>
+            <path d="M222 388V350" class="rig-thin"/>
+            <rect x="216" y="318" width="12" height="32" rx="2" class="rig-steel"/>
+            <line id="rig-plunger" x1="222" y1="318" x2="222" y2="286" class="rig-thin"/>
+
+            <!-- specimen -->
+            <path id="rig-beam" d="M92 262H352V286H92Z" class="rig-specimen"/>
+
+            <!-- annotations -->
+            <g class="rig-note">
+              <path d="M250 132h22" class="rig-leader"/>
+              <text x="278" y="135.500">ACTUATOR</text>
+              <text x="146" y="308">SPECIMEN</text>
+              <text x="14" y="448">STRONG FLOOR</text>
+            </g>
+
+            <!-- data logger -->
+            <g class="rig-card">
+              <rect x="444" y="104" width="168" height="232" rx="16" class="rig-card-bg"/>
+              <text x="463" y="136" class="rig-label">LOAD</text>
+              <text x="463" y="172" class="rig-value"><tspan id="rig-load">90</tspan><tspan class="rig-unit" dx="6">kN</tspan></text>
+              <path d="M463 190h130" class="rig-rule"/>
+              <text x="463" y="214" class="rig-label">DEFLECTION</text>
+              <text x="463" y="246" class="rig-value rig-value-sm"><tspan id="rig-defl">3.6</tspan><tspan class="rig-unit" dx="6">mm</tspan></text>
+              <path d="M463 264V316H593" class="rig-axis"/>
+              <path d="M463 316L593 270" class="rig-guide"/>
+              <path id="rig-trace" d="M463 316L541 288.400" class="rig-trace"/>
+              <circle id="rig-now" cx="541" cy="288.400" r="4.5" class="rig-now"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <dl class="facts">
+          <div><dt>Date</dt><dd>14 March</dd></div>
+          <div><dt>Doors</dt><dd>10:00 to 16:00</dd></div>
+          <div><dt>Programme</dt><dd>10 sessions, 3 tracks</dd></div>
+          <div><dt>Entry</dt><dd>Free, all ages</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============================== SEE ============================== -->
+    <section id="see" class="section" aria-labelledby="see-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <p class="kicker"><span>01</span> On the lab floor</p>
+            <h2 id="see-title">What you will see</h2>
+          </div>
+          <p class="section-lead">Four working areas are open all day. Each one answers the same question a different way: how do we know a structure is safe before anyone stands on it?</p>
+        </header>
+
+        <ul class="cards" role="list">
+          <li class="card">
+            <div class="card-top">
+              <span class="card-icon">
+                <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                  <path d="M6 26 Q24 35 42 26" class="ic"/>
+                  <path d="M8 29 l-4 8 h8 z M40 29 l-4 8 h8 z" class="ic"/>
+                  <path d="M24 7 v17 m-5 -5.500 l5 5.500 l5 -5.500" class="ic ic-warm"/>
+                </svg>
+              </span>
+              <span class="card-no">01</span>
+            </div>
+            <h3>A beam tested to failure</h3>
+            <p>On the strong floor a hydraulic actuator pushes a full-size steel beam past its limit while gauges trace every millimetre of the way.</p>
+            <p class="card-meta">Main test hall · 15:00</p>
+          </li>
+          <li class="card">
+            <div class="card-top">
+              <span class="card-icon">
+                <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                  <path d="M17 32 V9 h14 v23 M17 16.500 h14 M17 24 h14" class="ic"/>
+                  <rect x="8" y="32" width="32" height="5" rx="1.500" class="ic"/>
+                  <path d="M10 43 h28 M14 39.500 l-4 3.500 l4 3.500 M34 39.500 l4 3.500 l-4 3.500" class="ic ic-warm"/>
+                </svg>
+              </span>
+              <span class="card-no">02</span>
+            </div>
+            <h3>A shake table in motion</h3>
+            <p>A six-storey scale model rides out a recorded earthquake, first as built and then again with dampers fitted. The difference is easy to see.</p>
+            <p class="card-meta">Dynamics bay · 12:00</p>
+          </li>
+          <li class="card">
+            <div class="card-top">
+              <span class="card-icon">
+                <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                  <path d="M9 7 h30 M9 41 h30" class="ic"/>
+                  <ellipse cx="24" cy="14" rx="9" ry="3.200" class="ic"/>
+                  <path d="M15 14 v20 c0 4.300 18 4.300 18 0 V14" class="ic"/>
+                  <path d="M21 19.500 l4 4.500 l-3.500 4 l4 5" class="ic ic-warm"/>
+                </svg>
+              </span>
+              <span class="card-no">03</span>
+            </div>
+            <h3>Materials up close</h3>
+            <p>Concrete cylinders crushed, steel bars pulled apart. See which materials warn you before they fail, and which give no warning at all.</p>
+            <p class="card-meta">Materials lab · 13:45</p>
+          </li>
+          <li class="card">
+            <div class="card-top">
+              <span class="card-icon">
+                <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                  <path d="M4 36 H44 M10.500 14 H37.500 M4 36 L10.500 14 L17 36 L24 14 L31 36 L37.500 14 L44 36" class="ic"/>
+                  <g class="ic-node"><circle cx="10.500" cy="14" r="2.600"/><circle cx="24" cy="14" r="2.600"/><circle cx="37.500" cy="14" r="2.600"/></g>
+                </svg>
+              </span>
+              <span class="card-no">04</span>
+            </div>
+            <h3>Bridges you build</h3>
+            <p>Design a truss from card and pins, then load it until it gives. The lightest bridge that still carries the weight takes the prize.</p>
+            <p class="card-meta">Workshop · 10:30</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== SCHEDULE ============================== -->
+    <section id="schedule" class="section section-tint" aria-labelledby="schedule-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <p class="kicker"><span>02</span> Plan your day</p>
+            <h2 id="schedule-title">Schedule</h2>
+          </div>
+          <p class="section-lead">Ten sessions across three tracks. Drop in on anything, or reserve a place for the one you do not want to miss.</p>
+        </header>
+
+        <div class="filter" role="group" aria-label="Filter sessions by track">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span class="chip-n">10</span></button>
+          <button type="button" class="chip" data-filter="live" aria-pressed="false"><span class="dot dot-live" aria-hidden="true"></span>Live tests <span class="chip-n">3</span></button>
+          <button type="button" class="chip" data-filter="talk" aria-pressed="false"><span class="dot dot-talk" aria-hidden="true"></span>Talks <span class="chip-n">3</span></button>
+          <button type="button" class="chip" data-filter="hands" aria-pressed="false"><span class="dot dot-hands" aria-hidden="true"></span>Hands-on <span class="chip-n">4</span></button>
+          <p class="filter-status" id="filter-status" role="status" aria-live="polite">Showing all 10 sessions</p>
+        </div>
+
+        <ol class="sessions" id="sessions">
+          <li class="session" data-track="live" data-id="floor-tour">
+            <p class="s-time"><time datetime="10:00">10:00</time><span>30 min</span></p>
+            <div class="s-body">
+              <h3>Strong floor walk-through</h3>
+              <p>Stand on the one-metre-thick floor that anchors every large test and meet the reaction frame up close.</p>
+            </div>
+            <p class="s-meta"><span class="tag tag-live">Live tests</span><span class="s-place">Main test hall</span></p>
+            <a class="s-link" href="#signup" data-session="floor-tour">Reserve<span class="vh"> a place for Strong floor walk-through</span></a>
+          </li>
+          <li class="session" data-track="hands" data-id="truss-bridge">
+            <p class="s-time"><time datetime="10:30">10:30</time><span>45 min</span></p>
+            <div class="s-body">
+              <h3>Build a truss bridge</h3>
+              <p>Card, pins and a target span. For ages 8 and up, and adults are welcome to compete.</p>
+            </div>
+            <p class="s-meta"><span class="tag tag-hands">Hands-on</span><span class="s-place">Workshop</span></p>
+            <a class="s-link" href="#signup" data-session="truss-bridge">Reserve<span class="vh"> a place for Build a truss bridge</span></a>
+          </li>
+          <li class="session" data-track="talk" data-id="bridges-talk">
+            <p class="s-time"><time datetime="10:45">10:45</time><span>20 min</span></p>
+            <div class="s-body">
+              <h3>Why bridges stay up</h3>
+              <p>Tension, compression and the load path, explained with a rope and a few volunteers.</p>
+            </div>
+            <p class="s-meta"><span class="tag tag-talk">Talks</span><span class="s-place">Seminar room</span></p>
+            <a class="s-link" href="#signup" data-session="bridges-talk">Reserve<span class="vh"> a place for Why bridges stay up</span></a>
+          </li>
+          <li class="session" data-track="hands" data-id="bending-bench">
+            <p class="s-time"><time datetime="11:30">11:30</time><span>30 min</span></p>
+            <div class="s-body">
+              <h3>Beam bending bench</h3>
+              <p>Hang weights on real beams and measure the sag with a dial gauge. Then compare it with the demo on this page.</p>
+            </div>
+            <p class="s-meta"><span class="tag tag-hands">Hands-on</span><span class="s-place">Teaching lab</span></p>
+            <a class="s-link" href="#signup" data-session="bending-bench">Reserve<span class="vh"> a place for Beam bending bench</span></a>
+          </li>
+          <li class="session" data-track="live" data-id="shake-table">
+            <p class="s-time"><time datetime="12:00">12:00</time><span>30 min</span></p>
+            <div class="s-body">
+              <h3>Shake table run</h3>
+              <p>A scale building meets a recorded earthquake, with and without dampers.</p>
+            </div>
+            <p class="s-meta"><span class="tag tag-live">Live tests</span><span class="s-place">Dynamics bay</span></p>
+            <a class="s-link" href="#signup" data-session="shake-table">Reserve<span class="vh"> a place for Shake table run</span></a>
+          </li>
+          <li class="session" data-track="talk" data-id="crack-talk">
+            <p class="s-time"><time datetime="13:15">13:15</time><span>20 min</span></p>
+            <div class="s-body">
+              <h3>Reading a crack</h3>
+              <p>What the pattern of cracks in concrete tells an engineer about the forces inside.</p>
+            </div>
+            <p class="s-meta"><span class="tag tag-talk">Talks</span><span class="s-place">Seminar room</span></p>
+            <a class="s-link" href="#signup" data-session="crack-talk">Reserve<span class="vh"> a place for Reading a crack</span></a>
+          </li>
+          <li class="session" data-track="hands" data-id="cylinder-crush">
+            <p class="s-time"><time datetime="13:45">13:45</time><span>30 min</span></p>
+            <div class="s-body">
+              <h3>Crush a concrete cylinder</h3>
+              <p>Guess the breaking load, then watch the press prove you right or wrong.</p>
+            </div>
+            <p class="s-meta"><span class="tag tag-hands">Hands-on</span><span class="s-place">Materials lab</span></p>
+            <a class="s-link" href="#signup" data-session="cylinder-crush">Reserve<span class="vh"> a place for Crush a concrete cylinder</span></a>
+          </li>
+          <li class="session" data-track="hands" data-id="spaghetti-tower">
+            <p class="s-time"><time datetime="14:15">14:15</time><span>30 min</span></p>
+            <div class="s-body">
+              <h3>Spaghetti tower challenge</h3>
+              <p>Twenty sticks, a metre of tape, one marshmallow. The tallest tower still standing wins.</p>
+            </div>
+            <p class="s-meta"><span class="tag tag-hands">Hands-on</span><span class="s-place">Workshop</span></p>
+            <a class="s-link" href="#signup" data-session="spaghetti-tower">Reserve<span class="vh"> a place for Spaghetti tower challenge</span></a>
+          </li>
+          <li class="session" data-track="talk" data-id="timber-talk">
+            <p class="s-time"><time datetime="14:30">14:30</time><span>20 min</span></p>
+            <div class="s-body">
+              <h3>Building tall with timber</h3>
+              <p>How engineered wood is changing what a mid-rise building can be made of.</p>
+            </div>
+            <p class="s-meta"><span class="tag tag-talk">Talks</span><span class="s-place">Seminar room</span></p>
+            <a class="s-link" href="#signup" data-session="timber-talk">Reserve<span class="vh"> a place for Building tall with timber</span></a>
+          </li>
+          <li class="session session-main" data-track="live" data-id="beam-failure">
+            <p class="s-time"><time datetime="15:00">15:00</time><span>45 min</span></p>
+            <div class="s-body">
+              <h3>Beam test to failure <span class="badge">Main event</span></h3>
+              <p>A steel beam is loaded step by step until it yields. Viewing is from behind the safety screens.</p>
+            </div>
+            <p class="s-meta"><span class="tag tag-live">Live tests</span><span class="s-place">Main test hall</span></p>
+            <a class="s-link" href="#signup" data-session="beam-failure">Reserve<span class="vh"> a place for Beam test to failure</span></a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================== DEMO ============================== -->
+    <section id="demo" class="section" aria-labelledby="demo-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <p class="kicker"><span>03</span> Try it now</p>
+            <h2 id="demo-title">Load a beam yourself</h2>
+          </div>
+          <p class="section-lead">Drag the load along the span, change its size, swap the section. The curve and the numbers are computed live from the equations engineers use every day.</p>
+        </header>
+
+        <div class="demo">
+          <div class="demo-stage">
+            <div class="stage-canvas" id="beam-stage">
+              <svg id="beam-svg" class="beam-svg" role="group" aria-label="Simply supported beam, 4 metres long, with a movable point load"></svg>
+            </div>
+            <p class="stage-hint" id="beam-hint">Drag the amber load, or focus it and press the left and right arrow keys. Hold Shift for bigger steps.</p>
+
+            <dl class="readouts" id="readouts">
+              <div class="readout readout-key">
+                <dt>Max deflection</dt>
+                <dd><span class="r-val" id="out-defl">0</span><span class="r-unit">mm</span></dd>
+                <dd class="r-sub"><span id="out-defl-at"></span> <span id="out-defl-ratio"></span></dd>
+              </div>
+              <div class="readout readout-key">
+                <dt>Max moment</dt>
+                <dd><span class="r-val" id="out-moment">0</span><span class="r-unit">kN·m</span></dd>
+                <dd class="r-sub">under the load</dd>
+              </div>
+              <div class="readout">
+                <dt>Left reaction</dt>
+                <dd><span class="r-val" id="out-ra">0</span><span class="r-unit">kN</span></dd>
+                <dd class="r-sub">pinned support</dd>
+              </div>
+              <div class="readout">
+                <dt>Right reaction</dt>
+                <dd><span class="r-val" id="out-rb">0</span><span class="r-unit">kN</span></dd>
+                <dd class="r-sub">roller support</dd>
+              </div>
+            </dl>
+          </div>
+
+          <form class="demo-controls" id="beam-controls" aria-label="Beam demo controls">
+            <div class="ctl">
+              <div class="ctl-head">
+                <label for="load-mag">Load magnitude</label>
+                <output for="load-mag" id="load-mag-out">20 kN</output>
+              </div>
+              <input type="range" id="load-mag" min="1" max="40" step="1" value="20">
+              <div class="ctl-scale" aria-hidden="true"><span>1 kN</span><span>40 kN</span></div>
+            </div>
+
+            <fieldset class="ctl">
+              <legend>Beam section</legend>
+              <div class="sections">
+                <label class="sec">
+                  <input type="radio" name="section" value="i200" checked>
+                  <span class="sec-card">
+                    <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M9 6h22v4.500H22.200v19H31V34H9v-4.500h8.800v-19H9Z"/></svg>
+                    <span class="sec-text"><b>Steel I-section</b><span>200 × 100 × 5.6 × 8.5 mm</span><span class="sec-prop" id="prop-i200"></span></span>
+                  </span>
+                </label>
+                <label class="sec">
+                  <input type="radio" name="section" value="box150">
+                  <span class="sec-card">
+                    <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M8 8h24v24H8Zm3.500 3.500v17h17v-17Z"/></svg>
+                    <span class="sec-text"><b>Steel box</b><span>150 × 150 × 6 mm</span><span class="sec-prop" id="prop-box150"></span></span>
+                  </span>
+                </label>
+                <label class="sec">
+                  <input type="radio" name="section" value="glulam">
+                  <span class="sec-card">
+                    <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M14 4h12v32H14Z"/><path class="sec-lam" d="M14 10.400h12M14 16.800h12M14 23.200h12M14 29.600h12"/></svg>
+                    <span class="sec-text"><b>Glulam timber</b><span>115 × 360 mm</span><span class="sec-prop" id="prop-glulam"></span></span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <p class="ctl-tip"><b>Try this.</b> Timber is far less stiff than steel, yet the glulam beam sags least: its deep section gives it the largest second moment of area, I.</p>
+
+            <div class="ctl ctl-row">
+              <p class="ctl-note" id="beam-scale-note">Span 4.00 m</p>
+              <button type="button" class="btn btn-quiet" id="beam-reset">Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="assumptions">
+          <p><b>Assumptions:</b> Euler-Bernoulli beam theory, linear-elastic material, small deflections, constant EI along the span, shear deformation and self-weight ignored.</p>
+          <p class="formulas"><span>δ(x) = P·b·x·(L² − b² − x²) / (6·L·E·I) for x ≤ a</span><span>M<sub>max</sub> = P·a·b / L</span><span>a = load position, b = L − a</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SIGN UP ============================== -->
+    <section id="signup" class="section section-tint" aria-labelledby="signup-title">
+      <div class="wrap signup-grid">
+        <div class="signup-copy">
+          <p class="kicker"><span>04</span> Join us</p>
+          <h2 id="signup-title">Reserve your place</h2>
+          <p class="section-lead">Entry is free, but the lab floor has limited room. Tell us which session you most want to see and how many of you are coming.</p>
+          <ul class="notes" role="list">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>
+              Closed-toe shoes are required on the lab floor.
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>
+              Step-free access to every area, with seating at all talks.
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>
+              Children under 12 are welcome with an adult.
+            </li>
+          </ul>
+        </div>
+
+        <div class="signup-panel">
+          <form id="signup-form" class="form" novalidate>
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
+              <p class="field-error" id="err-name" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="err-email">
+              <p class="field-error" id="err-email" aria-live="polite"></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-session">Session you most want to see</label>
+                <select id="f-session" name="session" required aria-describedby="err-session">
+                  <option value="">Choose a session</option>
+                  <optgroup label="Live tests">
+                    <option value="floor-tour">10:00 Strong floor walk-through</option>
+                    <option value="shake-table">12:00 Shake table run</option>
+                    <option value="beam-failure">15:00 Beam test to failure</option>
+                  </optgroup>
+                  <optgroup label="Talks">
+                    <option value="bridges-talk">10:45 Why bridges stay up</option>
+                    <option value="crack-talk">13:15 Reading a crack</option>
+                    <option value="timber-talk">14:30 Building tall with timber</option>
+                  </optgroup>
+                  <optgroup label="Hands-on">
+                    <option value="truss-bridge">10:30 Build a truss bridge</option>
+                    <option value="bending-bench">11:30 Beam bending bench</option>
+                    <option value="cylinder-crush">13:45 Crush a concrete cylinder</option>
+                    <option value="spaghetti-tower">14:15 Spaghetti tower challenge</option>
+                  </optgroup>
+                </select>
+                <p class="field-error" id="err-session" aria-live="polite"></p>
+              </div>
+              <div class="field field-narrow">
+                <label for="f-visitors">Visitors</label>
+                <input id="f-visitors" name="visitors" type="number" min="1" max="6" step="1" value="1" inputmode="numeric" required aria-describedby="hint-visitors err-visitors">
+                <p class="field-hint" id="hint-visitors">1 to 6 per booking</p>
+                <p class="field-error" id="err-visitors" aria-live="polite"></p>
+              </div>
+            </div>
+            <button class="btn btn-block" type="submit">Reserve my place</button>
+            <p class="form-foot">We use these details only to manage numbers on the day.</p>
+          </form>
+
+          <div id="signup-done" class="done" hidden tabindex="-1" role="status">
+            <span class="done-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>
+            </span>
+            <h3 id="done-title">You are on the list.</h3>
+            <p id="done-lead">See you on 14 March.</p>
+            <dl class="done-list">
+              <div><dt>Name</dt><dd id="done-name"></dd></div>
+              <div><dt>Email</dt><dd id="done-email"></dd></div>
+              <div><dt>Session</dt><dd id="done-session"></dd></div>
+              <div><dt>Visitors</dt><dd id="done-visitors"></dd></div>
+            </dl>
+            <button type="button" class="btn btn-ghost" id="done-edit">Change details</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">Structures Lab <span class="brand-thin">Open Day</span></p>
+        <p>14 March, 10:00 to 16:00. Free entry, all ages.</p>
+      </div>
+      <div>
+        <p class="footer-h">Find us</p>
+        <p>Engineering Building, Hall B.<br>Follow the amber signs from the main entrance.</p>
+      </div>
+      <div>
+        <p class="footer-h">Questions</p>
+        <p><a href="mailto:openday@structureslab.example">openday@structureslab.example</a></p>
+        <p><a href="#top">Back to top</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

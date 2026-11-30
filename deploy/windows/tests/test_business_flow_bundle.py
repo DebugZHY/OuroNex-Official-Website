@@ -37,12 +37,10 @@ class FlowAssetWiringTests(unittest.TestCase):
         self.assertEqual(eager, [], "the canvas bundle must load on demand, not with the page")
 
     def test_a_loader_fetches_the_bundle_near_the_section(self) -> None:
-        start = self.html.index("data-flow-root")
-        loader = self.html.rindex("<script>", 0, start)
-        block = self.html[loader : self.html.index("</script>", loader)]
+        block = read(ROOT / "assets" / "pages" / "home" / "business-flow.js")
         self.assertIn('assets/business-flow.js', block)
         self.assertIn("IntersectionObserver", block)
-        self.assertIn("DOMContentLoaded", block, "the loader runs in head and needs the section in the DOM")
+        self.assertIn("DOMContentLoaded", read(ROOT / "assets" / "home.js"))
 
     def test_the_canvas_host_wraps_the_static_fallback(self) -> None:
         start = self.html.index('<div class="business-flow" data-flow-root>')
@@ -69,20 +67,18 @@ class FlowAssetWiringTests(unittest.TestCase):
         self.assertIn("bf-loading__bar", block)
 
     def test_the_loader_arms_the_loading_state_and_a_fallback(self) -> None:
-        start = self.html.index("data-flow-root")
-        loader = self.html.rindex("<script>", 0, start)
-        block = self.html[loader : self.html.index("</script>", loader)]
+        block = read(ROOT / "assets" / "pages" / "home" / "business-flow.js")
         # The state is armed in a parse-time script in head: waiting for
         # DOMContentLoaded meant a slow page showed the no-JS diagram for seconds.
-        head_block = self.html[self.html.index("matchMedia(\"(min-width:761px)\"") - 400 : self.html.index("matchMedia(\"(min-width:761px)\"") + 400]
+        head_block = self.html.split("</head>", 1)[0]
         self.assertIn('root.setAttribute("data-flow","loading")', head_block)
         self.assertIn("45000", head_block, "a page that never finishes loading has to show the static diagram")
-        self.assertIn('removeAttribute("data-flow")', block)
-        self.assertIn('data-flow','root.setAttribute("data-flow","loading")')
-        self.assertIn("s.onerror=", block, "a failed download has to fall back to the static diagram")
-        self.assertIn("clearTimeout(window.__ouroFlowTimer)", block, "a slow but working download must not flip to the static diagram")
+        self.assertIn("removeAttribute('data-flow')", block)
+        self.assertIn("root.setAttribute('data-flow', 'loading')", block)
+        self.assertIn("script.onerror =", block, "a failed download has to fall back to the static diagram")
+        self.assertIn("clearTimeout(view.__ouroFlowTimer)", block, "a slow but working download must not flip to the static diagram")
         self.assertIn("__ouroFlowTimer", block, "the head timer is the last resort for a stalled download")
-        self.assertIn('matchMedia("(min-width:761px)")', block, "the canvas never mounts below 761px")
+        self.assertNotIn("matchMedia", block, "the canvas loads at narrow viewport widths too")
 
     def test_the_states_drive_the_visible_layer(self) -> None:
         css = read(ROOT / "assets" / "home.css")

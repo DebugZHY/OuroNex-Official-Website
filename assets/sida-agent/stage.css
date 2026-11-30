@@ -1,0 +1,596 @@
+/* SIDA agent storytelling stage — art-only kinetic paper scene.
+ * Loaded by the parent page next to stage.js. No animations, no transitions:
+ * the host drives every frame through draw(); each frame is a valid still.
+ * Palette: cobalt #3454ce · tangerine #ff9956 · ink #182344 on host #ebeeff. */
+
+.sas-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: #182344;
+  /* typography inherited from the parent page (CJK included) */
+  pointer-events: none;
+  direction: ltr;
+}
+.sas-root,
+.sas-root * {
+  box-sizing: border-box;
+}
+
+/* ---------- backdrop ---------- */
+
+.sas-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(52, 84, 206, 0.13) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+}
+.sas-sheet {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(24, 35, 68, 0.09);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(52, 84, 206, 0.1);
+}
+
+/* ---------- character anchor ---------- */
+
+.sas-char {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 30;
+}
+.sas-char-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.sas-shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(24, 35, 68, 0.2), rgba(24, 35, 68, 0) 70%);
+}
+
+/* ---------- captions ---------- */
+
+.sas-cap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 45;
+  font-weight: 600;
+  color: #182344;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+/* ---------- arrangement containers ---------- */
+
+.sas-a {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: none;
+}
+
+/* ---------- module chips (canonical labels) ---------- */
+
+.sas-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid #182344;
+  color: #182344;
+  font-weight: 650;
+  white-space: nowrap;
+  box-shadow: 0 1.5px 0 rgba(24, 35, 68, 0.18);
+}
+.sas-chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3454ce;
+  flex: 0 0 auto;
+}
+.sas-chip-dot-t {
+  background: #ff9956;
+}
+.sas-chip-text {
+  line-height: 1.35;
+}
+
+/* ---------- stage 0: two doors, outgoing bubble ---------- */
+
+.sas-door {
+  position: absolute;
+  background: #fff;
+  border: 2px solid #182344;
+  border-radius: 16px 16px 10px 10px;
+  box-shadow: 0 3px 0 rgba(24, 35, 68, 0.16);
+}
+.sas-door.is-on {
+  border-color: #3454ce;
+  box-shadow: 0 7px 14px rgba(52, 84, 206, 0.28);
+}
+.sas-door-icon {
+  position: absolute;
+  top: 13%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.sas-door .sas-chip {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.sas-door {
+  pointer-events: auto;
+  cursor: pointer;
+  container-type: inline-size;
+  color: #232f50;
+}
+.sas-door.is-on {
+  background: #fffef9;
+}
+.sas-topic,
+.sas-mini-label {
+  position: absolute;
+  text-align: center;
+  left: 2%;
+  width: 96%;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.sas-topic {
+  top: 36%;
+  font-weight: 700;
+  font-size: clamp(10px, 12cqw, 15px);
+}
+.sas-mini-label {
+  bottom: 8%;
+  font-size: clamp(8px, 8.6cqw, 11px);
+  color: #4c5c7a;
+}
+.sas-session-mini {
+  position: absolute;
+  top: 55%;
+  left: 16%;
+  right: 16%;
+  height: 21%;
+}
+.sas-mini-first,
+.sas-mini-last {
+  position: absolute;
+  border-radius: 5px;
+  width: 70%;
+  height: 42%;
+  background: #a7baf4;
+  left: 0;
+  top: 0;
+}
+.sas-mini-last {
+  left: auto;
+  right: 0;
+  top: 55%;
+  background: #d3dcf7;
+}
+.sas-door-bot .sas-session-mini {
+  left: 28%;
+  right: 28%;
+  background: #ffe0b4;
+  border: 1px solid #c88d4d;
+  transform: rotate(-4deg);
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 #d5b284;
+}
+.sas-door-bot .sas-mini-first,
+.sas-door-bot .sas-mini-last {
+  left: 14%;
+  right: auto;
+  height: 2px;
+  width: 66%;
+  top: 29%;
+  background: #9b743c;
+}
+.sas-door-bot .sas-mini-last {
+  width: 50%;
+  top: 61%;
+}
+
+.sas-bubble {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  background: #fff;
+  border: 1.5px solid #182344;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(24, 35, 68, 0.16);
+  opacity: 0;
+}
+.sas-bubble::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  bottom: -5.5px;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-right: 1.5px solid #182344;
+  border-bottom: 1.5px solid #182344;
+  transform: rotate(45deg);
+}
+.sas-bubble-text {
+  font-weight: 600;
+  color: #182344;
+  white-space: nowrap;
+}
+.sas-streak {
+  position: absolute;
+  left: -28px;
+  top: 42%;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(52, 84, 206, 0.5);
+  opacity: 0;
+}
+.sas-streak-b {
+  width: 11px;
+  top: 62%;
+  left: -22px;
+}
+
+.sas-pulse {
+  position: absolute;
+  border: 2px solid #ff9956;
+  border-radius: 50%;
+  background: rgba(255, 153, 86, 0.1);
+  opacity: 0;
+}
+
+/* ---------- stage 1: task sheets, write, stake ---------- */
+
+.sas-task {
+  position: absolute;
+  background: #fff;
+  border: 1.5px solid #182344;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(24, 35, 68, 0.1);
+}
+.sas-line {
+  position: absolute;
+  left: 10%;
+  width: 62%;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(24, 35, 68, 0.32);
+}
+.sas-tick {
+  position: absolute;
+  right: 12%;
+  top: 64%;
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid #ff9956;
+  border-bottom: 2px solid #ff9956;
+  transform: rotate(-45deg);
+}
+.sas-task-title,
+.sas-task-file {
+  position: absolute;
+  left: 9%;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+.sas-task-title {
+  top: 15%;
+  font-size: clamp(10px, 1vw, 14px);
+  font-weight: 700;
+}
+.sas-task-file {
+  top: 56%;
+  font: clamp(9px, 0.8vw, 11px) var(--mono);
+  color: #58678c;
+}
+.sas-task .sas-tick {
+  right: 7%;
+  top: 74%;
+}
+.sas-claim-label {
+  position: absolute;
+  top: 38%;
+  left: 9%;
+  font-size: clamp(9px, 0.78vw, 12px);
+  font-weight: 600;
+  color: #254a68;
+}
+.sas-file .sas-line {
+  top: 71% !important;
+}
+.sas-file .sas-line ~ .sas-line {
+  display: none;
+}
+
+.sas-file {
+  position: absolute;
+  background: #fff;
+  border: 1.5px solid #182344;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(24, 35, 68, 0.14);
+  overflow: hidden;
+}
+.sas-file-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 32%;
+  background: #3454ce;
+}
+.sas-file-name {
+  position: absolute;
+  top: 5%;
+  left: 8%;
+  color: #fff;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.sas-ink {
+  position: absolute;
+  left: 12%;
+  top: 72%;
+  width: 74%;
+  height: 3px;
+  border-radius: 3px;
+  background: #182344;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.sas-pen {
+  position: absolute;
+  width: 40px;
+  height: 30px;
+  opacity: 0;
+}
+.sas-pen-body {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  width: 26px;
+  height: 9px;
+  border-radius: 2px 5px 5px 2px;
+  background: #ff9956;
+  border: 1px solid rgba(24, 35, 68, 0.45);
+}
+.sas-pen-nib {
+  position: absolute;
+  top: 15px;
+  left: 3px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 9px solid #182344;
+}
+
+.sas-stake {
+  position: absolute;
+  opacity: 0;
+}
+.sas-stake-pole {
+  position: absolute;
+  left: 8px;
+  top: 3px;
+  width: 2.5px;
+  height: 23px;
+  border-radius: 2px;
+  background: #182344;
+}
+.sas-stake-flag {
+  position: absolute;
+  left: 10.5px;
+  top: 3px;
+  width: 14px;
+  height: 10px;
+  background: #3454ce;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 34% 50%);
+}
+
+/* ---------- stage 2: workflow track, nodes, expert capsule ---------- */
+
+.sas-track {
+  position: absolute;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #3454ce, #7a95e8);
+}
+.sas-node {
+  position: absolute;
+  background: #fff;
+  border: 2px solid #182344;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 0 rgba(24, 35, 68, 0.15);
+  opacity: 0;
+}
+.sas-ord {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-weight: 650;
+  color: #26375b;
+  line-height: 1.3;
+}
+.sas-ring {
+  position: absolute;
+  border: 2.5px solid #ff9956;
+  border-radius: 50%;
+  opacity: 0;
+}
+.sas-capsule {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  background: #fff;
+  border: 2px solid #3454ce;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 rgba(52, 84, 206, 0.3);
+  opacity: 0;
+}
+.sas-caps-glyph {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #ff9956;
+  box-shadow: 0 0 0 2.5px rgba(255, 153, 86, 0.3);
+  flex: 0 0 auto;
+}
+.sas-caps-text {
+  font-weight: 650;
+  color: #182344;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+/* ---------- stage 3: folder, deliverables, bookmark ---------- */
+
+.sas-session {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+}
+.sas-session .sas-chip {
+  position: relative;
+}
+.sas-finish-msg {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  min-width: 74px;
+  white-space: nowrap;
+  padding: 6px 10px;
+  border-radius: 3px 12px 12px 12px;
+  border: 1px solid #c0cded;
+  background: #e5ebff;
+  color: #304a8e;
+  font-weight: 650;
+  font-size: clamp(9px, 0.96vw, 13px);
+}
+.sas-receipt {
+  position: absolute;
+  bottom: 11%;
+  left: 12%;
+  color: #435680;
+  font-weight: 600;
+  font-size: clamp(10px, 1vw, 14px);
+  letter-spacing: 0.015em;
+}
+.sas-ffront,
+.sas-deliv {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.sas-char-img {
+  transform-origin: 51% 95%;
+}
+.sas-sess-glyph {
+  flex: 0 0 auto;
+}
+
+.sas-fback {
+  position: absolute;
+  background: #f4f6ff;
+  border: 2px solid #182344;
+  border-radius: 10px 10px 8px 8px;
+  opacity: 0;
+}
+.sas-fback::after {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 12px;
+  width: 46px;
+  height: 11px;
+  background: #f4f6ff;
+  border: 2px solid #182344;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+}
+.sas-ffront {
+  position: absolute;
+  background: #fff;
+  border: 2px solid #182344;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  clip-path: polygon(0 34%, 100% 8%, 100% 100%, 0 100%);
+  opacity: 0;
+  z-index: 22;
+}
+.sas-a3 > .sas-chip {
+  z-index: 24;
+}
+
+.sas-deliv {
+  position: absolute;
+  background: #fff;
+  border: 1.5px solid #182344;
+  border-radius: 5px;
+  box-shadow: 0 2px 6px rgba(24, 35, 68, 0.16);
+  opacity: 0;
+  z-index: 20;
+}
+.sas-deliv-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26%;
+  background: #3454ce;
+  border-radius: 3px 3px 0 0;
+}
+.sas-deliv-head-t {
+  background: #ff9956;
+}
+.sas-deliv-name {
+  position: absolute;
+  top: 3.5%;
+  left: 8%;
+  color: #fff;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.sas-rib {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  opacity: 0;
+}
+.sas-rib-flag {
+  position: absolute;
+  background: #ff9956;
+  border: 1px solid rgba(24, 35, 68, 0.35);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 68%, 0 100%);
+  opacity: 0;
+}

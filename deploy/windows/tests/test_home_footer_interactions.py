@@ -1,4 +1,4 @@
-"""Home footer social alert and navigation interaction tests."""
+"""Homepage social alert and primary navigation interaction tests."""
 
 from __future__ import annotations
 
@@ -46,12 +46,12 @@ assert.deepEqual(alerts, ['Coming soon', 'Coming soon']);
         )
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
 
-    def test_footer_navigation_uses_the_home_section_scroller(self) -> None:
+    def test_primary_navigation_uses_the_home_section_scroller(self) -> None:
         result = run_node(
             r"""
 const assert = require('node:assert/strict');
 const api = require('./assets/home.js');
-assert.equal(api.NAV_LINK_SELECTOR, '.nav-primary a[href], .footer-nav a[href]');
+assert.ok(api.NAV_LINK_SELECTOR.split(',').map(selector => selector.trim()).includes('.nav-primary a[href]'));
 """
         )
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)

@@ -1,8 +1,8 @@
 {
   "home.meta-description": {
     "en": "Meet SIDA, the AI agent built for everyday structural engineering. Professional tools and specialist workflows save time and effort.",
-    "zh-CN": "认识 SIDA——专为日常结构工程打造的 AI 智能体。专业工具与专家工作流，帮助您省时省力。",
-    "zh-TW": "認識 SIDA——專為日常結構工程打造的 AI 智能代理。專業工具與專家工作流程，助您節省時間與精力。"
+    "zh-CN": "SIDA 是面向结构工程日常工作的 AI 智能体。通过专业工具和专家工作流，减少重复操作，把时间留给工程判断。",
+    "zh-TW": "SIDA 是為結構工程日常工作而設的 AI 智能代理。透過專業工具和專家工作流程，減少重複操作，把時間留給工程判斷。"
   },
   "home.meta-title": {
     "en": "OuroNex | AI Agent for Structural Engineering",
@@ -16,28 +16,13 @@
   },
   "home.hero-description": {
     "en": "Built for engineering, with long task chains, complex decisions, and effortless execution.",
-    "zh-CN": "为工程而生，能处理长任务链与复杂决策，执行毫不费力。",
-    "zh-TW": "為工程而生，能處理長任務鏈與複雜決策，執行毫不費力。"
+    "zh-CN": "SIDA 为工程而生。从多步任务到复杂决策，帮你理清头绪，从容推进。",
+    "zh-TW": "SIDA 為工程而生。從多道工序到複雜決策，助你理清頭緒，從容推進。"
   },
   "home.explore-features": {
     "en": "Explore the Features",
-    "zh-CN": "探索功能",
-    "zh-TW": "探索功能"
-  },
-  "home.product-demo-label": {
-    "en": "SIDA product demonstration",
-    "zh-CN": "SIDA 产品演示",
-    "zh-TW": "SIDA 產品示範"
-  },
-  "home.product-demo": {
-    "en": "SIDA / Product demo",
-    "zh-CN": "SIDA / 产品演示",
-    "zh-TW": "SIDA / 產品示範"
-  },
-  "home.preview": {
-    "en": "Preview",
-    "zh-CN": "预览",
-    "zh-TW": "預覽"
+    "zh-CN": "查看功能",
+    "zh-TW": "查看功能"
   },
   "home.product-demonstration": {
     "en": "Product demonstration",
@@ -136,12 +121,12 @@
   },
   "home.public-release": {
     "en": "Public release coming later",
-    "zh-CN": "公开版本稍后发布",
-    "zh-TW": "公開版本稍後發佈"
+    "zh-CN": "正式版稍后开放",
+    "zh-TW": "正式版稍後開放"
   },
   "home.request-access": {
     "en": "Request early access",
-    "zh-CN": "申请抢先体验",
+    "zh-CN": "申请提前体验",
     "zh-TW": "申請優先體驗"
   },
   "home.free": {
@@ -411,8 +396,8 @@
   },
   "home.how-work": {
     "en": "How We Work with You",
-    "zh-CN": "我们如何与您合作",
-    "zh-TW": "我們如何與您合作"
+    "zh-CN": "与我们合作",
+    "zh-TW": "與我們合作"
   },
   "home.see-plans": {
     "en": "See the plans",
@@ -511,13 +496,13 @@
   },
   "home.about-title": {
     "en": "An Engineering-Led AI Company",
-    "zh-CN": "以工程为本的 AI 公司",
-    "zh-TW": "以工程為本的 AI 公司"
+    "zh-CN": "从工程实践出发的 AI 公司",
+    "zh-TW": "從工程實務出發的 AI 公司"
   },
   "home.about-lede": {
-    "en": "OuroNex’s aims at revolutionizing productivity in engineering fields. Through SIDA, we deliver tailored SaaS solutions and workflows that make AI transformation accessible to clients at every career stage, whatever their needs.",
-    "zh-CN": "OuroNex 致力于推动工程领域的生产力变革。通过 SIDA，我们提供贴合实际需求的 SaaS 解决方案与工作流，让处于不同职业阶段、有不同需求的客户，都能以适合自己的方式推进 AI 转型。",
-    "zh-TW": "OuroNex 致力於推動工程領域的生產力變革。透過 SIDA，我們提供切合實際需求的 SaaS 解決方案與工作流程，讓處於不同職業階段、有不同需求的客戶，都能以適合自己的方式推進 AI 轉型。"
+    "en": "OuroNex’s aims at revolutionizing productivity in engineering fields. Through SIDA, we deliver tailored AI automation solutions for clients at every career stage, whatever their needs.",
+    "zh-CN": "OuroNex 希望让工程工作更高效。我们以 SIDA 为基础，为不同职业阶段的工程从业者按需设计 AI 自动化方案。",
+    "zh-TW": "OuroNex 希望提升工程工作的效率。我們以 SIDA 為基礎，為處於不同職業階段的工程從業者按需要設計 AI 自動化方案。"
   },
   "home.about-founder-name": {
     "en": "Mr. Haoyi ZHANG",
@@ -536,58 +521,58 @@
   },
   "home.flow-entry-1-kicker": {
     "en": "No clear picture yet",
-    "zh-CN": "还没想清楚",
-    "zh-TW": "還沒想清楚"
+    "zh-CN": "探索阶段",
+    "zh-TW": "探索階段"
   },
   "home.flow-entry-1-title": {
     "en": "On-site consultation",
     "zh-CN": "现场咨询",
-    "zh-TW": "現場諮詢"
+    "zh-TW": "到場諮詢"
   },
   "home.flow-entry-1-copy": {
     "en": "Inspect your workflow for potential automation.",
-    "zh-CN": "检视您的工作流程，找出可自动化的环节。",
-    "zh-TW": "檢視您的工作流程，找出可自動化的環節。"
+    "zh-CN": "一起梳理日常工序，找出适合自动化的环节。",
+    "zh-TW": "一起梳理日常工序，找出適合自動化的環節。"
   },
   "home.flow-entry-2-kicker": {
     "en": "Scope already defined",
-    "zh-CN": "范围已经明确",
-    "zh-TW": "範圍已經明確"
+    "zh-CN": "需求已明确",
+    "zh-TW": "需求已明確"
   },
   "home.flow-entry-2-title": {
     "en": "Plan refinement",
-    "zh-CN": "方案细化",
-    "zh-TW": "方案細化"
+    "zh-CN": "细化方案",
+    "zh-TW": "細化方案"
   },
   "home.flow-entry-2-copy": {
     "en": "Align your need with our delivery.",
-    "zh-CN": "让您的需求与我们的交付方式相匹配。",
-    "zh-TW": "讓您的需求與我們的交付方式相匹配。"
+    "zh-CN": "把已明确的需求落实为具体的交付内容。",
+    "zh-TW": "把已明確的需求落實為具體的交付內容。"
   },
   "home.flow-entry-3-kicker": {
     "en": "Want to see it working",
-    "zh-CN": "想先看到效果",
-    "zh-TW": "想先看到效果"
+    "zh-CN": "先看实际效果",
+    "zh-TW": "先看實際效果"
   },
   "home.flow-entry-3-title": {
     "en": "Pilot first",
-    "zh-CN": "先做试点",
-    "zh-TW": "先做試點"
+    "zh-CN": "项目试点",
+    "zh-TW": "項目試點"
   },
   "home.flow-entry-3-copy": {
     "en": "One real project runs on SIDA before any invoice.",
-    "zh-CN": "先用一个真实项目运行 SIDA，之后才涉及费用。",
-    "zh-TW": "先用一個真實項目運行 SIDA，之後才涉及費用。"
+    "zh-CN": "先用 SIDA 跑通一个真实项目，再开具账单。",
+    "zh-TW": "先用 SIDA 跑通一個真實項目，再發出賬單。"
   },
   "home.flow-band-title": {
     "en": "Match to what you need",
-    "zh-CN": "按实际需求匹配",
-    "zh-TW": "按實際需求匹配"
+    "zh-CN": "按需求选择合作方式",
+    "zh-TW": "按需要選擇合作方式"
   },
   "home.flow-band-note": {
     "en": "Agreed in one conversation",
-    "zh-CN": "一次沟通即可确定",
-    "zh-TW": "一次溝通即可確定"
+    "zh-CN": "沟通后共同确定",
+    "zh-TW": "商討後共同確定"
   },
   "home.flow-lane-1-kicker": {
     "en": "Ready to run",
@@ -600,14 +585,14 @@
     "zh-TW": "直接使用 SIDA"
   },
   "home.flow-lane-1-copy": {
-    "en": "Use built-in tools for free, with your own AI models.",
-    "zh-CN": "免费使用内置工具，搭配您自己的 AI 模型。",
-    "zh-TW": "免費使用內置工具，搭配您自己的 AI 模型。"
+    "en": "Use built-in tools and connectors for free, with your own models.",
+    "zh-CN": "接入自己的模型，免费使用内置工具和连接器。",
+    "zh-TW": "接入自己的模型，免費使用內置工具和連接器。"
   },
   "home.flow-lane-2-kicker": {
     "en": "Your process, not ours",
-    "zh-CN": "您的流程，而非我们的",
-    "zh-TW": "您的流程，而非我們的"
+    "zh-CN": "沿用现有工序",
+    "zh-TW": "沿用現有工序"
   },
   "home.flow-lane-2-title": {
     "en": "Workflow automation",
@@ -616,13 +601,13 @@
   },
   "home.flow-lane-2-copy": {
     "en": "Your process modelled as a SIDA flowchart, with your approvals.",
-    "zh-CN": "把您的流程画成 SIDA 流程图，审批环节由您确认。",
-    "zh-TW": "把您的流程畫成 SIDA 流程圖，審批環節由您確認。"
+    "zh-CN": "在 SIDA 中编排现有流程，审批节点由您决定。",
+    "zh-TW": "在 SIDA 編排現有流程，審批環節由您決定。"
   },
   "home.flow-lane-3-kicker": {
     "en": "Nothing off the shelf fits",
-    "zh-CN": "现成工具不够用",
-    "zh-TW": "現成工具不夠用"
+    "zh-CN": "需要专用工具",
+    "zh-TW": "需要專用工具"
   },
   "home.flow-lane-3-title": {
     "en": "Customized SaaS",
@@ -631,13 +616,13 @@
   },
   "home.flow-lane-3-copy": {
     "en": "Tools for your need, integrated into SIDA.",
-    "zh-CN": "按需求定制的工具，集成至 SIDA。",
-    "zh-TW": "按需求度身訂製的工具，整合至 SIDA。"
+    "zh-CN": "按您的工作需求开发工具，并接入 SIDA。",
+    "zh-TW": "按您的工作需要開發工具，並接入 SIDA。"
   },
   "home.flow-final-title": {
     "en": "All needs land on the same platform - SIDA",
-    "zh-CN": "所有需求，最终汇入同一平台——SIDA",
-    "zh-TW": "所有需求，最終匯入同一平台——SIDA"
+    "zh-CN": "常用工具、工作流与定制应用，都可在 SIDA 中使用",
+    "zh-TW": "常用工具、工作流程及度身訂造的應用，均可在 SIDA 使用"
   },
   "home.about-advisor-name": {
     "en": "Ir Prof. Siwei LIU",
@@ -694,6 +679,11 @@
     "zh-CN": "董事兼行政总裁",
     "zh-TW": "董事兼行政總裁"
   },
+  "home.about-coo-role": {
+    "en": "COO",
+    "zh-CN": "首席运营官",
+    "zh-TW": "首席營運官"
+  },
   "home.tendering": {
     "en": "Tendering",
     "zh-CN": "投标",
@@ -706,13 +696,13 @@
   },
   "home.plan-free-description": {
     "en": "Core capabilities open to every users and your own LLM models",
-    "zh-CN": "核心能力向所有用户开放，并支持接入您自己的 LLM 模型。",
-    "zh-TW": "核心能力向所有用戶開放，並支援接入您自己的 LLM 模型。"
+    "zh-CN": "核心功能向所有用户开放，也可接入自己的大语言模型。",
+    "zh-TW": "所有用戶均可使用核心功能，亦可接入自己的大型語言模型。"
   },
   "home.plan-enterprise-description": {
     "en": "Additional services tailored for your practices.",
-    "zh-CN": "为您的业务量身定制的附加服务。",
-    "zh-TW": "為您的業務度身訂製的附加服務。"
+    "zh-CN": "按团队的工程实践和业务需求提供专属服务。",
+    "zh-TW": "按團隊的工程實務和業務需要提供專屬服務。"
   },
   "home.plan-early-access": {
     "en": "Early access",
@@ -726,8 +716,8 @@
   },
   "home.plan-custom-workflows": {
     "en": "Custom workflows",
-    "zh-CN": "自定义工作流",
-    "zh-TW": "自訂工作流程"
+    "zh-CN": "定制工作流",
+    "zh-TW": "度身訂造工作流程"
   },
   "home.plan-custom-saas": {
     "en": "Custom SaaS",
@@ -736,38 +726,38 @@
   },
   "home.enterprise-examples": {
     "en": "Potential Applications",
-    "zh-CN": "潜在应用",
-    "zh-TW": "潛在應用"
+    "zh-CN": "工程应用场景",
+    "zh-TW": "工程應用場景"
   },
   "home.enterprise-examples-description": {
     "en": "Enabling Automation in various engineering projects with SIDA",
-    "zh-CN": "借助 SIDA，在各类工程项目中实现自动化。",
-    "zh-TW": "藉助 SIDA，在各類工程項目中實現自動化。"
+    "zh-CN": "看看 SIDA 如何协助规划项目、优化设计、准备投标及建立 BIM 模型。",
+    "zh-TW": "看看 SIDA 如何協助規劃項目、優化設計、準備投標及建立 BIM 模型。"
   },
   "home.plan-tools-copy": {
     "en": "Engineering, office and data tools in one workspace.",
-    "zh-CN": "工程、办公与数据工具，汇集于同一工作空间。",
-    "zh-TW": "工程、辦公與資料工具，匯集於同一工作空間。"
+    "zh-CN": "在同一工作区使用工程、办公和数据处理工具。",
+    "zh-TW": "在同一工作空間使用工程、辦公和資料處理工具。"
   },
   "home.plan-computer-copy": {
-    "en": "Work across desktop and browser applications.",
-    "zh-CN": "跨桌面和浏览器应用完成操作。",
-    "zh-TW": "跨桌面和瀏覽器應用完成操作。"
+    "en": "Connect your licensed tools with our curated MCP and skills.",
+    "zh-CN": "通过精选的 MCP 和技能，调用您已获授权的工具。",
+    "zh-TW": "透過精選的 MCP 和技能，調用您已獲授權的工具。"
   },
   "home.plan-data-copy": {
     "en": "omniscient in-house AI expert for your siloed documents, 100% localized and secure",
-    "zh-CN": "让内部 AI 专家全面掌握分散的文档，100% 本地化且安全。",
-    "zh-TW": "讓內部 AI 專家全面掌握分散的文件，100% 本地化且安全。"
+    "zh-CN": "由内部 AI 专家查阅分散的文档，资料始终留在本地。",
+    "zh-TW": "讓內部 AI 專家查閱分散各處的文件，資料始終保留在本機。"
   },
   "home.plan-saas-copy": {
     "en": "Purpose-built engineering applications, full integration into SIDA.",
-    "zh-CN": "专为工程需求打造的应用，完整集成至 SIDA。",
-    "zh-TW": "專為工程需求打造的應用，完整整合至 SIDA。"
+    "zh-CN": "按工程需求开发应用，并接入 SIDA 工作区。",
+    "zh-TW": "按工程需要開發應用程式，並接入 SIDA 工作空間。"
   },
   "home.plan-workflows-copy": {
     "en": "Pre-built by us and ready for your action.",
-    "zh-CN": "由我们预先构建，随时投入使用。",
-    "zh-TW": "由我們預先建構，隨時投入使用。"
+    "zh-CN": "我们按需搭建工作流，交付后即可使用。",
+    "zh-TW": "我們按需要建立工作流程，交付後即可使用。"
   },
   "home.plan-workflows": {
     "en": "Workflows",
@@ -776,8 +766,8 @@
   },
   "home.plan-free-workflows-copy": {
     "en": "Build and refine your own workflows with AI or your hand",
-    "zh-CN": "借助 AI 或手动构建并完善您自己的工作流。",
-    "zh-TW": "藉助 AI 或手動建構並完善您自己的工作流程。"
+    "zh-CN": "可以手动搭建工作流，也可以请 AI 协助编排和调整。",
+    "zh-TW": "可自行編排工作流程，也可請 AI 協助建立和調整。"
   },
   "home.plan-engineering-database": {
     "en": "Engineering database",
@@ -786,8 +776,8 @@
   },
   "home.plan-engineering-database-copy": {
     "en": "Comprehensive answer for engineering compliance from AI experts.",
-    "zh-CN": "由 AI 专家提供全面的工程合规解答。",
-    "zh-TW": "由 AI 專家提供全面的工程合規解答。"
+    "zh-CN": "向 AI 专家查询工程合规问题，了解相关规范要求。",
+    "zh-TW": "向 AI 專家查詢工程合規問題，了解相關規例及守則要求。"
   },
   "home.plan-data-protection": {
     "en": "Data protection",
@@ -796,8 +786,8 @@
   },
   "home.plan-data-protection-copy": {
     "en": "All tools run locally, privacy and security fully guaranteed.",
-    "zh-CN": "所有工具均在本地运行，隐私与安全得到全面保障。",
-    "zh-TW": "所有工具均在本地執行，隱私與安全得到全面保障。"
+    "zh-CN": "所有工具均在本地运行，让项目数据留在本地。",
+    "zh-TW": "所有工具均在本機運行，項目資料保留在本機。"
   },
   "home.application-workflow-title": {
     "en": "Engineering scenarios — Project Planning, Design Optimization, Tendering and BIM Modelling",
@@ -808,5 +798,270 @@
     "en": "Project Planning · Design Optimization · Tendering · BIM Modelling",
     "zh-CN": "项目规划 · 设计优化 · 投标 · BIM 建模",
     "zh-TW": "項目規劃 · 設計優化 · 投標 · BIM 建模"
+  },
+  "pricing.nav": {
+    "en": "Pricing",
+    "zh-CN": "价格",
+    "zh-TW": "價格"
+  },
+  "pricing.eyebrow": {
+    "en": "SIDA / LICENCES",
+    "zh-CN": "SIDA / 许可方案",
+    "zh-TW": "SIDA / 授權方案"
+  },
+  "pricing.title": {
+    "en": "Choose your plan",
+    "zh-CN": "选择方案",
+    "zh-TW": "選擇方案"
+  },
+  "pricing.freeHeroTitle": {
+    "en": "Free for personal, non-commercial use",
+    "zh-CN": "个人非商业使用免费",
+    "zh-TW": "個人非商業使用免費"
+  },
+  "pricing.freeSuperAgents": {
+    "en": "Super-agents",
+    "zh-CN": "超级智能体",
+    "zh-TW": "超級智能代理"
+  },
+  "pricing.freeComputerUse": {
+    "en": "MCP & Computer use",
+    "zh-CN": "MCP 与电脑操作",
+    "zh-TW": "MCP 與電腦操作"
+  },
+  "pricing.freeOwnModels": {
+    "en": "Use your own AI models",
+    "zh-CN": "接入自己的 AI 模型",
+    "zh-TW": "接入自己的 AI 模型"
+  },
+  "pricing.billing": {
+    "en": "Billing period",
+    "zh-CN": "计费周期",
+    "zh-TW": "計費週期"
+  },
+  "pricing.monthly": {
+    "en": "Monthly",
+    "zh-CN": "按月",
+    "zh-TW": "按月"
+  },
+  "pricing.yearly": {
+    "en": "Yearly",
+    "zh-CN": "按年",
+    "zh-TW": "按年"
+  },
+  "pricing.currency": {
+    "en": "Currency",
+    "zh-CN": "币种",
+    "zh-TW": "幣種"
+  },
+  "pricing.notice": {
+    "en": "HKD is the base price. Yearly totals equal 12 months, with no extra discount. Other currencies are approximate; your quotation confirms the final amount and service scope.",
+    "zh-CN": "价格以港币为准。年付按 12 个月计费，暂不设额外折扣。其他币种的金额仅供参考，最终金额与服务范围以报价为准。",
+    "zh-TW": "價格以港幣為準。年繳按 12 個月收費，暫不設額外折扣。其他幣種的金額只供參考，最終金額及服務範圍以報價為準。"
+  },
+  "pricing.fxLoading": {
+    "en": "Loading reference exchange rates… {source}",
+    "zh-CN": "正在获取参考汇率… {source}",
+    "zh-TW": "正在取得參考匯率… {source}"
+  },
+  "pricing.fxBase": {
+    "en": "Reference rates for other currencies · Source: {source}",
+    "zh-CN": "其他币种的参考汇率 · 来源：{source}",
+    "zh-TW": "其他幣別的參考匯率 · 來源：{source}"
+  },
+  "pricing.fxReady": {
+    "en": "Reference rates dated {date} · Source: {source}",
+    "zh-CN": "参考汇率日期：{date} · 来源：{source}",
+    "zh-TW": "參考匯率日期：{date} · 來源：{source}"
+  },
+  "pricing.fxError": {
+    "en": "Exchange rates unavailable. Please view HKD prices or try again later. {source}",
+    "zh-CN": "暂时无法获取汇率；请查看港币价格或稍后重试。 {source}",
+    "zh-TW": "暫時無法取得匯率；請查看港幣價格或稍後重試。 {source}"
+  },
+  "pricing.select": {
+    "en": "Choose a licence",
+    "zh-CN": "选择许可方案",
+    "zh-TW": "選擇授權方案"
+  },
+  "pricing.none": {
+    "en": "No licence",
+    "zh-CN": "无需许可",
+    "zh-TW": "無需授權"
+  },
+  "pricing.noneDesc": {
+    "en": "For personal exploration",
+    "zh-CN": "供个人体验",
+    "zh-TW": "供個人體驗"
+  },
+  "pricing.starter": {
+    "en": "Starter licence",
+    "zh-CN": "入门许可",
+    "zh-TW": "入門授權"
+  },
+  "pricing.starterDesc": {
+    "en": "For one professional",
+    "zh-CN": "适合独立执业",
+    "zh-TW": "適合獨立執業"
+  },
+  "pricing.team": {
+    "en": "Team licence",
+    "zh-CN": "团队许可",
+    "zh-TW": "團隊授權"
+  },
+  "pricing.teamDesc": {
+    "en": "For collaborative practice",
+    "zh-CN": "适合多人协作",
+    "zh-TW": "適合多人協作"
+  },
+  "pricing.freeBill": {
+    "en": "Free for personal use",
+    "zh-CN": "个人使用免费",
+    "zh-TW": "個人使用免費"
+  },
+  "pricing.pending": {
+    "en": "Rate unavailable",
+    "zh-CN": "汇率暂缺",
+    "zh-TW": "匯率暫缺"
+  },
+  "pricing.pendingBill": {
+    "en": "View the HKD base price",
+    "zh-CN": "请查看港币基准价",
+    "zh-TW": "請查看港幣基準價"
+  },
+  "pricing.monthUnit": {
+    "en": "per {unit} / month",
+    "zh-CN": "每{unit}／月",
+    "zh-TW": "每{unit}／月"
+  },
+  "pricing.yearUnit": {
+    "en": "per {unit} / year",
+    "zh-CN": "每{unit}／年",
+    "zh-TW": "每{unit}／年"
+  },
+  "pricing.memberUnit": {
+    "en": "member",
+    "zh-CN": "成员",
+    "zh-TW": "成員"
+  },
+  "pricing.teamUnit": {
+    "en": "team",
+    "zh-CN": "团队",
+    "zh-TW": "團隊"
+  },
+  "pricing.base1": {
+    "en": "Built-in engineering and office tools",
+    "zh-CN": "内置工程与办公工具",
+    "zh-TW": "內建工程與辦公工具"
+  },
+  "pricing.base2": {
+    "en": "Local workflows with your own AI models",
+    "zh-CN": "在本地运行工作流，并接入自己的 AI 模型",
+    "zh-TW": "在本機運行工作流程，並接入自己的 AI 模型"
+  },
+  "pricing.base3": {
+    "en": "Personal, non-commercial use",
+    "zh-CN": "个人非商业用途",
+    "zh-TW": "個人非商業用途"
+  },
+  "pricing.inheritBase": {
+    "en": "Everything in No licence",
+    "zh-CN": "包含免费使用的全部功能",
+    "zh-TW": "包含免費使用的全部功能"
+  },
+  "pricing.starter1": {
+    "en": "Commercial use for one member",
+    "zh-CN": "供一名成员作商业用途",
+    "zh-TW": "供一名成員作商業用途"
+  },
+  "pricing.starter2": {
+    "en": "Standard product updates and email support",
+    "zh-CN": "常规产品更新与邮件支持",
+    "zh-TW": "常規產品更新及電郵支援"
+  },
+  "pricing.inheritStarter": {
+    "en": "Everything in Starter licence",
+    "zh-CN": "包含入门许可的全部功能",
+    "zh-TW": "包含入門授權的全部功能"
+  },
+  "pricing.team1": {
+    "en": "Commercial use for multiple members",
+    "zh-CN": "供多名成员作商业用途",
+    "zh-TW": "供多名成員作商業用途"
+  },
+  "pricing.team2": {
+    "en": "Shared workflow rollout and onboarding",
+    "zh-CN": "部署共享工作流，并协助团队上手",
+    "zh-TW": "部署共享工作流程，並協助團隊上手"
+  },
+  "pricing.team3": {
+    "en": "Priority team support",
+    "zh-CN": "团队优先获得支持",
+    "zh-TW": "團隊優先獲得支援"
+  },
+  "pricing.new": {
+    "en": "Added",
+    "zh-CN": "新增",
+    "zh-TW": "新增"
+  },
+  "pricing.early": {
+    "en": "Request early access",
+    "zh-CN": "申请抢先体验",
+    "zh-TW": "申請優先體驗"
+  },
+  "pricing.contact": {
+    "en": "Discuss this licence",
+    "zh-CN": "咨询此方案",
+    "zh-TW": "查詢此方案"
+  },
+  "pricing.enterprise": {
+    "en": "Need a tailored rollout?",
+    "zh-CN": "需要定制部署？",
+    "zh-TW": "需要訂製部署？"
+  },
+  "pricing.enterpriseCopy": {
+    "en": "Tell us about your team, tools and workflows. We can scope an enterprise engagement with you.",
+    "zh-CN": "告诉我们你的团队规模、工具和工作流，我们可以共同确定企业服务范围。",
+    "zh-TW": "告訴我們你的團隊規模、工具和工作流程，我們可以共同確定企業服務範圍。"
+  },
+  "pricing.enterpriseCta": {
+    "en": "Contact OuroNex",
+    "zh-CN": "联系 OuroNex",
+    "zh-TW": "聯絡 OuroNex"
+  },
+  "pricing.faq": {
+    "en": "Good to know",
+    "zh-CN": "常见问题",
+    "zh-TW": "常見問題"
+  },
+  "pricing.q1": {
+    "en": "Can I use SIDA without a licence?",
+    "zh-CN": "没有许可也能使用 SIDA 吗？",
+    "zh-TW": "沒有授權也能使用 SIDA 嗎？"
+  },
+  "pricing.a1": {
+    "en": "The No licence option is intended for personal, non-commercial use. Commercial use requires an agreed licence.",
+    "zh-CN": "无需许可方案适用于个人非商业用途。商业用途需另行确认许可。",
+    "zh-TW": "無需授權方案適用於個人非商業用途。商業用途需另行確認授權。"
+  },
+  "pricing.q2": {
+    "en": "Does the price include AI model usage?",
+    "zh-CN": "价格包含 AI 模型用量吗？",
+    "zh-TW": "價格包含 AI 模型用量嗎？"
+  },
+  "pricing.a2": {
+    "en": "SIDA can use models you already subscribe to or provide. Any third-party model charges are separate.",
+    "zh-CN": "SIDA 可以使用你已有的模型订阅或自行提供的模型。第三方模型费用另计。",
+    "zh-TW": "SIDA 可以使用你已有的模型訂閱或自行提供的模型。第三方模型費用另計。"
+  },
+  "pricing.q3": {
+    "en": "How are other currencies calculated?",
+    "zh-CN": "其他货币价格如何计算？",
+    "zh-TW": "其他貨幣價格如何計算？"
+  },
+  "pricing.a3": {
+    "en": "We convert the HKD base price using the latest available reference rate. The final quotation confirms the payment currency and amount.",
+    "zh-CN": "我们按最新可用参考汇率换算港币基准价。最终报价会确认付款币种和金额。",
+    "zh-TW": "我們按最新可用參考匯率換算港幣基準價。最終報價會確認付款幣種和金額。"
   }
 }

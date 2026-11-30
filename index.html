@@ -2,6 +2,12 @@
 <html class="gate-locked" lang="en">
 <head>
 <meta charset="utf-8"/>
+<script>
+  if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+    history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  }
+</script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#080e17" name="theme-color"/>
 <meta content="Meet SIDA, the AI agent built for everyday structural engineering. Professional tools and specialist workflows save time and effort." data-i18n-content="home.meta-description" name="description"/>
@@ -22,14 +28,14 @@
 <link href="assets/home.css" rel="stylesheet"/>
 <link href="assets/solutions.css" rel="stylesheet"/>
 <link href="assets/sida-panels.css" rel="stylesheet"/>
-<link href="workflow-stages/ui/embed.css" rel="stylesheet"/>
+
+<link href="assets/home-pricing.css" rel="stylesheet"/>
 <link href="assets/business-flow.css" rel="stylesheet"/>
 <script>
 (function(){
 var root=document.documentElement;
 root.setAttribute("data-home-boot","pending");
 setTimeout(function(){root.removeAttribute("data-home-boot");},3000);
-try{if(!window.matchMedia("(min-width:761px)").matches)return;}catch(e){return;}
 root.setAttribute("data-flow","loading");
 window.__ouroFlowTimer=setTimeout(function(){
 if(root.getAttribute("data-flow")!=="loading")return;
@@ -40,44 +46,30 @@ root.removeAttribute("data-flow");
 </script>
 <link href="assets/motion.css" rel="stylesheet"/>
 <link href="assets/home-scenes.css" rel="stylesheet"/>
-<link href="/assets/i18n.css" rel="stylesheet"/><!-- cjk font preload --><script>(function(){try{var lang=localStorage.getItem('ouronex.language');if(lang!=='zh-CN'&&lang!=='zh-TW')return;var link=document.createElement('link');link.rel='preload';link.as='font';link.type='font/woff2';link.crossOrigin='anonymous';link.href=lang==='zh-TW'?'/assets/fonts/noto-sans-tc-cjk.woff2':'/assets/fonts/noto-sans-sc-cjk.woff2';document.head.appendChild(link);}catch(e){}})();</script>
+<link href="/assets/i18n.css" rel="stylesheet"/><script src="/assets/shared/font-preload.js"></script>
 <script defer="" src="/assets/i18n/shared.js"></script>
 <script defer="" src="/assets/i18n/home.js"></script>
 <script defer="" src="/assets/i18n.js"></script>
 <script defer="" src="assets/gate.js"></script>
-<script defer="" src="assets/site.js"></script>
-<script defer="" src="assets/home-scene-clock.js"></script>
-<script defer="" src="assets/home.js"></script>
-<script defer="" src="workflow-stages/ui/embed.js"></script>
-<script defer="" src="assets/sida-3d.js"></script>
-<script>
-(function(){
-function start(){
-var host=document.querySelector("[data-flow-root]");
-if(!host)return;
-var root=document.documentElement;
-var wide=window.matchMedia("(min-width:761px)").matches;
-if(!wide)return;
-if(root.getAttribute("data-flow")!=="loading")root.setAttribute("data-flow","loading");
-function fallback(){if(host.dataset.flowLive)return;root.removeAttribute("data-flow");}
-function load(){if(window.OuroNexBusinessFlow)return;
-var s=document.createElement("script");s.src="assets/business-flow.js";
-try{s.fetchPriority="high";}catch(e){}
-s.onerror=function(){clearTimeout(window.__ouroFlowTimer);fallback();};
-s.onload=function(){clearTimeout(window.__ouroFlowTimer);};
-document.head.appendChild(s);}
-if(!("IntersectionObserver"in window)){load();return;}
-var io=new IntersectionObserver(function(entries){if(entries.some(function(e){return e.isIntersecting;})){io.disconnect();load();}},{rootMargin:"150% 0px"});
-io.observe(host);
-}
-if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",start);}else{start();}
-})();
-</script>
+<script defer="" src="assets/home-pricing.js"></script>
+<script type="module" src="assets/site.js"></script>
+<script type="module" src="assets/home.js"></script>
+<script defer="" src="assets/home-impact-sparks.js"></script>
+<script defer="" src="assets/home-hero-light.js"></script>
+<script defer="" src="assets/home-demo-conversations.js"></script>
+<script defer="" src="assets/home-demo-notifications.js?v=browser-permission"></script>
 <script defer="" src="assets/motion.js"></script>
 <link href="assets/gate.css" rel="stylesheet"/>
 </head>
 <body class="home-page gate-locked" data-i18n-page="home" data-page="home">
-<div aria-label="Restricted access" aria-modal="true" id="site-gate" role="dialog" tabindex="-1"></div>
+<div aria-label="Restricted access" aria-modal="true" id="site-gate" role="dialog">
+  <form class="gate-form" autocomplete="off">
+    <input id="gate-code" type="text" aria-label="Access code" autocapitalize="off" spellcheck="false">
+    <button type="submit" aria-label="Verify access code">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+    </button>
+  </form>
+</div>
 <a class="skip-link" href="#main"><span data-i18n="shared.skip-to-content.0a4470">Skip to content</span></a>
 <header class="site-header">
 <div class="nav-shell">
@@ -88,33 +80,41 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <a href="#home"><span data-i18n="shared.home.5c1d84">Home</span></a>
 <a href="#sida"><span data-i18n="shared.features">Features</span></a>
 <a href="#application"><span data-i18n="shared.application">Solutions</span></a>
-
+<a href="#pricing"><span data-i18n="shared.pricing">Pricing</span></a>
 <a href="#business"><span data-i18n="shared.business.d6663d">Enterprise</span></a>
 <a href="#about"><span data-i18n="shared.about.6b21fb">About</span></a>
 </div>
 <div class="nav-secondary">
+<!-- site-component: language-switcher -->
 <div aria-label="Language / 語言 / 语言" class="language-switcher" data-no-i18n="" role="group"><button aria-label="繁體中文" aria-pressed="false" data-lang="zh-TW" type="button">繁</button><button aria-label="简体中文" aria-pressed="false" data-lang="zh-CN" type="button">简</button><button aria-label="English" aria-pressed="true" data-lang="en" type="button">EN</button></div>
-<a data-signin="" href="/login/"><span data-i18n="shared.log-in.f7c400">Log in</span></a>
+<!-- /site-component: language-switcher -->
+<a data-signin="" href="/login/" hidden><span data-i18n="shared.log-in.f7c400">Log in</span></a>
 </div>
 </nav>
 </div>
 <div aria-hidden="true" class="reading-progress"></div>
 </header>
-<main class="home-scroll" id="main">
+<main class="home-scroll" data-site-scroll="" id="main">
 <section aria-labelledby="hero-title" class="home-section hero-section" data-home-section="" data-scene-parts="1" data-scene-part="1" id="home">
 <div aria-hidden="true" class="hero-media" data-section-background></div>
 <div class="wrap hero-inner">
 <div class="hero-copy">
-<h1 id="hero-title"><span class="hero-title__lockup"><img alt="" class="hero-title__logo" decoding="async" height="456" src="assets/illustrations/sida-logo.png" width="456"><span class="hero-title__name" data-i18n="home.hero-slogan">SIDA</span></span><span class="hero-title__rest" data-user-input=""><span class="hero-title__accent">S</span>uper-<span class="hero-title__accent">I</span>ntelligent <span class="hero-title__accent">D</span>esign <span class="hero-title__accent">A</span>gent</span></h1>
+<h1 id="hero-title"><span class="hero-title__lockup">
+<span class="hero-title__intro" lang="en" data-user-input="">Meet</span>
+<img alt="" class="hero-title__logo" decoding="async" height="256" src="assets/sida-bot-demo/shell/sida-mark.png" width="256">
+<span class="hero-title__name" data-i18n="home.hero-slogan">SIDA</span>
+</span>
+<span class="hero-title__rest" lang="en" data-user-input=""><span class="hero-title__accent">S</span>uper-<span class="hero-title__accent">I</span>ntelligent <span class="hero-title__accent">D</span>esign <span class="hero-title__accent">A</span>gent</span></h1>
 <p class="hero-description"><span class="hero-description-line" data-i18n="home.hero-description">Built for engineering, with long task chains, complex decisions, and effortless execution.</span></p>
 <div class="hero-actions">
 <a class="button" href="#sida"><span data-i18n="home.explore-features">Explore the Features</span><span aria-hidden="true">→</span></a>
-<a class="button-outline early-access" href="/early-access.html" rel="noopener" target="_blank"><span data-i18n="home.request-access">Request early access</span><span aria-hidden="true">→</span></a>
+<a class="button-outline early-access" href="/early-access.html" target="_blank" rel="noopener"><span data-i18n="home.request-access">Request early access</span><span aria-hidden="true">→</span></a>
 </div>
 </div>
-<aside aria-label="SIDA product preview" class="hero-demo hero-demo--app" data-i18n-aria-label="home.product-demo-label">
-<div class="hero-demo__bar"><span data-i18n="home.product-demo">SIDA / Product demo</span><span data-i18n="home.preview">Preview</span></div>
-<div aria-label="SIDA workspace welcome screen" class="hero-demo__app" data-sida-workflow=""></div>
+<aside aria-label="SIDA product preview" class="hero-demo hero-demo--app" lang="en" translate="no">
+<div aria-hidden="true" class="hero-demo__lighting"><canvas class="hero-demo__optics"></canvas></div>
+<div class="hero-demo__bar"><span>SIDA / Product demo</span><span>Preview</span></div>
+<div class="hero-demo__viewport"><iframe class="hero-demo__app" data-home-src="assets/sida-bot-demo/index.html" title="SIDA Bots at work"></iframe></div>
 </aside>
 </div>
 </section>
@@ -129,16 +129,18 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <button aria-controls="feature-experts" aria-selected="false" id="tab-experts" role="tab" tabindex="-1" type="button"><svg aria-hidden="true" class="directory-icon" data-directory-icon="expert" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="10" cy="7" r="3"></circle><path d="M4 21v-2a6 6 0 0 1 12 0v2M18 3l.9 1.8 2.1.9-2.1.9L18 8.4l-.9-1.8-2.1-.9 2.1-.9z"></path></svg><span data-i18n="home.feature-experts-title">Multidisciplinary Experts</span></button>
 </div>
 <div class="feature-panels">
-<article aria-labelledby="tab-engineering" class="feature-panel" id="feature-engineering" role="tabpanel"><div class="feature-stage"><iframe class="feature-embed" loading="lazy" src="workflow-stages/features/information-management.html" title="CoP Hub HK — 879 building titles and 9,484 pages"></iframe></div></article>
-<article aria-labelledby="tab-workflow" class="feature-panel" hidden="" id="feature-workflow" role="tabpanel"><div class="feature-stage"><iframe class="feature-embed" loading="lazy" src="workflow-stages/features/complex-workflow.html?v=20261106-layout" title="SIDA project workflow — RIBA stages 0 to 7 with Hong Kong Buildings Department approval gates"></iframe></div></article>
-<article aria-labelledby="tab-free" class="feature-panel" hidden="" id="feature-free" role="tabpanel"><div class="feature-stage"><iframe class="feature-embed" loading="lazy" src="workflow-stages/features/professional-tools.html" title="SIDA Apps — engineering and office applications"></iframe></div></article>
-<article aria-labelledby="tab-experts" class="feature-panel" hidden="" id="feature-experts" role="tabpanel"><iframe class="feature-embed" loading="lazy" src="workflow-stages/features/multidisciplinary-experts.html" title="SIDA experts — specialists across the engineering lifecycle"></iframe></article>
+<article aria-labelledby="tab-engineering" class="feature-panel" id="feature-engineering" role="tabpanel"><div class="feature-stage"><iframe class="feature-embed" data-home-src="workflow-stages/features/ewm-information.html" title="CoP Hub HK — 879 building titles and 9,484 pages"></iframe></div></article>
+<article aria-labelledby="tab-workflow" class="feature-panel" hidden="" id="feature-workflow" role="tabpanel"><div class="feature-stage"><iframe class="feature-embed" data-home-src="workflow-stages/features/ewm-workflow.html" title="SIDA Workflows"></iframe></div></article>
+<article aria-labelledby="tab-free" class="feature-panel" hidden="" id="feature-free" role="tabpanel"><div class="feature-stage"><iframe class="feature-embed" data-home-src="workflow-stages/features/ewm-installed.html" title="SIDA Marketplace — Installed"></iframe></div></article>
+<article aria-labelledby="tab-experts" class="feature-panel" hidden="" id="feature-experts" role="tabpanel"><div class="feature-stage"><iframe class="feature-embed" data-home-src="workflow-stages/features/ewm-experts.html" title="SIDA Marketplace — Experts"></iframe></div></article>
 </div>
 </div>
 </div>
 <div class="download-row">
-<div class="sida-3d" data-sida-3d="" data-sida3d-label="SIDA 3D mark, drag to rotate, double-click to reset"></div>
-<div class="download-actions"><a class="button early-access" href="/early-access.html" rel="noopener" target="_blank"><span data-i18n="home.request-access">Request early access</span></a><span class="release-note"><span data-i18n="home.public-release">Public release coming later</span></span></div>
+<div class="sida-3d-host">
+<iframe class="sida-3d" data-home-src="workflow-stages/features/SIDA-logo-flow.html" title="Animated SIDA 3D logo"></iframe>
+</div>
+<div class="download-actions"><a class="button early-access" href="/early-access.html" target="_blank" rel="noopener"><span data-i18n="home.request-access">Request early access</span></a><span class="release-note"><span data-i18n="home.public-release">Public release coming later</span></span></div>
 </div>
 </div>
 </section>
@@ -157,7 +159,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <ul class="plan-features">
 <li><div><h3 data-i18n="home.plan-workflows">Workflows</h3><p data-i18n="home.plan-free-workflows-copy">Build and refine your own workflows with AI or your hand</p></div></li>
 <li><div><h3 data-i18n="home.plan-built-in-tools">Built-in tools</h3><p data-i18n="home.plan-tools-copy">Engineering, office and data tools in one workspace.</p></div></li>
-<li><div><h3 data-i18n="home.plan-computer-use">Computer use</h3><p data-i18n="home.plan-computer-copy">Work across desktop and browser applications.</p></div></li>
+<li><div><h3 data-i18n="home.plan-computer-use">Computer use</h3><p data-i18n="home.plan-computer-copy">Connect your licensed tools with our curated MCP and skills.</p></div></li>
 <li><div><h3 data-i18n="home.plan-engineering-database">Engineering database</h3><p data-i18n="home.plan-engineering-database-copy">Comprehensive answer for engineering compliance from AI experts.</p></div></li>
 <li><div><h3 data-i18n="home.plan-data-protection">Data protection</h3><p data-i18n="home.plan-data-protection-copy">All tools run locally, privacy and security fully guaranteed.</p></div></li>
 </ul>
@@ -187,10 +189,78 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <p class="plan-description" data-i18n="home.enterprise-examples-description">Enabling Automation in various engineering projects with SIDA</p>
 </header>
 <div class="application-workflow-stage">
-<iframe class="application-workflow" data-application-workflow loading="lazy" src="workflow-stages/features/application-workflows.html?v=20261107-scenarios" title="Engineering scenarios — Project Planning, Design Optimization, Tendering and BIM Modelling" data-i18n-title="home.application-workflow-title"></iframe>
+<iframe class="application-workflow" data-application-workflow data-home-src="workflow-stages/features/application-workflows.html?v=20261107-scenarios" title="Engineering scenarios — Project Planning, Design Optimization, Tendering and BIM Modelling" data-i18n-title="home.application-workflow-title"></iframe>
 <noscript><p class="application-workflow-fallback" data-i18n="home.application-workflow-fallback">Project Planning · Design Optimization · Tendering · BIM Modelling</p></noscript>
 </div>
 </aside>
+</div>
+</section>
+<section class="home-section pricing-section" id="pricing" aria-labelledby="pricing-free-title" data-home-section="" data-scene-parts="1" data-scene-part="1">
+<div aria-hidden="true" class="hero-media" data-section-background></div>
+<div class="wrap pricing-layout">
+  <div class="pricing-free">
+    <div class="pricing-free__copy">
+      <h2 id="pricing-free-title" data-i18n="pricing.freeHeroTitle">Free for personal, non-commercial use</h2>
+      <ul class="pricing-free__features" role="list">
+        <li><span aria-hidden="true">✓</span><span data-i18n="pricing.freeSuperAgents">Super-agents</span></li>
+        <li><span aria-hidden="true">✓</span><span data-i18n="pricing.freeComputerUse">MCP &amp; Computer use</span></li>
+        <li><span aria-hidden="true">✓</span><span data-i18n="pricing.freeOwnModels">Use your own AI models</span></li>
+      </ul>
+    </div>
+    <div class="pricing-free__amount" aria-hidden="true"><span>US$</span><strong>0</strong></div>
+  </div>
+    <div class="pricing-controls">
+      <div class="pricing-control">
+        <span id="billing-label" data-i18n="pricing.billing">Billing period</span>
+        <div class="period-switch" role="group" aria-labelledby="billing-label">
+          <button type="button" data-period="monthly" aria-pressed="true" data-i18n="pricing.monthly">Monthly</button>
+          <button type="button" data-period="yearly" aria-pressed="false"><span data-i18n="pricing.yearly">Yearly</span></button>
+        </div>
+      </div>
+      <div class="pricing-control">
+        <span id="currency-label" data-i18n="pricing.currency">Currency</span>
+        <div class="currency-switch" role="radiogroup" aria-labelledby="currency-label">
+          <label><input type="radio" name="pricing-currency" value="USD" checked><span>USD</span></label>
+          <label><input type="radio" name="pricing-currency" value="HKD"><span>HKD</span></label>
+          <label><input type="radio" name="pricing-currency" value="CNY"><span>RMB</span></label>
+          <label><input type="radio" name="pricing-currency" value="EUR"><span>EUR</span></label>
+        </div>
+      </div>
+    </div>
+    <fieldset class="pricing-list" data-selected="none" aria-label="Choose a licence" data-i18n-aria-label="pricing.select">
+      <article class="pricing-tier is-selected" data-tier="none">
+        <div class="tier-identity"><input type="radio" name="licence" value="none" id="licence-none" checked><label for="licence-none"><h2 data-i18n="pricing.none">No licence</h2><p data-i18n="pricing.noneDesc">For personal exploration</p></label></div>
+        <div class="tier-price"><span class="tier-price__amount" data-price="none">US$0</span><span class="tier-price__billing" data-i18n="pricing.freeBill">Free for personal use</span></div>
+        <ul class="tier-features">
+          <li data-i18n="pricing.base1">Built-in engineering and office tools</li>
+          <li data-i18n="pricing.base2">Local workflows with your own AI models</li>
+          <li data-i18n="pricing.base3">Personal, non-commercial use</li>
+        </ul>
+      </article>
+      <article class="pricing-tier" data-tier="starter">
+        <div class="tier-identity"><input type="radio" name="licence" value="starter" id="licence-starter"><label for="licence-starter"><h2 data-i18n="pricing.starter">Starter licence</h2><p data-i18n="pricing.starterDesc">For one professional</p></label></div>
+        <div class="tier-price"><span class="tier-price__amount" data-price="starter" data-pending="true">—</span><span class="tier-price__billing" data-bill="starter">per member / month</span></div>
+        <ul class="tier-features">
+          <li data-i18n="pricing.inheritBase">Everything in No licence</li>
+          <li class="feature-new"><span class="feature-tag" data-i18n="pricing.new">Added</span><span data-i18n="pricing.starter1">Commercial use for one member</span></li>
+          <li class="feature-new"><span class="feature-tag" data-i18n="pricing.new">Added</span><span data-i18n="pricing.starter2">Standard product updates and email support</span></li>
+        </ul>
+      </article>
+      <article class="pricing-tier" data-tier="team">
+        <div class="tier-identity"><input type="radio" name="licence" value="team" id="licence-team"><label for="licence-team"><h2 data-i18n="pricing.team">Team licence</h2><p data-i18n="pricing.teamDesc">For collaborative practice</p></label></div>
+        <div class="tier-price"><span class="tier-price__amount" data-price="team" data-pending="true">—</span><span class="tier-price__billing" data-bill="team">per team / month</span></div>
+        <ul class="tier-features">
+          <li data-i18n="pricing.inheritStarter">Everything in Starter licence</li>
+          <li class="feature-new"><span class="feature-tag" data-i18n="pricing.new">Added</span><span data-i18n="pricing.team1">Commercial use for multiple members</span></li>
+          <li class="feature-new"><span class="feature-tag" data-i18n="pricing.new">Added</span><span data-i18n="pricing.team2">Shared workflow rollout and onboarding</span></li>
+          <li class="feature-new"><span class="feature-tag" data-i18n="pricing.new">Added</span><span data-i18n="pricing.team3">Priority team support</span></li>
+        </ul>
+      </article>
+    </fieldset>
+    <div class="pricing-footnotes">
+      <p class="pricing-notice" data-i18n="pricing.notice">HKD is the base price. Yearly totals equal 12 months, with no extra discount. Other currencies are approximate; your quotation confirms the final amount and service scope.</p>
+      <p class="fx-status"><span class="fx-message"><span id="fx-status-text" role="status"><span class="fx-prefix">Reference rates for other currencies · Source: </span><a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">Frankfurter</a><span class="fx-suffix"></span></span></span></p>
+    </div>
 </div>
 </section>
 <section class="home-section business-section" data-home-section="" data-scene-parts="1" data-scene-part="1" id="business">
@@ -213,11 +283,11 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 </div>
 <div aria-hidden="true" class="flow-fan"><span></span><span></span><span></span></div>
 <div class="flow-stage flow-stage--lane">
-<article class="flow-card flow-card--lane"><span class="flow-num">01</span><p class="flow-kicker"><span data-i18n="home.flow-lane-1-kicker">Ready to run</span></p><h3><span data-i18n="home.flow-lane-1-title">Use SIDA directly</span></h3><p class="flow-copy"><span data-i18n="home.flow-lane-1-copy">Use built-in tools for free, with your own AI models.</span></p></article><article class="flow-card flow-card--lane"><span class="flow-num">02</span><p class="flow-kicker"><span data-i18n="home.flow-lane-2-kicker">Your process, not ours</span></p><h3><span data-i18n="home.flow-lane-2-title">Workflow automation</span></h3><p class="flow-copy"><span data-i18n="home.flow-lane-2-copy">Your process modelled as a SIDA flowchart, with your approvals.</span></p></article><article class="flow-card flow-card--lane"><span class="flow-num">03</span><p class="flow-kicker"><span data-i18n="home.flow-lane-3-kicker">Nothing off the shelf fits</span></p><h3><span data-i18n="home.flow-lane-3-title">Customized SaaS</span></h3><p class="flow-copy"><span data-i18n="home.flow-lane-3-copy">Tools for your need, integrated into SIDA.</span></p></article>
+<article class="flow-card flow-card--lane"><span class="flow-num">01</span><p class="flow-kicker"><span data-i18n="home.flow-lane-1-kicker">Ready to run</span></p><h3><span data-i18n="home.flow-lane-1-title">Use SIDA directly</span></h3><p class="flow-copy"><span data-i18n="home.flow-lane-1-copy">Use built-in tools and connectors for free, with your own models.</span></p></article><article class="flow-card flow-card--lane"><span class="flow-num">02</span><p class="flow-kicker"><span data-i18n="home.flow-lane-2-kicker">Your process, not ours</span></p><h3><span data-i18n="home.flow-lane-2-title">Workflow automation</span></h3><p class="flow-copy"><span data-i18n="home.flow-lane-2-copy">Your process modelled as a SIDA flowchart, with your approvals.</span></p></article><article class="flow-card flow-card--lane"><span class="flow-num">03</span><p class="flow-kicker"><span data-i18n="home.flow-lane-3-kicker">Nothing off the shelf fits</span></p><h3><span data-i18n="home.flow-lane-3-title">Customized SaaS</span></h3><p class="flow-copy"><span data-i18n="home.flow-lane-3-copy">Tools for your need, integrated into SIDA.</span></p></article>
 </div>
 <div class="flow-final">
 <h3><span data-i18n="home.flow-final-title">All needs land on the same platform - SIDA</span></h3>
-<img alt="" class="flow-final__logo" decoding="async" height="72" src="assets/illustrations/sida-logo.png" width="72">
+<img alt="" class="flow-final__logo" decoding="async" height="72" loading="lazy" src="assets/illustrations/sida-logo.png" width="72">
 </div>
 </div>
 </div>
@@ -228,26 +298,33 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <div class="wrap about-layout">
 <div class="about-intro">
 <h2><span data-i18n="home.about-title">An Engineering-Led AI Company</span></h2>
-<p class="about-lede"><span data-i18n="home.about-lede">OuroNex’s aims at revolutionizing productivity in engineering fields. Through SIDA, we deliver tailored SaaS solutions and workflows that make AI transformation accessible to clients at every career stage, whatever their needs.</span></p>
+<p class="about-lede"><span data-i18n="home.about-lede">OuroNex’s aims at revolutionizing productivity in engineering fields. Through SIDA, we deliver tailored AI automation solutions for clients at every career stage, whatever their needs.</span></p>
 </div>
 <div class="about-founder">
 <aside class="about-founder__card">
 <figure class="about-founder__photo about-founder__photo--photo about-founder__photo--cover about-founder__photo--director">
-<img alt="Jake CHAN" height="800" src="assets/illustrations/jake-chan.jpg" width="800"/>
+<img alt="Jake CHAN" height="800" loading="lazy" decoding="async" data-home-src="assets/illustrations/jake-chan.jpg" width="800"/>
 </figure>
 <h3><span data-i18n="home.about-director-name">Dr. Jake CHAN</span></h3>
 <p class="about-founder__role"><span data-i18n="home.about-director-role">Director and CEO</span></p>
 </aside>
 <aside class="about-founder__card">
 <figure class="about-founder__photo">
-<img alt="Haoyi ZHANG" height="1080" src="assets/illustrations/haoyi-zhang.png" width="840"/>
+<img alt="Haoyi ZHANG" height="1080" loading="lazy" decoding="async" data-home-src="assets/illustrations/haoyi-zhang.png" width="840"/>
 </figure>
 <h3><span data-i18n="home.about-founder-name">Mr. Haoyi ZHANG</span></h3>
 <p class="about-founder__role"><span data-i18n="home.about-founder-role">Director and CTO</span></p>
 </aside>
 <aside class="about-founder__card">
+<figure class="about-founder__photo about-founder__photo--cover">
+<img alt="Dr. Guanhua LI" height="294" loading="lazy" decoding="async" data-home-src="assets/illustrations/Dr.%20Guanhua%20LI.png" width="210"/>
+</figure>
+<h3><span data-user-input="">Dr. Guanhua LI</span></h3>
+<p class="about-founder__role"><span data-i18n="home.about-coo-role">COO</span></p>
+</aside>
+<aside class="about-founder__card">
 <figure class="about-founder__photo about-founder__photo--photo about-founder__photo--cover">
-<img alt="Siwei LIU" height="1080" src="assets/illustrations/siwei-liu.jpg" width="840"/>
+<img alt="Siwei LIU" height="1080" loading="lazy" decoding="async" data-home-src="assets/illustrations/siwei-liu.jpg" width="840"/>
 </figure>
 <h3><span data-i18n="home.about-advisor-name">Ir Prof. Siwei LIU</span></h3>
 <p class="about-founder__role"><span data-i18n="home.about-advisor-role">Volunteer Technical Advisor</span></p>
@@ -257,14 +334,8 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <footer class="site-footer">
 <div class="wrap footer-top">
 <a aria-label="OuroNex home" class="footer-brand" href="index.html"><img alt="" height="64" src="assets/ouronex-mark.svg" width="104"/><span class="footer-name">OuroNex</span></a>
-<nav aria-label="Footer" class="footer-nav" data-i18n-aria-label="shared.footer.26c01e">
-<a href="index.html#home"><span data-i18n="shared.home.5c1d84">Home</span></a>
-<a href="index.html#sida"><span data-i18n="shared.features">Features</span></a>
-<a href="index.html#application"><span data-i18n="shared.application">Solutions</span></a>
 
-<a href="index.html#business"><span data-i18n="shared.business.d6663d">Enterprise</span></a>
-<a href="index.html#about"><span data-i18n="shared.about.6b21fb">About</span></a>
-</nav>
+<!-- site-component: footer-socials -->
 <div class="footer-socials">
 <button aria-label="X" class="footer-social" data-coming-soon="" type="button"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button>
 <button aria-label="LinkedIn" class="footer-social" data-coming-soon="" type="button"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="7.2" cy="7" fill="currentColor" r="1.5" stroke="none"/><path d="M7.2 10.6V17M11.9 17v-6.4M11.9 13.4c0-1.7 1.3-2.9 2.9-2.9s2.8 1.2 2.8 2.9V17"/></svg></button>
@@ -272,6 +343,24 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <button aria-label="WeChat" class="footer-social" data-coming-soon="" type="button"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M9.4 5.2c-3.4 0-6.2 2.1-6.2 4.7 0 1.4.8 2.7 2.1 3.6L4.6 16l2.7-1.2c.6.2 1.3.3 2.1.3"/><path d="M14.6 9.7c2.9 0 5.2 1.9 5.2 4.2 0 1.2-.7 2.3-1.8 3l.5 2-2.2-1c-.5.1-1.1.2-1.7.2-2.9 0-5.2-1.9-5.2-4.2s2.3-4.2 5.2-4.2z"/></svg></button>
 <button aria-label="RedNote" class="footer-social" data-coming-soon="" type="button"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><rect height="15" rx="2.5" width="14" x="5" y="4.5"/><path d="M8.5 9.5h7M8.5 13h7M8.5 16.5h4"/></svg></button>
 </div>
+<!-- /site-component: footer-socials -->
+<section class="home-contact" aria-labelledby="home-contact-title">
+  <h2 id="home-contact-title" data-i18n="home.contact-title">Contact us</h2>
+  <address>
+    <a href="https://ouronex.ai">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span class="sr-only" data-i18n="home.contact-website">Website</span><span>ouronex.ai</span>
+    </a>
+    <a href="mailto:contact@ouronex.ai">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+      <span class="sr-only" data-i18n="home.contact-email">Email</span><span>contact@ouronex.ai</span>
+    </a>
+    <a href="tel:+85254358140">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 3h4l2 5-2.7 2a15 15 0 0 0 6.7 6.7l2-2.7 5 2v4a1 1 0 0 1-1 1A19 19 0 0 1 3 4a1 1 0 0 1 1-1Z"/></svg>
+      <span class="sr-only" data-i18n="home.contact-phone">Phone</span><span>(+852) 5435 8140</span>
+    </a>
+  </address>
+</section>
 </div>
 <div class="wrap footer-bottom">
 <p class="footer-copyright">Copyright © 2026 OuroNex Technology Company Limited. All Rights Reserved.</p>

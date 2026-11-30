@@ -9,6 +9,8 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 from django.utils import timezone
 
+from backend.public_site import load_public_paths
+
 from .models import AuthToken, Plan, Profile, Subscription
 
 
@@ -503,62 +505,72 @@ class AccountShellTests(TestCase):
                     self.assertFalse(active, 'usage item must not be active on %s' % path)
 
 class PublicAuthHeaderNavTests(TestCase):
-    """The shared login/register header follows the six-link public nav.
-
-    SIDA is retired and Features is promoted to the live SIDA section link;
-    Application now opens the delivery section, so no entry is inert.
-    """
-
-    PAGES = ('/login/', '/register/')
-    NAV = (
-        ('Home', '/index.html#home'),
-        ('Features', '/index.html#sida'),
-        ('Application', '/index.html#application'),
-        ('Price', '/index.html#price'),
-        ('Business', '/index.html#business'),
-        ('About', '/index.html#about'),
-    )
-
-    def primary_block(self, path):
-        response = self.client.get(path)
-        self.assertEqual(response.status_code, 200, 'expected HTTP 200 from %s' % path)
-        html = response.content.decode('utf-8')
-        match = re.search(r'<div class="nav-primary">(.*?)</div>', html, re.S)
-        self.assertIsNotNone(match, 'missing .nav-primary on %s' % path)
-        return match.group(1)
-
-    def test_auth_header_nav_holds_the_six_public_links(self):
-        for path in self.PAGES:
+    def test_auth_pages_share_the_brand_switcher_and_copyright(self):
+        for path in ('/login/', '/register/', '/password-reset/'):
             with self.subTest(page=path):
-                block = self.primary_block(path)
-                items = re.findall(
-                    r'<a(?: href="([^"]+)")?[^>]*>'
-                    r'<span data-i18n="([^"]+)">([^<]+)</span></a>',
-                    block,
-                )
-                self.assertEqual(
-                    [(label, href or None) for href, _key, label in items],
-                    list(self.NAV),
-                    'the auth header keeps the six public nav entries in order',
-                )
-                self.assertEqual(
-                    block.count('data-nav-placeholder'),
-                    0,
-                    'no nav entry stays inert on %s' % path,
-                )
-                self.assertIn(
-                    '<a href="/index.html#sida">'
-                    '<span data-i18n="shared.features">Features</span></a>',
-                    block,
-                    'Features must link to the SIDA section on %s' % path,
-                )
-                self.assertNotIn('shared.sida', block, 'the retired SIDA key must be gone')
+                response = self.client.get(path)
+                self.assertNotContains(response, 'class="site-header"')
+                self.assertContains(response, 'class="language-switcher"', count=1)
+                self.assertContains(response, 'class="auth-copyright"', count=1)
+                self.assertContains(response, 'href="/index.html"')
+                html = response.content.decode('utf-8')
+                switcher = html.index('class="language-switcher"')
+                self.assertLess(html.index('class="brand auth-login-brand"'), html.index('<form'))
+                self.assertLess(html.index('</form>'), switcher)
+                self.assertLess(switcher, html.index('class="auth-copyright"'))
+
+    def test_web_login_accepts_the_registered_email_case_insensitively(self):
+        user = User.objects.create_user('email-login-test', 'email-login@example.invalid', 'Example-test-219!')
+        response = self.client.post('/login/', {
+            'username': user.email.upper(), 'password': 'Example-test-219!', 'accept_terms': 'yes',
+        })
+        self.assertRedirects(response, '/dashboard/', fetch_redirect_response=False)
+        self.assertEqual(self.client.session['_auth_user_id'], str(user.pk))
+
+    def test_web_login_rejects_valid_credentials_without_agreement(self):
+        user = User.objects.create_user('consent-test', password='Example-test-219!')
+        response = self.client.post('/login/', {'username': user.username, 'password': 'Example-test-219!'})
+        self.assertContains(response, 'Accept the Terms of Service and Privacy Policy', status_code=400)
+        self.assertNotIn('_auth_user_id', self.client.session)
+
+    def test_web_login_rejects_ambiguous_email_without_disrupting_username_login(self):
+        user = User.objects.create_user('first-email-test', 'shared@example.invalid', 'Example-test-219!')
+        User.objects.create_user('second-email-test', 'SHARED@example.invalid', 'Example-test-394!')
+        credentials = {'password': 'Example-test-219!', 'accept_terms': 'yes'}
+        response = self.client.post('/login/', {'username': user.email, **credentials})
+        self.assertContains(response, 'No account found.')
+        self.assertNotIn('_auth_user_id', self.client.session)
+        response = self.client.post('/login/', {'username': user.username, **credentials})
+        self.assertRedirects(response, '/dashboard/', fetch_redirect_response=False)
+
+    def test_web_login_explains_unknown_account_and_wrong_password(self):
+        user = User.objects.create_user('known-login-test', 'known-login@example.invalid', 'Example-test-219!')
+        for identifier, expected in (
+            ('unknown-login-test', 'No account found.'),
+            ('unknown-login@example.invalid', 'No account found.'),
+            (user.username, 'The password is incorrect.'),
+            (user.email.upper(), 'The password is incorrect.'),
+        ):
+            with self.subTest(identifier=identifier):
+                response = self.client.post('/login/', {
+                    'username': identifier, 'password': 'wrong', 'accept_terms': 'yes',
+                })
+                self.assertContains(response, expected)
+                self.assertNotIn('_auth_user_id', self.client.session)
+
+    def test_web_login_explains_disabled_password_login(self):
+        user = User.objects.create_user('inactive-login-test', is_active=False, password='Example-test-219!')
+        response = self.client.post('/login/', {
+            'username': user.username, 'password': 'Example-test-219!', 'accept_terms': 'yes',
+        })
+        self.assertContains(response, 'This account is unavailable for password login.')
+        self.assertNotIn('_auth_user_id', self.client.session)
 
 
 class HomeOnePageTests(TestCase):
     """Static checks for the one-page Home consolidation and the five retired pages."""
 
-    HOME_SECTIONS = ('home', 'sida', 'application', 'price', 'business', 'about')
+    HOME_SECTIONS = ('home', 'sida', 'application', 'pricing', 'business', 'about')
     RETIRED_PAGES = ('news.html', 'platform.html', 'pricing.html', 'business.html', 'about-us.html')
     ABOUT_SECTION_ID = 'about'
 
@@ -593,17 +605,14 @@ class HomeOnePageTests(TestCase):
     def test_home_nav_has_the_six_section_anchors(self):
         block = self.nav_primary_block()
         hrefs = re.findall(r'<a\b[^>]*href="([^"]*)"', block)
-        self.assertEqual(hrefs, ['#home', '#sida', '#application', '#price', '#business', '#about'])
+        self.assertEqual(hrefs, ['#' + section for section in self.HOME_SECTIONS])
         nav_text = re.sub(r'<[^>]+>', ' ', block).lower()
         self.assertFalse('news' in nav_text, 'navigation still offers News')
         self.assertFalse('contact' in nav_text, 'navigation still offers Contact')
 
-    def test_home_lists_the_five_plans_including_enterprise(self):
-        labels = [label for _value, label in Plan.PLAN_CHOICES]
-        self.assertEqual(len(labels), 5)
-        self.assertIn('Enterprise', labels)
-        missing = [label for label in labels if label not in self.index_html]
-        self.assertEqual(missing, [], 'plan names missing from index.html: %s' % missing)
+    def test_home_lists_the_current_public_licence_tiers(self):
+        tiers = re.findall(r'<article\b[^>]*\bdata-tier="([^"]+)"', self.index_html)
+        self.assertEqual(tiers, ['none', 'starter', 'team'])
 
     def test_home_about_section_introduces_the_company(self):
         about_start = self.index_html.find('id="%s"' % self.ABOUT_SECTION_ID)
@@ -639,8 +648,9 @@ class HomeOnePageTests(TestCase):
             re.I,
         )
         offenders = []
-        for page in sorted(self.site_root.glob('*.html')):
-            if page.name in self.RETIRED_PAGES:
+        for relative in sorted(load_public_paths()):
+            page = self.site_root / relative
+            if page.parent != self.site_root or page.suffix != '.html' or page.name in self.RETIRED_PAGES:
                 continue
             found = pattern.findall(page.read_text(encoding='utf-8'))
             if found:

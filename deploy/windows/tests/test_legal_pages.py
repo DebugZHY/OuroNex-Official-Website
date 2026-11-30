@@ -48,8 +48,8 @@ class LegalPageTests(unittest.TestCase):
     def test_each_page_has_one_h1_and_the_expected_section_count(self):
         for path, (_title, _self, _other, expected) in CASE.items():
             with self.subTest(page=path.name):
-                markup = read(path)
-                self.assertEqual(markup.count("<h1>"), 1)
+                markup = read(path).split("</main>")[0]
+                self.assertEqual(len(re.findall(r'<h1\b', markup)), 1)
                 self.assertEqual(markup.count('<section id="'), expected)
                 self.assertEqual(markup.count("<h2 "), expected)
                 self.assertEqual(markup.count("<h2>"), 0)
@@ -64,7 +64,7 @@ class LegalPageTests(unittest.TestCase):
                 hrefs = re.findall(r'href="#([^"]+)"', aside)
                 self.assertEqual(len(hrefs), expected)
                 self.assertEqual(len(set(hrefs)), expected)
-                ids = re.findall(r'<h2 id="([^"]+)"', markup)
+                ids = re.findall(r'<h2\b[^>]*\bid="([^"]+)"', markup.split("</main>")[0])
                 self.assertEqual(ids, hrefs)
                 all_ids = re.findall(r'\sid="([^"]+)"', markup)
                 self.assertEqual(len(all_ids), len(set(all_ids)), "ids must be unique")
@@ -75,7 +75,7 @@ class LegalPageTests(unittest.TestCase):
         for path, (title, _self, _other, _sections) in CASE.items():
             with self.subTest(page=path.name):
                 markup = read(path)
-                self.assertIn(f"<h1>{title}</h1>", markup)
+                self.assertRegex(markup, fr'<h1\b[^>]*>{title}</h1>')
                 self.assertIn("OuroNex Technology Company Limited", markup)
                 self.assertIn('datetime="2026-11-02"', markup)
                 self.assertIn("2 November 2026", markup)
@@ -89,28 +89,28 @@ class LegalPageTests(unittest.TestCase):
         for path, (title, self_href, other_href, _sections) in CASE.items():
             with self.subTest(page=path.name):
                 markup = read(path)
-                self.assertIn('href="/index.html"', markup, "the page links back to Home")
+                self.assertIn('href="/index.html#home"', markup, "the page links back to Home")
                 footer = footer_of(markup)
-                for section in ("home", "sida", "application", "price", "business", "about"):
+                for section in ("home", "sida", "application", "pricing", "business", "about"):
                     self.assertIn(
-                        f'href="index.html#{section}"',
-                        footer,
-                        f"the shared footer keeps the #{section} anchor",
+                        f'href="/index.html#{section}"',
+                        markup.split("</header>")[0],
+                        f"the shared header keeps the #{section} anchor",
                     )
                 self.assertEqual(
                     footer,
                     home_footer,
                     "the legal pages must reuse the root-level footer block verbatim",
                 )
-                self.assertIn('class="footer-nav"', footer)
+                self.assertNotIn('class="footer-nav"', footer)
                 links = re.findall(r'<a href="([^"]+)"([^>]*)><span data-i18n="([^"]+)"', footer)
                 self.assertEqual(
-                    len(links), 8, "six section anchors plus the two legal links"
+                    len(links), 2, "both legal links"
                 )
                 self.assertEqual(
                     len(re.findall(r'<span data-i18n="[^"]+">', footer)),
-                    8,
-                    "six footer nav labels plus the two legal labels",
+                    2,
+                    "two legal labels",
                 )
                 self.assertEqual(
                     footer.count("data-nav-placeholder"),

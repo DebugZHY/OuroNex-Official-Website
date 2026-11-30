@@ -55,6 +55,8 @@ p{text-wrap:pretty}p+p{margin-top:18px}strong{font-weight:600;color:var(--ink)}e
 .desktop-nav .nav-secondary .nav-contact:hover{color:var(--ink);background:#729eff24;border-color:var(--accent)}
 .desktop-nav .nav-secondary [data-signin]:not(.is-authenticated){position:relative;display:inline-flex;align-items:center;justify-content:center;height:var(--nav-pill-height);min-height:var(--nav-pill-height);padding:0 18px;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-size:16px;font-weight:500;line-height:1.2;letter-spacing:normal;white-space:nowrap;color:#e8eefb;background:rgba(255,255,255,.10);box-shadow:none;transition:background-color .25s ease,border-color .25s ease,color .2s ease}
 .desktop-nav .nav-secondary [data-signin]:not(.is-authenticated):hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.32);color:#fff}
+:is(.home-page,.legal-page) .desktop-nav .nav-secondary [data-signin]:not(.is-authenticated){background:#182336}
+:is(.home-page,.legal-page) .desktop-nav .nav-secondary [data-signin]:not(.is-authenticated):hover{background:#253653}
 /* The signed-in avatar stays a circle, unaffected by the capsule metrics above. */
 .desktop-nav .nav-secondary [data-signin].is-authenticated{width:48px;height:48px;min-width:48px;min-height:48px;padding:0;border-radius:50%}
 /* Shared with the hero CTAs, which used to declare these keyframes themselves. */
@@ -62,10 +64,6 @@ p{text-wrap:pretty}p+p{margin-top:18px}strong{font-weight:600;color:var(--ink)}e
 @keyframes onx-cta-outline-breathe{0%,100%{background-position:0% 50%;border-color:#566f9c}50%{background-position:100% 50%;border-color:#7e95bd}}
 @media(max-width:760px){.desktop-nav .nav-secondary [data-signin]:not(.is-authenticated){height:34px;min-height:34px;padding:0 16px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){.desktop-nav .nav-secondary [data-signin]:not(.is-authenticated){transition:none}}
-/* Account entry is temporarily hidden on the Home and legal pages. On desktop
-   it keeps its space so the main navigation does not shift sideways. */
-.home-page .desktop-nav .nav-secondary [data-signin],.legal-page .desktop-nav .nav-secondary [data-signin]{visibility:hidden!important;pointer-events:none!important}
-@media(max-width:760px){.home-page .desktop-nav .nav-secondary [data-signin],.legal-page .desktop-nav .nav-secondary [data-signin]{display:none!important}}
 
 /* Public auth pages (login, register) reuse the home header: same logo lockup, nav
    rhythm and language slots. Values mirror home.css; test_account_header pins them. */
@@ -142,8 +140,21 @@ details>p,details>div{padding-bottom:24px;color:var(--muted);font-size:15px;max-
 .site-footer .footer-legal a:hover,.site-footer .footer-legal a:focus-visible{color:var(--ink)}
 .social-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted);transition:color .3s var(--ease),background .3s var(--ease),border-color .3s var(--ease)}
 .social-btn:hover,.social-btn:focus-visible{color:var(--ink);background:rgba(255,255,255,.1);border-color:var(--accent)}
-@media(max-width:1100px){.site-footer .footer-top{grid-template-columns:minmax(0,1fr) auto;row-gap:18px}.site-footer .footer-nav{grid-column:1/-1;grid-row:2;justify-self:start;justify-content:flex-start}}
-@media(max-width:760px){.site-footer{padding:40px 0 22px}.site-footer .footer-top{grid-template-columns:minmax(0,1fr);gap:14px}.site-footer .footer-brand{grid-row:1}.site-footer .footer-nav{grid-row:2}.site-footer .footer-socials{grid-row:3;justify-self:start}.site-footer .footer-name{font-size:20px}.site-footer .footer-brand img{width:60px}.site-footer .footer-nav{gap:10px 18px}.site-footer .footer-social{width:34px;height:34px}.site-footer .footer-social svg{width:16px;height:16px}.site-footer .footer-bottom{flex-direction:column;align-items:flex-start;gap:10px}.site-footer .footer-legal{margin-left:0}}
+@media(max-width:1100px){.site-footer .footer-top{grid-template-columns:minmax(0,1fr) auto;row-gap:18px}.site-footer .footer-nav{grid-column:1/-1;grid-row:2;flex-wrap:nowrap}}
+@media(max-width:760px){
+  .site-footer{padding:40px 0 22px}
+  .site-footer .footer-top{grid-template-columns:minmax(0,1fr);gap:14px}
+  .site-footer .footer-brand{grid-row:1}
+  .site-footer .footer-socials{grid-row:3;justify-self:center}
+  .site-footer .footer-name{font-size:20px}
+  .site-footer .footer-brand img{width:60px}
+  .site-footer .footer-nav{gap:clamp(4px,calc(2.8vw - 4.8px),18px)}
+  .site-footer .footer-nav a{font-size:clamp(11px,3.4vw,18px);padding-block:6px}
+  .site-footer .footer-social{width:34px;height:34px}
+  .site-footer .footer-social svg{width:16px;height:16px}
+  .site-footer .footer-bottom{flex-direction:column;align-items:center;gap:10px;text-align:center}
+  .site-footer .footer-legal{margin-left:0;justify-content:center;flex-wrap:wrap}
+}
 @media(hover:none){.site-footer .footer-social:hover{background:transparent;border-color:var(--line);color:var(--muted)}.site-footer .footer-social:active{border-color:var(--accent)}}
 @media(prefers-reduced-motion:reduce){.site-footer .footer-nav a,.site-footer .footer-social,.site-footer .footer-legal a{transition:none}}
 @media(min-width:761px) and (max-width:1100px){.nav-shell{gap:18px}.desktop-nav{gap:18px}.nav-primary{gap:16px}.nav-secondary{gap:14px}.desktop-nav a{font-size:14px}.desktop-nav .nav-contact{padding-inline:12px}}

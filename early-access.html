@@ -4,150 +4,363 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#080e17" name="theme-color"/>
-<meta content="Request early access to SIDA, the AI agent for structural engineering practice. Tell us who you are and we will open a pilot." name="description"/>
-<link href="https://ouronex.com/early-access.html" rel="canonical"/>
+<meta content="Register your interest in early access to SIDA for structural engineering practice." name="description"/>
+<link href="https://ouronex.ai/early-access.html" rel="canonical"/>
 <meta content="article" property="og:type"/>
 <meta content="OuroNex" property="og:site_name"/>
 <meta content="Request early access — OuroNex" property="og:title"/>
 <meta content="Request early access to SIDA, the AI agent for structural engineering practice." property="og:description"/>
-<meta content="https://ouronex.com/early-access.html" property="og:url"/>
-<meta content="https://ouronex.com/assets/og-image.png" property="og:image"/>
+<meta content="https://ouronex.ai/early-access.html" property="og:url"/>
+<meta content="https://ouronex.ai/assets/og-image.png" property="og:image"/>
 <meta content="summary" name="twitter:card"/>
 <meta content="Request early access — OuroNex" name="twitter:title"/>
 <meta content="Request early access to SIDA, the AI agent for structural engineering practice." name="twitter:description"/>
 <title>Request early access — OuroNex</title>
 <link href="/assets/ouronex-mark.svg" rel="icon" type="image/svg+xml"/>
 <link href="/assets/site.css" rel="stylesheet"/>
-<link href="/assets/home.css" rel="stylesheet"/>
-<link href="/assets/i18n.css" rel="stylesheet"/><!-- cjk font preload --><script>(function(){try{var lang=localStorage.getItem('ouronex.language');if(lang!=='zh-CN'&&lang!=='zh-TW')return;var link=document.createElement('link');link.rel='preload';link.as='font';link.type='font/woff2';link.crossOrigin='anonymous';link.href=lang==='zh-TW'?'/assets/fonts/noto-sans-tc-cjk.woff2':'/assets/fonts/noto-sans-sc-cjk.woff2';document.head.appendChild(link);}catch(e){}})();</script>
-<link href="/assets/early-access.css" rel="stylesheet"/>
+<link href="/assets/pages/auth/forms.css" rel="stylesheet"/>
+<link href="/assets/i18n.css" rel="stylesheet"/>
+<script src="/assets/shared/font-preload.js"></script>
 <script defer="" src="/assets/i18n/shared.js"></script>
+<script defer="" src="/assets/i18n/dynamic.js"></script>
 <script defer="" src="/assets/i18n/early-access.js"></script>
 <script defer="" src="/assets/i18n.js"></script>
-<script defer="" src="/assets/site.js"></script>
+<script type="module" src="/assets/site.js"></script>
+<script type="module" src="/assets/auth-bg.js"></script>
+<link href="/assets/early-access.css" rel="stylesheet"/>
+<script defer src="/assets/pages/auth/forms.js"></script>
 <script defer="" src="/assets/early-access.js"></script>
 </head>
-<body class="access-page" data-i18n-page="early-access">
+<body class="auth-page" data-i18n-page="early-access" data-page="early-access">
+<div aria-hidden="true" class="auth-background" data-auth-background></div>
 <a class="skip-link" href="#main"><span data-i18n="shared.skip-to-content.0a4470">Skip to content</span></a>
-<header class="site-header">
-<div class="nav-shell">
-<a aria-label="OuroNex home" class="brand" data-i18n-aria-label="shared.ouronex-home.2d87db" href="/index.html"><img alt="" height="48" src="/assets/ouronex-mark.svg" width="80"/><span><span data-i18n="shared.ouronex.3343a9">OuroNex</span></span></a>
-<button aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation" class="menu-toggle" data-i18n-aria-label="shared.open-navigation.0f53b3" type="button"><span></span><span></span></button>
-<nav aria-label="Main navigation" class="desktop-nav" data-i18n-aria-label="shared.main-navigation.efd197" id="site-nav">
-<div class="nav-primary">
-<a href="/index.html#home"><span data-i18n="shared.home.5c1d84">Home</span></a>
-<a href="/index.html#sida"><span data-i18n="shared.features">Features</span></a>
-<a href="/index.html#application"><span data-i18n="shared.application">Solutions</span></a>
-
-<a href="/index.html#business"><span data-i18n="shared.business.d6663d">Enterprise</span></a>
-<a href="/index.html#about"><span data-i18n="shared.about.6b21fb">About</span></a>
-</div>
-<div class="nav-secondary">
-<div aria-label="Language / 語言 / 语言" class="language-switcher" data-no-i18n="" role="group"><button aria-label="繁體中文" aria-pressed="false" data-lang="zh-TW" type="button">繁</button><button aria-label="简体中文" aria-pressed="false" data-lang="zh-CN" type="button">简</button><button aria-label="English" aria-pressed="true" data-lang="en" type="button">EN</button></div>
-<a data-signin="" href="/login/"><span data-i18n="shared.log-in.f7c400">Log in</span></a>
-</div>
-</nav>
-</div>
-<div aria-hidden="true" class="reading-progress"></div>
-</header>
-<main class="access-main" id="main">
-<div class="wrap access-layout">
-<section class="access-intro">
-<p class="access-kicker" data-i18n="early-access.intro.kicker">Early access</p>
-<h1 data-i18n="early-access.intro.title">Request early access</h1>
-<p class="access-lede" data-i18n="early-access.intro.lede">SIDA is opening to a small number of practices before public release. Tell us who you are and how you work, and we will open a pilot for your team.</p>
-<ol class="access-steps">
-<li><span class="access-step__index">01</span><div><h3 data-i18n="early-access.steps.01.title">You tell us about the practice</h3><p data-i18n="early-access.steps.01.body">The drawings, codes and reports your team reviews most often, and the person who would own the pilot.</p></div></li>
-<li><span class="access-step__index">02</span><div><h3 data-i18n="early-access.steps.02.title">We reply within two working days</h3><p data-i18n="early-access.steps.02.body">A short call to confirm fit, then a Windows build and a workspace on your own machines.</p></div></li>
-<li><span class="access-step__index">03</span><div><h3 data-i18n="early-access.steps.03.title">You run it on live work</h3><p data-i18n="early-access.steps.03.body">One project, reviewed side by side with your current process. Nothing leaves your machines unless you choose to share it.</p></div></li>
-</ol>
-<p class="access-aside"><span data-i18n="early-access.intro.questions">Questions before you send the form? Write to </span><a href="mailto:hello@ouronex.com">hello@ouronex.com</a>.</p>
-</section>
-<section aria-labelledby="access-form-title" class="access-panel">
-<div class="access-panel__head">
-<h2 data-i18n="early-access.form.heading" id="access-form-title">Your details</h2>
-<p data-i18n="early-access.form.intro">Name, organisation and email are required; everything else is optional.</p>
-</div>
-<form class="access-form" data-access-form="" id="early-access-form" novalidate="">
+<main class="auth-main auth-main--credentials" id="main">
+<a aria-label="OuroNex home" class="brand auth-login-brand" data-i18n-aria-label="shared.ouronex-home.2d87db" href="/index.html">
+<img alt="" height="62" src="/assets/ouronex-mark.svg" width="104"/>
+<span data-i18n="shared.ouronex.3343a9">OuroNex</span>
+</a>
+<section aria-labelledby="access-title" class="card access-panel">
+<h1 id="access-title" class="access-sized"><span data-i18n="early-access.intro.title">Request early access</span></h1>
+<form action="/api/v1/early-access/" method="post" class="access-form" data-access-form="" id="early-access-form" novalidate="">
 <div class="field">
-<label for="access-name"><span><span data-i18n="early-access.form.name.label">Full name</span><span aria-hidden="true" class="field__req">*</span></span></label>
-<input aria-describedby="access-name-error" aria-required="true" autocomplete="name" data-i18n-placeholder="early-access.form.name.placeholder" id="access-name" name="name" placeholder="First and last name" required="" type="text"/>
+<label for="access-name"><span data-i18n="early-access.form.name.label">Full name</span><sup class="required-marker" aria-hidden="true">*</sup></label>
+<input aria-describedby="access-name-error" aria-required="true" autocomplete="name" data-i18n-placeholder="early-access.form.name.placeholder" id="access-name" maxlength="200" name="name" placeholder="First and last name" required="" type="text"/>
 <p class="field__error" hidden="" id="access-name-error"></p>
 </div>
 <div class="field">
-<label for="access-organisation"><span><span data-i18n="early-access.form.organisation.label">Organisation</span><span aria-hidden="true" class="field__req">*</span></span></label>
-<input aria-describedby="access-organisation-error" aria-required="true" autocomplete="organization" data-i18n-placeholder="early-access.form.organisation.placeholder" id="access-organisation" name="organisation" placeholder="Practice or firm name" required="" type="text"/>
-<p class="field__error" hidden="" id="access-organisation-error"></p>
-</div>
-<div class="field">
-<label for="access-email"><span><span data-i18n="early-access.form.email.label">Work email</span><span aria-hidden="true" class="field__req">*</span></span></label>
-<input aria-describedby="access-email-error" aria-required="true" autocomplete="email" data-i18n-placeholder="early-access.form.email.placeholder" id="access-email" inputmode="email" name="email" placeholder="you@firm.com" required="" spellcheck="false" type="email"/>
+<label for="access-email"><span data-i18n="early-access.form.email.label">Work email</span><sup class="required-marker" aria-hidden="true">*</sup></label>
+<input aria-describedby="access-email-error" aria-required="true" autocomplete="email" data-i18n-placeholder="early-access.form.email.placeholder" id="access-email" inputmode="email" maxlength="254" name="email" placeholder="you@firm.com" required="" spellcheck="false" type="email"/>
 <p class="field__error" hidden="" id="access-email-error"></p>
 </div>
 <div class="field">
-<label for="access-phone"><span data-i18n="early-access.form.phone.label">Telephone</span><span class="field__opt" data-i18n="early-access.form.optional">Optional</span></label>
-<input aria-describedby="access-phone-hint access-phone-error" autocomplete="tel" data-i18n-placeholder="early-access.form.phone.placeholder" id="access-phone" inputmode="tel" name="phone" placeholder="+852 0000 0000" type="tel"/>
-<p class="field__hint" data-i18n="early-access.form.phone.hint" id="access-phone-hint">Only if you would rather we call.</p>
+<label for="access-organisation"><span data-i18n="early-access.form.organisation.label">Organisation</span></label>
+<input autocomplete="organization" data-i18n-placeholder="early-access.form.organisation.placeholder" id="access-organisation" maxlength="255" name="organisation" placeholder="Practice or firm name" type="text"/>
+</div>
+<div class="field">
+<label for="access-phone"><span data-i18n="early-access.form.phone.label">Telephone</span></label>
+<div class="access-phone-row">
+<select id="access-dial-code" autocomplete="tel-country-code" aria-label="Country or region calling code" data-i18n-aria-label="early-access.form.dial-code">
+<option value="+852" data-region="HK" selected>+852 Hong Kong</option>
+<option value="+86" data-region="CN">+86 China</option>
+<option value="+853" data-region="MO">+853 Macao</option>
+<option value="+886" data-region="TW">+886 Taiwan</option>
+<option value="+1" data-region="US">+1 US</option>
+<option value="+1" data-region="AS">+1 American Samoa</option>
+<option value="+1" data-region="AI">+1 Anguilla</option>
+<option value="+1" data-region="AG">+1 Antigua &amp; Barbuda</option>
+<option value="+1" data-region="BS">+1 Bahamas</option>
+<option value="+1" data-region="BB">+1 Barbados</option>
+<option value="+1" data-region="BM">+1 Bermuda</option>
+<option value="+1" data-region="VG">+1 British Virgin Islands</option>
+<option value="+1" data-region="CA">+1 Canada</option>
+<option value="+1" data-region="KY">+1 Cayman Islands</option>
+<option value="+1" data-region="DM">+1 Dominica</option>
+<option value="+1" data-region="DO">+1 Dominican Republic</option>
+<option value="+1" data-region="GD">+1 Grenada</option>
+<option value="+1" data-region="GU">+1 Guam</option>
+<option value="+1" data-region="JM">+1 Jamaica</option>
+<option value="+1" data-region="MS">+1 Montserrat</option>
+<option value="+1" data-region="MP">+1 Northern Mariana Islands</option>
+<option value="+1" data-region="PR">+1 Puerto Rico</option>
+<option value="+1" data-region="SX">+1 Sint Maarten</option>
+<option value="+1" data-region="KN">+1 St. Kitts &amp; Nevis</option>
+<option value="+1" data-region="LC">+1 St. Lucia</option>
+<option value="+1" data-region="VC">+1 St. Vincent &amp; Grenadines</option>
+<option value="+1" data-region="TT">+1 Trinidad &amp; Tobago</option>
+<option value="+1" data-region="TC">+1 Turks &amp; Caicos Islands</option>
+<option value="+1" data-region="VI">+1 U.S. Virgin Islands</option>
+<option value="+7" data-region="RU">+7 Russia</option>
+<option value="+7" data-region="KZ">+7 Kazakhstan</option>
+<option value="+20" data-region="EG">+20 Egypt</option>
+<option value="+27" data-region="ZA">+27 South Africa</option>
+<option value="+30" data-region="GR">+30 Greece</option>
+<option value="+31" data-region="NL">+31 Netherlands</option>
+<option value="+32" data-region="BE">+32 Belgium</option>
+<option value="+33" data-region="FR">+33 France</option>
+<option value="+34" data-region="ES">+34 Spain</option>
+<option value="+36" data-region="HU">+36 Hungary</option>
+<option value="+39" data-region="IT">+39 Italy</option>
+<option value="+39" data-region="VA">+39 Vatican City</option>
+<option value="+40" data-region="RO">+40 Romania</option>
+<option value="+41" data-region="CH">+41 Switzerland</option>
+<option value="+43" data-region="AT">+43 Austria</option>
+<option value="+44" data-region="GB">+44 UK</option>
+<option value="+44" data-region="GG">+44 Guernsey</option>
+<option value="+44" data-region="IM">+44 Isle of Man</option>
+<option value="+44" data-region="JE">+44 Jersey</option>
+<option value="+45" data-region="DK">+45 Denmark</option>
+<option value="+46" data-region="SE">+46 Sweden</option>
+<option value="+47" data-region="NO">+47 Norway</option>
+<option value="+47" data-region="SJ">+47 Svalbard &amp; Jan Mayen</option>
+<option value="+48" data-region="PL">+48 Poland</option>
+<option value="+49" data-region="DE">+49 Germany</option>
+<option value="+51" data-region="PE">+51 Peru</option>
+<option value="+52" data-region="MX">+52 Mexico</option>
+<option value="+53" data-region="CU">+53 Cuba</option>
+<option value="+54" data-region="AR">+54 Argentina</option>
+<option value="+55" data-region="BR">+55 Brazil</option>
+<option value="+56" data-region="CL">+56 Chile</option>
+<option value="+57" data-region="CO">+57 Colombia</option>
+<option value="+58" data-region="VE">+58 Venezuela</option>
+<option value="+60" data-region="MY">+60 Malaysia</option>
+<option value="+61" data-region="AU">+61 Australia</option>
+<option value="+61" data-region="CX">+61 Christmas Island</option>
+<option value="+61" data-region="CC">+61 Cocos Islands</option>
+<option value="+62" data-region="ID">+62 Indonesia</option>
+<option value="+63" data-region="PH">+63 Philippines</option>
+<option value="+64" data-region="NZ">+64 New Zealand</option>
+<option value="+65" data-region="SG">+65 Singapore</option>
+<option value="+66" data-region="TH">+66 Thailand</option>
+<option value="+81" data-region="JP">+81 Japan</option>
+<option value="+82" data-region="KR">+82 South Korea</option>
+<option value="+84" data-region="VN">+84 Vietnam</option>
+<option value="+90" data-region="TR">+90 Türkiye</option>
+<option value="+91" data-region="IN">+91 India</option>
+<option value="+92" data-region="PK">+92 Pakistan</option>
+<option value="+93" data-region="AF">+93 Afghanistan</option>
+<option value="+94" data-region="LK">+94 Sri Lanka</option>
+<option value="+95" data-region="MM">+95 Myanmar</option>
+<option value="+98" data-region="IR">+98 Iran</option>
+<option value="+211" data-region="SS">+211 South Sudan</option>
+<option value="+212" data-region="MA">+212 Morocco</option>
+<option value="+212" data-region="EH">+212 Western Sahara</option>
+<option value="+213" data-region="DZ">+213 Algeria</option>
+<option value="+216" data-region="TN">+216 Tunisia</option>
+<option value="+218" data-region="LY">+218 Libya</option>
+<option value="+220" data-region="GM">+220 Gambia</option>
+<option value="+221" data-region="SN">+221 Senegal</option>
+<option value="+222" data-region="MR">+222 Mauritania</option>
+<option value="+223" data-region="ML">+223 Mali</option>
+<option value="+224" data-region="GN">+224 Guinea</option>
+<option value="+225" data-region="CI">+225 Côte d’Ivoire</option>
+<option value="+226" data-region="BF">+226 Burkina Faso</option>
+<option value="+227" data-region="NE">+227 Niger</option>
+<option value="+228" data-region="TG">+228 Togo</option>
+<option value="+229" data-region="BJ">+229 Benin</option>
+<option value="+230" data-region="MU">+230 Mauritius</option>
+<option value="+231" data-region="LR">+231 Liberia</option>
+<option value="+232" data-region="SL">+232 Sierra Leone</option>
+<option value="+233" data-region="GH">+233 Ghana</option>
+<option value="+234" data-region="NG">+234 Nigeria</option>
+<option value="+235" data-region="TD">+235 Chad</option>
+<option value="+236" data-region="CF">+236 Central African Republic</option>
+<option value="+237" data-region="CM">+237 Cameroon</option>
+<option value="+238" data-region="CV">+238 Cape Verde</option>
+<option value="+239" data-region="ST">+239 São Tomé &amp; Príncipe</option>
+<option value="+240" data-region="GQ">+240 Equatorial Guinea</option>
+<option value="+241" data-region="GA">+241 Gabon</option>
+<option value="+242" data-region="CG">+242 Congo - Brazzaville</option>
+<option value="+243" data-region="CD">+243 Congo - Kinshasa</option>
+<option value="+244" data-region="AO">+244 Angola</option>
+<option value="+245" data-region="GW">+245 Guinea-Bissau</option>
+<option value="+246" data-region="IO">+246 British Indian Ocean Territory</option>
+<option value="+247" data-region="AC">+247 Ascension Island</option>
+<option value="+248" data-region="SC">+248 Seychelles</option>
+<option value="+249" data-region="SD">+249 Sudan</option>
+<option value="+250" data-region="RW">+250 Rwanda</option>
+<option value="+251" data-region="ET">+251 Ethiopia</option>
+<option value="+252" data-region="SO">+252 Somalia</option>
+<option value="+253" data-region="DJ">+253 Djibouti</option>
+<option value="+254" data-region="KE">+254 Kenya</option>
+<option value="+255" data-region="TZ">+255 Tanzania</option>
+<option value="+256" data-region="UG">+256 Uganda</option>
+<option value="+257" data-region="BI">+257 Burundi</option>
+<option value="+258" data-region="MZ">+258 Mozambique</option>
+<option value="+260" data-region="ZM">+260 Zambia</option>
+<option value="+261" data-region="MG">+261 Madagascar</option>
+<option value="+262" data-region="RE">+262 Réunion</option>
+<option value="+262" data-region="YT">+262 Mayotte</option>
+<option value="+263" data-region="ZW">+263 Zimbabwe</option>
+<option value="+264" data-region="NA">+264 Namibia</option>
+<option value="+265" data-region="MW">+265 Malawi</option>
+<option value="+266" data-region="LS">+266 Lesotho</option>
+<option value="+267" data-region="BW">+267 Botswana</option>
+<option value="+268" data-region="SZ">+268 Eswatini</option>
+<option value="+269" data-region="KM">+269 Comoros</option>
+<option value="+290" data-region="SH">+290 St. Helena</option>
+<option value="+290" data-region="TA">+290 Tristan da Cunha</option>
+<option value="+291" data-region="ER">+291 Eritrea</option>
+<option value="+297" data-region="AW">+297 Aruba</option>
+<option value="+298" data-region="FO">+298 Faroe Islands</option>
+<option value="+299" data-region="GL">+299 Greenland</option>
+<option value="+350" data-region="GI">+350 Gibraltar</option>
+<option value="+351" data-region="PT">+351 Portugal</option>
+<option value="+352" data-region="LU">+352 Luxembourg</option>
+<option value="+353" data-region="IE">+353 Ireland</option>
+<option value="+354" data-region="IS">+354 Iceland</option>
+<option value="+355" data-region="AL">+355 Albania</option>
+<option value="+356" data-region="MT">+356 Malta</option>
+<option value="+357" data-region="CY">+357 Cyprus</option>
+<option value="+358" data-region="FI">+358 Finland</option>
+<option value="+358" data-region="AX">+358 Åland Islands</option>
+<option value="+359" data-region="BG">+359 Bulgaria</option>
+<option value="+370" data-region="LT">+370 Lithuania</option>
+<option value="+371" data-region="LV">+371 Latvia</option>
+<option value="+372" data-region="EE">+372 Estonia</option>
+<option value="+373" data-region="MD">+373 Moldova</option>
+<option value="+374" data-region="AM">+374 Armenia</option>
+<option value="+375" data-region="BY">+375 Belarus</option>
+<option value="+376" data-region="AD">+376 Andorra</option>
+<option value="+377" data-region="MC">+377 Monaco</option>
+<option value="+378" data-region="SM">+378 San Marino</option>
+<option value="+380" data-region="UA">+380 Ukraine</option>
+<option value="+381" data-region="RS">+381 Serbia</option>
+<option value="+382" data-region="ME">+382 Montenegro</option>
+<option value="+383" data-region="XK">+383 Kosovo</option>
+<option value="+385" data-region="HR">+385 Croatia</option>
+<option value="+386" data-region="SI">+386 Slovenia</option>
+<option value="+387" data-region="BA">+387 Bosnia</option>
+<option value="+389" data-region="MK">+389 North Macedonia</option>
+<option value="+420" data-region="CZ">+420 Czechia</option>
+<option value="+421" data-region="SK">+421 Slovakia</option>
+<option value="+423" data-region="LI">+423 Liechtenstein</option>
+<option value="+500" data-region="FK">+500 Falkland Islands</option>
+<option value="+501" data-region="BZ">+501 Belize</option>
+<option value="+502" data-region="GT">+502 Guatemala</option>
+<option value="+503" data-region="SV">+503 El Salvador</option>
+<option value="+504" data-region="HN">+504 Honduras</option>
+<option value="+505" data-region="NI">+505 Nicaragua</option>
+<option value="+506" data-region="CR">+506 Costa Rica</option>
+<option value="+507" data-region="PA">+507 Panama</option>
+<option value="+508" data-region="PM">+508 St. Pierre &amp; Miquelon</option>
+<option value="+509" data-region="HT">+509 Haiti</option>
+<option value="+590" data-region="GP">+590 Guadeloupe</option>
+<option value="+590" data-region="BL">+590 St. Barthélemy</option>
+<option value="+590" data-region="MF">+590 St. Martin</option>
+<option value="+591" data-region="BO">+591 Bolivia</option>
+<option value="+592" data-region="GY">+592 Guyana</option>
+<option value="+593" data-region="EC">+593 Ecuador</option>
+<option value="+594" data-region="GF">+594 French Guiana</option>
+<option value="+595" data-region="PY">+595 Paraguay</option>
+<option value="+596" data-region="MQ">+596 Martinique</option>
+<option value="+597" data-region="SR">+597 Suriname</option>
+<option value="+598" data-region="UY">+598 Uruguay</option>
+<option value="+599" data-region="CW">+599 Curaçao</option>
+<option value="+599" data-region="BQ">+599 Caribbean Netherlands</option>
+<option value="+670" data-region="TL">+670 Timor-Leste</option>
+<option value="+672" data-region="NF">+672 Norfolk Island</option>
+<option value="+673" data-region="BN">+673 Brunei</option>
+<option value="+674" data-region="NR">+674 Nauru</option>
+<option value="+675" data-region="PG">+675 Papua New Guinea</option>
+<option value="+676" data-region="TO">+676 Tonga</option>
+<option value="+677" data-region="SB">+677 Solomon Islands</option>
+<option value="+678" data-region="VU">+678 Vanuatu</option>
+<option value="+679" data-region="FJ">+679 Fiji</option>
+<option value="+680" data-region="PW">+680 Palau</option>
+<option value="+681" data-region="WF">+681 Wallis &amp; Futuna</option>
+<option value="+682" data-region="CK">+682 Cook Islands</option>
+<option value="+683" data-region="NU">+683 Niue</option>
+<option value="+685" data-region="WS">+685 Samoa</option>
+<option value="+686" data-region="KI">+686 Kiribati</option>
+<option value="+687" data-region="NC">+687 New Caledonia</option>
+<option value="+688" data-region="TV">+688 Tuvalu</option>
+<option value="+689" data-region="PF">+689 French Polynesia</option>
+<option value="+690" data-region="TK">+690 Tokelau</option>
+<option value="+691" data-region="FM">+691 Micronesia</option>
+<option value="+692" data-region="MH">+692 Marshall Islands</option>
+<option value="+850" data-region="KP">+850 North Korea</option>
+<option value="+855" data-region="KH">+855 Cambodia</option>
+<option value="+856" data-region="LA">+856 Laos</option>
+<option value="+880" data-region="BD">+880 Bangladesh</option>
+<option value="+960" data-region="MV">+960 Maldives</option>
+<option value="+961" data-region="LB">+961 Lebanon</option>
+<option value="+962" data-region="JO">+962 Jordan</option>
+<option value="+963" data-region="SY">+963 Syria</option>
+<option value="+964" data-region="IQ">+964 Iraq</option>
+<option value="+965" data-region="KW">+965 Kuwait</option>
+<option value="+966" data-region="SA">+966 Saudi Arabia</option>
+<option value="+967" data-region="YE">+967 Yemen</option>
+<option value="+968" data-region="OM">+968 Oman</option>
+<option value="+970" data-region="PS">+970 Palestine</option>
+<option value="+971" data-region="AE">+971 United Arab Emirates</option>
+<option value="+972" data-region="IL">+972 Israel</option>
+<option value="+973" data-region="BH">+973 Bahrain</option>
+<option value="+974" data-region="QA">+974 Qatar</option>
+<option value="+975" data-region="BT">+975 Bhutan</option>
+<option value="+976" data-region="MN">+976 Mongolia</option>
+<option value="+977" data-region="NP">+977 Nepal</option>
+<option value="+992" data-region="TJ">+992 Tajikistan</option>
+<option value="+993" data-region="TM">+993 Turkmenistan</option>
+<option value="+994" data-region="AZ">+994 Azerbaijan</option>
+<option value="+995" data-region="GE">+995 Georgia</option>
+<option value="+996" data-region="KG">+996 Kyrgyzstan</option>
+<option value="+998" data-region="UZ">+998 Uzbekistan</option>
+</select>
+<input aria-describedby="access-phone-error" autocomplete="tel-national" data-i18n-placeholder="early-access.form.phone.placeholder" id="access-phone" inputmode="tel" maxlength="59" name="phone" placeholder="Local number" type="tel"/>
+</div>
 <p class="field__error" hidden="" id="access-phone-error"></p>
 </div>
 <div class="field">
-<label for="access-role"><span data-i18n="early-access.form.role.label">Role</span><span class="field__opt" data-i18n="early-access.form.optional">Optional</span></label>
+<label for="access-role"><span data-i18n="early-access.form.role.label">Role</span></label>
 <div class="field__select">
 <select id="access-role" name="role">
 <option data-i18n="early-access.form.role.placeholder" value="">Select a role</option>
-<option data-i18n="early-access.form.role.option-structural-engineer">Structural engineer</option>
-<option data-i18n="early-access.form.role.option-design-project-manager">Design or project manager</option>
-<option data-i18n="early-access.form.role.option-bim-digital-delivery">BIM / digital delivery</option>
-<option data-i18n="early-access.form.role.option-principal-director">Principal or director</option>
-<option data-i18n="early-access.form.role.option-software-it">Software or IT</option>
-<option data-i18n="early-access.form.role.option-student-researcher">Student or researcher</option>
-<option data-i18n="early-access.form.role.option-other">Other</option>
+<option data-i18n="early-access.form.role.option-structural-engineer" value="Structural engineer">Structural engineer</option>
+<option data-i18n="early-access.form.role.option-design-project-manager" value="Design or project manager">Design or project manager</option>
+<option data-i18n="early-access.form.role.option-bim-digital-delivery" value="BIM / digital delivery">BIM / digital delivery</option>
+<option data-i18n="early-access.form.role.option-principal-director" value="Principal or director">Principal or director</option>
+<option data-i18n="early-access.form.role.option-software-it" value="Software or IT">Software or IT</option>
+<option data-i18n="early-access.form.role.option-student-researcher" value="Student or researcher">Student or researcher</option>
+<option data-i18n="early-access.form.role.option-other" value="Other">Other</option>
 </select>
 </div>
 </div>
 <div class="field">
-<label for="access-team"><span data-i18n="early-access.form.team.label">Team size</span><span class="field__opt" data-i18n="early-access.form.optional">Optional</span></label>
+<label for="access-team"><span data-i18n="early-access.form.team.label">Team size</span></label>
 <div class="field__select">
 <select id="access-team" name="team">
 <option data-i18n="early-access.form.team.placeholder" value="">Select a size</option>
-<option data-i18n="early-access.form.team.option-1-10">1–10 people</option>
-<option data-i18n="early-access.form.team.option-11-50">11–50 people</option>
-<option data-i18n="early-access.form.team.option-51-200">51–200 people</option>
-<option data-i18n="early-access.form.team.option-201-1000">201–1,000 people</option>
-<option data-i18n="early-access.form.team.option-more-than-1000">More than 1,000</option>
+<option data-i18n="early-access.form.team.option-1-10" value="1–10 people">1–10 people</option>
+<option data-i18n="early-access.form.team.option-11-50" value="11–50 people">11–50 people</option>
+<option data-i18n="early-access.form.team.option-51-200" value="51–200 people">51–200 people</option>
+<option data-i18n="early-access.form.team.option-201-1000" value="201–1,000 people">201–1,000 people</option>
+<option data-i18n="early-access.form.team.option-more-than-1000" value="More than 1,000">More than 1,000</option>
 </select>
 </div>
 </div>
 <div class="field field--wide">
-<label for="access-notes"><span data-i18n="early-access.form.notes.label">What would you like to try first?</span><span class="field__opt" data-i18n="early-access.form.optional">Optional</span></label>
-<textarea aria-describedby="access-notes-hint" data-i18n-placeholder="early-access.form.notes.placeholder" id="access-notes" name="notes" placeholder="Drawings to review, a code set, a pilot workflow — whatever is most useful." rows="4"></textarea>
-<p class="field__hint" data-i18n="early-access.form.notes.hint" id="access-notes-hint">A sentence is enough; we will ask for the detail when we reply.</p>
+<label for="access-notes"><span data-i18n="early-access.form.notes.label">What would you like to try first?</span></label>
+<textarea data-i18n-placeholder="early-access.form.notes.placeholder" id="access-notes" maxlength="5000" name="notes" placeholder="Drawings to review, a code set, a pilot workflow — whatever is most useful." rows="4"></textarea>
 </div>
-<p class="access-consent"><span data-i18n="early-access.form.consent">By requesting access you agree that we may contact you about the pilot. Your details are handled as described in our </span><a data-i18n="shared.privacy-policy.6b2d4e" href="privacy.html">Privacy Policy</a>.</p>
-<div class="access-submit">
-<button class="access-button" type="submit"><span data-access-label="" data-i18n="early-access.form.submit">Request early access</span><span aria-hidden="true" class="access-button__arrow">→</span></button>
+<p class="access-consent access-sized"><span><span data-i18n="early-access.form.consent">By requesting access you agree that we may contact you about the pilot. Your details are handled as described in our </span><a data-i18n="shared.privacy-policy.6b2d4e" href="privacy.html">Privacy Policy</a><span data-i18n="early-access.form.consent-ending">.</span></span></p>
+<button class="access-button" type="submit"><span data-access-label="" data-i18n="early-access.form.submit">Request early access</span></button>
 <p aria-live="polite" class="access-status" data-access-status="" role="status"></p>
-</div>
 </form>
 <div class="access-done" data-access-done="" hidden="">
 <div class="access-done__mark" aria-hidden="true">
 <svg fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
 </div>
-<h2 data-i18n="early-access.success.title">Request received</h2>
-<p class="access-done__copy" data-access-done-copy="">Thanks — we have your details. A member of the OuroNex team will write to you within two working days.</p>
+<h2 class="access-sized"><span data-i18n="early-access.success.title">Request received</span></h2>
+<p class="access-done__copy" data-access-done-copy=""></p>
 <button class="access-link" data-access-again="" data-i18n="early-access.success.again" type="button">Send another request</button>
 </div>
 </section>
-</div>
+<!-- site-component: language-switcher -->
+<div aria-label="Language / 語言 / 语言" class="language-switcher" data-no-i18n="" role="group"><button aria-label="繁體中文" aria-pressed="false" data-lang="zh-TW" type="button">繁</button><button aria-label="简体中文" aria-pressed="false" data-lang="zh-CN" type="button">简</button><button aria-label="English" aria-pressed="true" data-lang="en" type="button">EN</button></div>
+<!-- /site-component: language-switcher -->
 </main>
-<footer class="site-footer">
-<div class="wrap footer-bottom">
-<p class="footer-copyright" data-i18n="early-access.footer.copyright">Copyright © 2026 OuroNex Technology Company Limited. All Rights Reserved.</p>
-<nav aria-label="Legal" class="footer-legal">
-<a href="terms.html"><span data-i18n="shared.terms-of-service.3f9c1a">Terms of Service</span></a>
-<a href="privacy.html"><span data-i18n="shared.privacy-policy.6b2d4e">Privacy Policy</span></a>
-</nav>
-</div>
+<footer class="auth-copyright">
+<small>Copyright © 2026 OuroNex Technology Company Limited. All Rights Reserved.</small>
 </footer>
 </body>
 </html>

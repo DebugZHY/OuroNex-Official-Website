@@ -1,74 +1,57 @@
 <!DOCTYPE html>
 
+
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title data-i18n="account-register.create-account-ouronex.985101">Create account — OuroNex</title>
-<style>
-    .card, .card * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { min-height: 100vh; }
-    .auth-main { min-height: calc(100vh - var(--header-height)); display: flex; align-items: center; justify-content: center; padding: calc(var(--header-height) + 48px) 24px 48px; }
-    .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 40px; width: 100%; max-width: 420px; }
-    .card h1 { font-size: 24px; font-weight: 600; margin-bottom: 8px; color: #f8fafc; }
-    .card .sub { color: #94a3b8; font-size: 14px; margin-bottom: 24px; }
-    .card label { display: block; font-size: 13px; font-weight: 500; color: #cbd5e1; margin-bottom: 6px; }
-    .card input { width: 100%; padding: 10px 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: #f1f5f9; font-size: 14px; margin-bottom: 16px; }
-    .card input:focus { outline: none; border-color: #3b82f6; }
-    .card button { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .card button:hover { background: #1d4ed8; }
-    .card .error { background: #7f1d1d; color: #fecaca; padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
-    .card .link { text-align: center; margin-top: 16px; font-size: 13px; color: #94a3b8; }
-    .card .link a { color: #3b82f6; text-decoration: none; }
-    .card .link a:hover { text-decoration: underline; }
-    .card .captcha-row { display: flex; gap: 12px; align-items: stretch; }
-    .card .captcha-row input { flex: 1; margin-bottom: 0; }
-    .card .captcha-q { display: flex; align-items: center; background: #1e293b; padding: 10px 16px; border-radius: 8px; font-size: 16px; font-weight: 600; color: #f8fafc; white-space: nowrap; }
-    .card .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 760px) { .auth-main { padding: calc(var(--header-height) + 32px) 20px 32px; } .card { padding: 28px; } }
-  </style>
-<link href="/assets/site.css" rel="stylesheet"/>
-<link href="/assets/i18n.css" rel="stylesheet"/><!-- cjk font preload --><script>(function(){try{var lang=localStorage.getItem('ouronex.language');if(lang!=='zh-CN'&&lang!=='zh-TW')return;var link=document.createElement('link');link.rel='preload';link.as='font';link.type='font/woff2';link.crossOrigin='anonymous';link.href=lang==='zh-TW'?'/assets/fonts/noto-sans-tc-cjk.woff2':'/assets/fonts/noto-sans-sc-cjk.woff2';document.head.appendChild(link);}catch(e){}})();</script><script defer="" src="/assets/i18n/shared.js"></script><script defer="" src="/assets/i18n/dynamic.js"></script><script defer="" src="/assets/i18n/account-register.js"></script><script defer="" src="/assets/i18n.js"></script><script defer="" src="/assets/site.js"></script><script defer="" src="/assets/auth-bg.js"></script></head>
+{% include 'accounts/_auth_assets.html' with dictionary='account-register' only %}
+<script defer src="/assets/pages/auth/forms.js"></script>
+</head>
 <body class="auth-page" data-i18n-page="account-register" data-page="register">
 {% include 'accounts/_background.html' %}
 <a class="skip-link" href="#main"><span data-i18n="shared.skip-to-content.0a4470">Skip to content</span></a>
-{% include 'accounts/_site_header.html' %}
-<main class="auth-main" id="main">
+<main class="auth-main auth-main--credentials" id="main">
+{% include 'accounts/_auth_brand.html' %}
 <div class="card">
 <h1><span data-i18n="account-register.create-account.aaf374">Create account</span></h1>
-<p class="sub"><span data-i18n="account-register.join-ouronex.c2c4d2">Join OuroNex</span></p>
-    {% if messages %}
-      {% for message in messages %}
-        <div class="error" data-i18n-dynamic>{{ message }}</div>
-      {% endfor %}
-    {% endif %}
-    <form method="post">
+{% include 'accounts/_messages.html' %}
+<form data-password-check method="post">
 {% csrf_token %}
-<label for="username"><span data-i18n="account-register.username.84c290">Username</span></label>
-<input autofocus="" id="username" name="username" required="" type="text"/>
-<div class="row">
-<div>
-<label for="email"><span data-i18n="account-register.email.84add5">Email</span></label>
-<input id="email" name="email" type="email"/>
+<label for="username"><span data-i18n="account-register.username.84c290">Username</span><sup class="required-marker" aria-hidden="true">*</sup></label>
+<input autocomplete="username" id="username" maxlength="150" name="username" required type="text" value="{{ username }}"/>
+<label for="email"><span data-i18n="account-register.email.84add5">Email</span><sup class="required-marker" aria-hidden="true">*</sup></label>
+<input autocomplete="email" id="email" maxlength="254" name="email" required type="email" value="{{ email }}"/>
+<label for="register-code"><span data-i18n="account-register.verification-code.80f2f2">Verification code</span><sup class="required-marker" aria-hidden="true">*</sup></label>
+<div class="reset-code-field">
+<input autocomplete="one-time-code" id="register-code" inputmode="numeric" maxlength="6" name="code" pattern="[0-9]{6}" required type="text"/>
+<button formnovalidate name="action" type="submit" value="send"{% if email_timer %} data-code-email="{{ email_timer.email }}" data-code-expires-at="{{ email_timer.expires_at }}" data-code-server-time="{{ server_time }}"{% endif %}>
+<span data-i18n="shared.send-code">Send code</span>
+<span data-i18n="account-register.resend-code" hidden>Resend code</span>
+<span data-code-countdown hidden></span>
+</button>
 </div>
-<div>
 <label for="phone"><span data-i18n="account-register.phone.77064d">Phone</span></label>
-<input id="phone" name="phone" type="tel"/>
+<input autocomplete="tel" id="phone" maxlength="20" name="phone" type="tel" value="{{ phone }}"/>
+<label for="password"><span data-i18n="account-register.password.8be3c9">Password</span><sup class="required-marker" aria-hidden="true">*</sup></label>
+<div class="password-field">
+<input aria-describedby="password-requirements" autocomplete="new-password" id="password" name="password" required="" type="password"/>
+{% include 'accounts/_password_toggle.html' with field='password' only %}
 </div>
+{% include 'accounts/_password_requirements.html' %}
+<label for="password2"><span data-i18n="account-register.confirm-password.4a7c56">Confirm password</span><sup class="required-marker" aria-hidden="true">*</sup></label>
+<div class="password-field">
+<input autocomplete="new-password" id="password2" name="password2" required="" type="password"/>
+{% include 'accounts/_password_toggle.html' with field='password2' only %}
 </div>
-<label for="password"><span data-i18n="account-register.password.8be3c9">Password</span></label>
-<input id="password" name="password" required="" type="password"/>
-<label for="password2"><span data-i18n="account-register.confirm-password.4a7c56">Confirm password</span></label>
-<input id="password2" name="password2" required="" type="password"/>
-<label><span data-i18n="account-register.verification-code.80f2f2">Verification code</span></label>
-<div class="captcha-row">
-<div class="captcha-q">{{ captcha_question }}</div>
-<input data-i18n-placeholder="account-register.answer.a16a4e" name="captcha" placeholder="Answer" required="" type="text"/>
-</div>
-<button style="margin-top: 20px;" type="submit"><span data-i18n="account-register.create-account.aaf374">Create account</span></button>
+
+<button type="submit"><span data-i18n="account-register.create-account.aaf374">Create account</span></button>
 </form>
 <p class="link"><span data-i18n="account-register.already-have-an-account.855903">Already have an account?</span> <a href="/login/"><span data-i18n="account-register.sign-in.ada2e9">Sign in</span></a></p>
 </div>
+{% include 'components/_language-switcher.html' %}
 </main>
+{% include 'accounts/_auth_copyright.html' %}
 </body>
 </html>

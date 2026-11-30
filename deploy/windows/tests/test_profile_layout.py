@@ -190,8 +190,8 @@ class ProfilePageLayoutTests(unittest.TestCase):
         self.assertNotIn(">Subscription</span></h3>", self.sidebar)
 
     def test_sidebar_usage_precedes_plans(self) -> None:
-        usage = self.sidebar.index("account-dashboard.usage.0bb186")
-        plans = self.sidebar.index("account-dashboard.plans.cf2e5f")
+        usage = self.sidebar.index("shared.usage.0bb186")
+        plans = self.sidebar.index("shared.plans.cf2e5f")
         self.assertLess(usage, plans)
 
     def test_sidebar_sections_do_not_add_extra_vertical_gap(self) -> None:

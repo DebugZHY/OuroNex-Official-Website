@@ -29,12 +29,14 @@ BACKGROUND_HTML = TEMPLATES / "_background.html"
 LOGIN_HTML = TEMPLATES / "login.html"
 REGISTER_HTML = TEMPLATES / "register.html"
 AUTH_BG_JS = REPO_ROOT / "assets" / "auth-bg.js"
-HOME_JS = REPO_ROOT / "assets" / "home.js"
+SHARED_BG_JS = AUTH_BG_JS.parent / "shared" / "backgrounds.js"
+HOME_BG_JS = AUTH_BG_JS.parent / "pages" / "home" / "backgrounds.js"
+AUTH_ASSETS = TEMPLATES / "_auth_assets.html"
 SITE_CSS = REPO_ROOT / "assets" / "site.css"
 MANIFEST = REPO_ROOT / "package-manifest.json"
 
 INCLUDE_TAG = "{% include 'accounts/_background.html' %}"
-SCRIPT_TAG = '<script defer="" src="/assets/auth-bg.js"></script>'
+SCRIPT_TAG = '<script type="module" src="/assets/auth-bg.js"></script>'
 COMMENT_RE = re.compile(r"/\*.*?\*/", re.S)
 RULE_RE = re.compile(r"([^{}]+)\{([^{}]*)\}")
 
@@ -94,8 +96,8 @@ def media_block(css: str, prelude: str, marker: str = "") -> str:
 
 
 def js_sources(script: str) -> list[str]:
-    block = re.search(r"const BACKGROUND_SOURCES = \[(.*?)\];", script, re.S)
-    assert block, "auth-bg.js has no BACKGROUND_SOURCES array"
+    block = re.search(r"const BACKGROUND_SOURCES = Object\.freeze\(\[(.*?)\]\);", script, re.S)
+    assert block, "backgrounds.js has no shared source array"
     return re.findall(r"'([^']+)'", block.group(1))
 
 
@@ -119,12 +121,13 @@ class AuthBackgroundMarkupTest(unittest.TestCase):
         for name, html in (("login", self.login), ("register", self.register)):
             with self.subTest(page=name):
                 self.assertEqual(html.count(INCLUDE_TAG), 1, f"{name}.html must mount the layer once")
-                self.assertEqual(html.count(SCRIPT_TAG), 1, f"{name}.html must load auth-bg.js once")
+                self.assertIn("{% include 'accounts/_auth_assets.html'", html)
+                self.assertEqual(read(AUTH_ASSETS).count(SCRIPT_TAG), 1)
                 self.assertIn('<body class="auth-page"', html)
                 self.assertLess(
                     html.index(INCLUDE_TAG),
-                    html.index("{% include 'accounts/_site_header.html' %}"),
-                    "the background layer sits before the shared header in the body",
+                    html.index('<main'),
+                    "the background layer sits before the main content",
                 )
 
 
@@ -132,43 +135,33 @@ class AuthBackgroundScriptTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.js = read(AUTH_BG_JS)
-        cls.home = read(HOME_JS)
+        cls.home = read(HOME_BG_JS)
+        cls.shared = read(SHARED_BG_JS)
 
-    def test_source_list_matches_the_home_hero(self) -> None:
-        home = re.search(r"var HERO_SOURCES = Object\.freeze\(\[(.*?)\]\);", self.home, re.S)
-        self.assertIsNotNone(home, "home.js HERO_SOURCES not found")
-        home_sources = [value.rsplit("/", 1)[-1] for value in re.findall(r"'([^']+)'", home.group(1))]
-        auth_sources = [value.rsplit("/", 1)[-1] for value in js_sources(self.js)]
-        self.assertEqual(
-            auth_sources,
-            home_sources,
-            "the auth pages must offer exactly the Home background set, in the same order",
-        )
+    def test_source_list_is_shared_with_the_home_hero(self) -> None:
+        for script in (self.js, self.home):
+            self.assertIn("import { BACKGROUND_SOURCES, loadBackground }", script)
+        self.assertEqual(len(js_sources(self.shared)), 6)
 
-    def test_paths_are_root_absolute(self) -> None:
-        for source in js_sources(self.js):
-            self.assertTrue(
-                source.startswith("/assets/backgrounds/"),
-                f"{source}: /login/ and /register/ are not the site root, so a relative path 404s",
-            )
+    def test_auth_paths_are_root_absolute(self) -> None:
+        self.assertIn('loadBackground(host, `/${source}`, document, window)', self.js)
+        for source in js_sources(self.shared):
+            self.assertTrue(source.startswith('assets/backgrounds/'), source)
 
-    def test_injection_matches_the_home_recipe(self) -> None:
+    def test_inline_injection_is_shared_and_decorative(self) -> None:
+        self.assertIn("document.querySelector('[data-auth-background]')", self.js)
+        self.assertIn("Math.random()", self.js)
         for fragment in (
-            "document.querySelector('[data-auth-background]')",
-            "Math.random()",
-            "DOMParser",
-            "document.importNode",
-            "querySelectorAll('script')",
-            "setAttribute('aria-hidden', 'true')",
-            "setAttribute('focusable', 'false')",
-            "host.dataset.background = source",
-            "host.replaceChildren(copy)",
+            'DOMParser', 'doc.importNode', "querySelectorAll('script')",
+            "setAttribute('aria-hidden', 'true')", "setAttribute('focusable', 'false')",
+            'host.dataset.background = source', 'host.replaceChildren(svg)',
         ):
-            self.assertIn(fragment, self.js, f"auth-bg.js is missing {fragment!r}")
+            self.assertIn(fragment, self.shared)
 
     def test_a_failed_fetch_leaves_the_page_usable(self) -> None:
-        self.assertIn(".catch(", self.js)
-        self.assertNotIn("throw ", self.js.split(".catch(")[-1])
+        self.assertIn('if (!response || !response.ok) return;', self.shared)
+        self.assertIn('} catch {', self.shared)
+        self.assertNotIn('throw ', self.shared.split('} catch {')[-1])
 
 
 class AuthBackgroundStyleTest(unittest.TestCase):
@@ -249,7 +242,7 @@ class AuthBackgroundManifestTest(unittest.TestCase):
         self.assertEqual(entry["size"], len(payload))
 
     def test_every_background_svg_is_served(self) -> None:
-        for source in js_sources(read(AUTH_BG_JS)):
+        for source in js_sources(read(SHARED_BG_JS)):
             with self.subTest(source=source):
                 self.assertIn(source.lstrip("/"), self.entries, f"{source} is not in the allowlist")
 

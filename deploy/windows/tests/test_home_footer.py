@@ -1,21 +1,4 @@
-"""Structural and content regression tests for the Home footer block.
-
-Home ships the canonical ``footer.site-footer`` from the footer spec:
-
-* ``div.wrap.footer-top`` with ``a.footer-brand`` (logo + wordmark),
-  ``nav.footer-nav`` (six live links, Application now opening #application)
-  and ``div.footer-socials`` (five labelled icon buttons) in that order;
-* ``div.wrap.footer-bottom`` with ``p.footer-copyright`` then
-  ``nav.footer-legal`` (Terms of Service, Privacy Policy);
-* the retired ``.home-footer`` markup, the Pages/Company columns, the Hong Kong
-  line and the two explanatory legal blocks are gone.
-
-Site-wide structure, the per-page walk and the stylesheet contract live in
-``test_site_footer.py``; this module pins the Home footer's own copy and the
-shared dictionary entries it renders.
-
-Source inspection only: no browser, no server, no network.
-"""
+"""Homepage footer structure, contact details, social controls and legal copy."""
 
 from __future__ import annotations
 
@@ -35,14 +18,10 @@ LOGO = "assets/ouronex-mark.svg"
 COPYRIGHT = "Copyright \u00a9 2026 OuroNex Technology Company Limited. All Rights Reserved."
 SOCIALS = ("X", "LinkedIn", "GitHub", "WeChat", "RedNote")
 
-# label, href (None for the inert placeholders), i18n key
-NAV_LINKS = (
-    ("Home", "index.html#home", "shared.home.5c1d84"),
-    ("Features", "index.html#sida", "shared.features"),
-    ("Application", "index.html#application", "shared.application"),
-    ("Price", "index.html#price", "shared.price.3e8248"),
-    ("Business", "index.html#business", "shared.business.d6663d"),
-    ("About", "index.html#about", "shared.about.6b21fb"),
+CONTACT_LINKS = (
+    ("home.contact-website", "https://ouronex.ai"),
+    ("home.contact-email", "mailto:contact@ouronex.ai"),
+    ("home.contact-phone", "tel:+85254358140"),
 )
 LEGAL_LINKS = (
     ("Terms of Service", "terms.html", "shared.terms-of-service.3f9c1a"),
@@ -184,12 +163,12 @@ class FooterLayoutTests(FooterFixtures):
         self.assertGreater(about_index, -1, "the About section must exist")
         self.assertGreater(footer_index, about_index, "the footer trails the About block")
 
-    def test_top_holds_brand_nav_and_socials_in_source_order(self):
+    def test_top_holds_brand_socials_and_contact_in_source_order(self):
         children = elements(self.top())
-        self.assertEqual([child["tag"] for child in children], ["a", "nav", "div"])
+        self.assertEqual([child["tag"] for child in children], ["a", "div", "section"])
         self.assertTrue(has_class(children[0], "footer-brand"))
-        self.assertTrue(has_class(children[1], "footer-nav"))
-        self.assertTrue(has_class(children[2], "footer-socials"))
+        self.assertTrue(has_class(children[1], "footer-socials"))
+        self.assertTrue(has_class(children[2], "home-contact"))
 
     def test_bottom_holds_copyright_then_legal(self):
         children = elements(self.bottom())
@@ -197,11 +176,8 @@ class FooterLayoutTests(FooterFixtures):
         self.assertTrue(has_class(children[0], "footer-copyright"))
         self.assertTrue(has_class(children[1], "footer-legal"))
 
-    def test_no_headings_in_footer(self):
-        self.assertEqual(
-            [node["tag"] for node in descendants(self.footer) if node["tag"] in HEADINGS],
-            [],
-        )
+    def test_footer_has_no_section_navigation(self):
+        self.assertFalse(find_all(self.footer, lambda node: has_class(node, "footer-nav")))
 
 
 class FooterBrandAndSocialsTests(FooterFixtures):
@@ -232,39 +208,30 @@ class FooterBrandAndSocialsTests(FooterFixtures):
             self.assertEqual(normalised_text(button), "", "icon buttons add no text")
 
 
-class FooterNavigationTests(FooterFixtures):
-    def test_nav_holds_the_six_links_in_order(self):
-        nav = self.child(self.top(), "footer-nav")
-        self.assertEqual(nav["attrs"].get("data-i18n-aria-label"), "shared.footer.26c01e")
-        links = elements(nav)
-        self.assertEqual(len(links), 6)
-        self.assertEqual(
-            [(normalised_text(link), link["attrs"].get("href")) for link in links],
-            [(label, href) for label, href, _key in NAV_LINKS],
-        )
+class FooterContactTests(FooterFixtures):
+    def test_page_has_one_contact_section_labelled_by_its_heading(self):
+        contact = self.child(self.top(), "home-contact")
+        contacts = find_all(self.document, lambda node: has_class(node, "home-contact"))
+        self.assertEqual(len(contacts), 1)
+        self.assertIs(contacts[0], contact)
+        headings = find_all(contact, lambda node: node["tag"] in HEADINGS)
+        self.assertEqual([node["tag"] for node in headings], ["h2"])
+        heading = headings[0]["attrs"]
+        self.assertEqual(heading.get("data-i18n"), "home.contact-title")
+        self.assertTrue(heading.get("id"))
+        self.assertEqual(contact["attrs"].get("aria-labelledby"), heading["id"])
 
-    def test_each_link_carries_its_translated_span(self):
-        links = elements(self.child(self.top(), "footer-nav"))
-        for link, (label, href, key) in zip(links, NAV_LINKS):
-            with self.subTest(label=label):
-                spans = [node for node in elements(link) if node["tag"] == "span"]
-                self.assertEqual(len(spans), 1)
-                self.assertEqual(spans[0]["attrs"].get("data-i18n"), key)
-                self.assertEqual(normalised_text(spans[0]), label)
+    def test_contact_address_preserves_labels_and_destinations(self):
+        contact = self.child(self.top(), "home-contact")
+        addresses = find_all(contact, lambda node: node["tag"] == "address")
+        self.assertEqual(len(addresses), 1)
+        links = find_all(addresses[0], lambda node: node["tag"] == "a")
+        self.assertEqual(len(links), len(CONTACT_LINKS))
+        for link, (key, href) in zip(links, CONTACT_LINKS):
+            with self.subTest(label=key):
                 self.assertEqual(link["attrs"].get("href"), href)
-                self.assertNotIn("aria-disabled", link["attrs"])
-                self.assertNotIn("nav-placeholder", classes(link))
-                self.assertNotIn("data-nav-placeholder", link["attrs"])
-
-    def test_features_links_to_the_sida_section(self):
-        links = elements(self.child(self.top(), "footer-nav"))
-        features = [link for link in links if normalised_text(link) == "Features"]
-        self.assertEqual(len(features), 1, "Features must be one footer entry")
-        self.assertEqual(
-            features[0]["attrs"].get("href"),
-            "index.html#sida",
-            "Features opens the SIDA section instead of being inert",
-        )
+                labels = find_all(link, lambda node: "data-i18n" in node["attrs"])
+                self.assertEqual([node["attrs"]["data-i18n"] for node in labels], [key])
 
 
 class FooterBottomTests(FooterFixtures):
@@ -308,8 +275,8 @@ class FooterRetiredMarkupTests(FooterFixtures):
 
 
 class FooterDictionaryTests(FooterFixtures):
-    def test_nav_and_legal_labels_live_in_the_shared_dictionary(self):
-        keys = [key for _label, _href, key in NAV_LINKS + LEGAL_LINKS]
+    def test_legal_labels_live_in_the_shared_dictionary(self):
+        keys = [key for _label, _href, key in LEGAL_LINKS]
         for key in keys:
             with self.subTest(key=key):
                 for name, data in (("shared.json", self.shared_json), ("shared.js", self.shared_js)):

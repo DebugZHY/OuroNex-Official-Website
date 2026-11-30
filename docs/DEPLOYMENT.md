@@ -28,12 +28,15 @@ Local URLs:
 - Register: `http://localhost:8000/register/`
 - Dashboard: `http://localhost:8000/dashboard/`
 - Token Usage: `http://localhost:8000/dashboard/usage/`
-- Admin: `http://localhost:8000/admin/`
+- Admin: Sign in at `http://localhost:8000/login/` with an active staff account.
 - Health: `http://localhost:8000/health/`
 
 Development defaults use `backend/db.sqlite3`, local hosts and a development-only
 secret. Create an administrator explicitly with `python manage.py createsuperuser`;
 there is no default production administrator.
+The website sign-in grants administrator access for that browser session and
+redirects staff to `/admin/`. Direct requests require that session, and the
+Django Admin login form is disabled. Django still enforces staff and model permissions.
 
 ## Environment configuration
 
@@ -54,6 +57,30 @@ Never commit the resulting `.env`.
 | `OURONEX_AUTH_MAX_ATTEMPTS` | Failed authentication attempts per scope/IP window |
 | `OURONEX_AUTH_WINDOW_SECONDS` | Authentication throttle window |
 | `OURONEX_AUTH_TOKEN_TTL_SECONDS` | Bearer-token lifetime, default 30 days |
+| `OURONEX_SMTP_HOST` | SMTP relay hostname for password reset emails |
+| `OURONEX_SMTP_PORT` | SMTP relay port, default 587 for STARTTLS or 465 for implicit TLS |
+| `OURONEX_SMTP_SECURITY` | `starttls` (default) or `ssl` |
+| `OURONEX_SMTP_USER` | SMTP username, if required by the relay |
+| `OURONEX_SMTP_PASSWORD` | SMTP credential, provided through the server's private environment |
+| `OURONEX_EMAIL_FROM` | Sender address authorized by the provider |
+| `OURONEX_SMTP_AUTH` | Set to `microsoft-oauth` for Exchange Online client credentials |
+| `OURONEX_SMTP_TENANT_ID` | Microsoft Entra directory (tenant) ID for OAuth |
+| `OURONEX_SMTP_CLIENT_ID` | Microsoft Entra application (client) ID for OAuth |
+| `OURONEX_SMTP_CLIENT_SECRET` | Microsoft Entra client secret value, provided through the server's private environment |
+| `OURONEX_DEV_EMAIL_FILE_PATH` | Development-only directory for capturing test emails locally |
+
+Password reset email requires a configured SMTP transport and sender address in production.
+Run the database migration before enabling the feature. Use a private directory for
+captured development emails, which contain live codes for the local database.
+
+For Microsoft 365, set `OURONEX_SMTP_AUTH=microsoft-oauth`, set `OURONEX_SMTP_USER`
+to the mailbox that authenticates, and set `OURONEX_EMAIL_FROM` to the authorized
+sender address. This mode uses `smtp.office365.com:587` with STARTTLS. Register a
+single-tenant app, grant its Exchange Online `SMTP.SendAsApp` application permission
+admin consent, and register its enterprise application service principal in
+Exchange Online. Grant mailbox access and Send As for the sending mailbox only.
+Confirm SMTP AUTH is allowed for the mailbox. For an alias, enable sending from
+aliases and verify the actual From address in an external recipient's inbox.
 
 Production fails closed when required values are missing or unsafe. Secure
 cookies, HTTPS redirects and proxy protocol handling are enabled there; local

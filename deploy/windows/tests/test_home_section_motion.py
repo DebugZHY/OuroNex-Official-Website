@@ -115,7 +115,10 @@ def _brace_body(text: str, open_index: int) -> str:
 
 
 def js_text() -> str:
-    return _strip_js_comments(_read(HOME_JS))
+    pages = HOME_JS.parent / "pages" / "home"
+    return _strip_js_comments("\n".join(_read(pages / name) for name in (
+        "scene-elements.js", "scene-controller.js", "section-resources.js",
+    )) + "\n" + _read(HOME_JS))
 
 
 def css_text() -> str:

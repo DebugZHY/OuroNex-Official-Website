@@ -1,0 +1,43 @@
+.bt-mark.sc-expert-avatar > svg {display:block;overflow:visible}
+.sc-expert-avatar .bot-float, .sc-expert-avatar .bot-turn {
+  transform-box:view-box;
+  transform-origin:50% 72%;
+}
+.sc-expert-avatar :is(.bot-eyes,.bot-eyes rect) {transform-box:fill-box;transform-origin:center}
+.sc-expert-eye-hook {visibility:hidden}
+.sc-expert-read {transform-box:fill-box;transform-origin:center bottom}
+
+@media (prefers-reduced-motion:no-preference) {
+  body:not([data-bt-motion="quiet"]) .sc-expert-avatar .bot-eyes {
+    animation:sc-expert-blink 5.8s var(--sc-expert-delay,0s) infinite;
+  }
+  body:not([data-bt-motion="quiet"]) .sc-expert-avatar .bot-float {
+    animation:var(--sc-expert-cycle,sc-expert-idle 3.8s) ease-in-out var(--sc-expert-delay,0s) infinite;
+  }
+
+  body:not([data-bt-motion="quiet"]) .sc-expert-read {animation:sc-expert-read 1.6s ease-in-out infinite}
+  body:not([data-bt-motion="quiet"]) .sc-expert-type .sc-expert-hand {animation:sc-expert-tap .48s ease-in-out infinite alternate}
+  body:not([data-bt-motion="quiet"]) .sc-expert-type .sc-expert-right {animation-delay:-.48s}
+}
+
+@keyframes sc-expert-read {
+  0%,100% {transform:rotate(-2deg)}
+  50% {transform:translateY(-1px) rotate(2deg)}
+}
+@keyframes sc-expert-tap {
+  from {transform:translateY(-2px)}
+  to {transform:translateY(4px)}
+}
+@keyframes sc-expert-idle {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-1.5px)}
+}
+@keyframes sc-expert-blink {
+  0%,45%,50%,100% {transform:scaleY(1)}
+  47% {transform:scaleY(.12)}
+}
+@keyframes sc-expert-work {
+  0%,100% {transform:translateY(0) rotate(-3deg)}
+  35% {transform:translateY(1.5px) rotate(3deg)}
+  65% {transform:translateY(-1px) rotate(2deg)}
+}

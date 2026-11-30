@@ -3,7 +3,7 @@
 Behaviours under test:
 - session POST forms carry working CSRF tokens; logout is POST-only;
 - registration/password-change run Django password validators;
-- the captcha answer lives only in the session, never in HTML;
+- registration requires a verification code delivered to the submitted email;
 - login ``next`` redirects are validated;
 - failed web/API login and registration attempts are throttled via cache buckets;
   a successful login clears only its own account bucket, never aggregate failures;
@@ -13,23 +13,22 @@ import importlib
 import json
 import re
 import unittest
-from unittest import mock
+from datetime import timedelta
+from unittest.mock import patch
 
 from django.contrib.auth.models import User
+from django.core import mail
 from django.core.cache import cache
 from django.test import Client, RequestFactory, TestCase, modify_settings, override_settings
+from django.utils import timezone
 
 from . import security
-from .models import Profile
+from .models import Profile, RegistrationEmailCode
+from .registration_email import CODE_SENT, INVALID_CODE
 
 CSRF_MIDDLEWARE = 'django.middleware.csrf.CsrfViewMiddleware'
 CSRF_ONLY = modify_settings(MIDDLEWARE={'append': CSRF_MIDDLEWARE})
 
-PASSWORD_VALIDATORS = [
-    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
-]
 
 TOKEN_RE = re.compile(r'name="csrfmiddlewaretoken" value="([^"]+)"')
 
@@ -73,7 +72,7 @@ class SessionCsrfTests(TestCase):
     def test_login_post_without_csrf_token_is_rejected(self):
         make_user()
         client = csrf_client(self)
-        response = client.post('/login/', {'username': 'alice', 'password': 'wrong'})
+        response = client.post('/login/', {'username': 'alice', 'password': 'wrong', 'accept_terms': 'yes'})
         self.assertEqual(response.status_code, 403)
 
     def test_login_post_with_csrf_token_authenticates(self):
@@ -83,7 +82,7 @@ class SessionCsrfTests(TestCase):
         self.assertIsNotNone(token)
         response = client.post(
             '/login/',
-            {'username': 'alice', 'password': 'Str0ng-Pass-9x', 'csrfmiddlewaretoken': token},
+            {'username': 'alice', 'password': 'Str0ng-Pass-9x', 'accept_terms': 'yes', 'csrfmiddlewaretoken': token},
         )
         self.assertEqual(response.status_code, 302)
         self.assertEqual(response['Location'], '/dashboard/')
@@ -135,82 +134,100 @@ class SessionCsrfTests(TestCase):
         self.assertNotIn('name="csrfmiddlewaretoken" value=""', html)
 
 
-class CaptchaSessionTests(TestCase):
-    def test_captcha_answer_is_never_rendered_into_html(self):
-        with mock.patch(
-            'accounts.views.generate_captcha',
-            return_value=('1 + 424241 = ?', '424242'),
-        ):
-            response = Client().get('/register/')
-        html = response.content.decode('utf-8')
-        self.assertIn('1 + 424241 = ?', html)
-        self.assertNotIn('424242', html)
-        self.assertNotIn('captcha_expected', html)
+@override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend', DEFAULT_FROM_EMAIL='signup@example.invalid')
+class RegistrationEmailTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.addCleanup(cache.clear)
+        self.email = 'subscriber@example.invalid'
+        self.fields = {'username': 'new-user', 'email': self.email, 'password': 'Str0ng-Pass-9x', 'password2': 'Str0ng-Pass-9x'}
 
-    def test_registration_accepts_the_session_captcha_answer(self):
-        with mock.patch(
-            'accounts.views.generate_captcha',
-            return_value=('1 + 424241 = ?', '424242'),
-        ):
-            client = Client()
-            client.get('/register/')
-            response = client.post('/register/', {
-                'username': 'bob',
-                'email': 'bob@example.com',
-                'phone': '',
-                'password': 'Str0ng-Pass-9x',
-                'password2': 'Str0ng-Pass-9x',
-                'captcha': '424242',
-            })
-        self.assertEqual(response.status_code, 302)
-        self.assertTrue(User.objects.filter(username='bob').exists())
+    def send_code(self):
+        response = self.client.post('/register/', {'action': 'send', 'email': self.email.upper()})
+        self.assertContains(response, CODE_SENT)
+        self.assertEqual(mail.outbox[-1].to, [self.email])
+        match = re.search(r'\b[0-9]{6}\b', mail.outbox[-1].body)
+        assert match is not None
+        code = match.group()
+        self.assertNotContains(response, f'value="{code}"')
+        return code
 
-    def test_registration_rejects_a_wrong_captcha_answer(self):
-        with mock.patch(
-            'accounts.views.generate_captcha',
-            return_value=('1 + 424241 = ?', '424242'),
-        ):
-            client = Client()
-            client.get('/register/')
-            response = client.post('/register/', {
-                'username': 'bob',
-                'email': '',
-                'phone': '',
-                'password': 'Str0ng-Pass-9x',
-                'password2': 'Str0ng-Pass-9x',
-                'captcha': '000000',
-                'captcha_expected': '424242',
-            })
-        self.assertEqual(response.status_code, 200)
-        self.assertFalse(User.objects.filter(username='bob').exists())
-        self.assertIn('Incorrect verification code.', response.content.decode('utf-8'))
+    def test_registration_requires_each_field(self):
+        for field in self.fields:
+            with self.subTest(field=field):
+                response = self.client.post('/register/', {**self.fields, field: ''})
+                self.assertContains(response, 'Username, email, password and confirmation are required.')
+        self.assertFalse(User.objects.filter(username=self.fields['username']).exists())
+
+    def test_valid_email_code_creates_account_once_and_resend_is_rate_limited(self):
+        code = self.send_code()
+        self.assertEqual(self.send_code(), code)
+        self.assertEqual(len(mail.outbox), 1)
+        response = self.client.post('/register/', {**self.fields, 'code': code})
+        self.assertRedirects(response, '/dashboard/', fetch_redirect_response=False)
+        self.assertTrue(User.objects.filter(email=self.email).exists())
+        self.assertEqual(RegistrationEmailCode.objects.get(email=self.email).digest, '')
+
+    def test_missing_wrong_or_other_email_code_does_not_create_account(self):
+        code = self.send_code()
+        wrong_code = '000000' if code != '000000' else '000001'
+        for fields in (self.fields, {**self.fields, 'code': wrong_code}, {**self.fields, 'email': 'other@example.invalid', 'code': code}):
+            self.assertContains(self.client.post('/register/', fields), INVALID_CODE)
+        self.assertEqual(RegistrationEmailCode.objects.get(email=self.email).attempts, 1)
+        self.assertFalse(User.objects.filter(username=self.fields['username']).exists())
+
+    def test_code_expires_after_120_seconds_and_resend_starts_a_new_timer(self):
+        now = timezone.now()
+        with patch('accounts.registration_email.timezone.now', return_value=now):
+            with patch('accounts.registration_email.secrets.randbelow', return_value=123456):
+                code = self.send_code()
+            timer = self.client.session['registration_email_timer']
+            self.assertEqual(timer['expires_at'], int((now + timedelta(seconds=120)).timestamp() * 1000))
+            self.assertIn('expires in 120 seconds', mail.outbox[-1].body)
+        with patch('accounts.registration_email.timezone.now', return_value=now + timedelta(seconds=119)):
+            self.assertEqual(self.send_code(), code)
+            self.assertEqual(self.client.session['registration_email_timer'], timer)
+            self.assertEqual(len(mail.outbox), 1)
+        with patch('accounts.registration_email.timezone.now', return_value=now + timedelta(seconds=120)):
+            self.assertContains(self.client.post('/register/', {**self.fields, 'code': code}), INVALID_CODE)
+            with patch('accounts.registration_email.secrets.randbelow', return_value=654321):
+                new_code = self.send_code()
+            self.assertEqual(len(mail.outbox), 2)
+            self.assertEqual(self.client.session['registration_email_timer']['expires_at'], timer['expires_at'] + 120_000)
+            self.assertContains(self.client.post('/register/', {**self.fields, 'code': code}), INVALID_CODE)
+            self.assertRedirects(self.client.post('/register/', {**self.fields, 'code': new_code}), '/dashboard/', fetch_redirect_response=False)
 
 
-@override_settings(AUTH_PASSWORD_VALIDATORS=PASSWORD_VALIDATORS)
 class PasswordValidationTests(TestCase):
+    def test_registration_password_check_does_not_create_account_or_code(self):
+        data = {'action': 'check-password', 'username': 'orchard', 'email': 'user@example.invalid'}
+        invalid = self.client.post('/register/', {**data, 'password': 'OrchardTree-219!'}).json()
+        self.assertFalse(invalid['approved'])
+        self.assertIn('Exclude your username', invalid['errors'][0])
+        valid = self.client.post('/register/', {**data, 'password': 'LanternTree-219!'}).json()
+        self.assertEqual(valid, {'errors': [], 'approved': True})
+        self.assertFalse(RegistrationEmailCode.objects.exists())
+        self.assertFalse(User.objects.filter(username='orchard').exists())
+
+    def test_legacy_password_remains_valid_for_login(self):
+        make_user(password='old-pass')
+        response = self.client.post('/login/', {
+            'username': 'alice', 'password': 'old-pass', 'accept_terms': 'yes',
+        })
+        self.assertRedirects(response, '/dashboard/', fetch_redirect_response=False)
+
     def test_registration_rejects_a_weak_password(self):
-        with mock.patch(
-            'accounts.views.generate_captcha',
-            return_value=('2 + 3 = ?', '5'),
-        ):
-            client = Client()
-            client.get('/register/')
-            response = client.post('/register/', {
-                'username': 'bob',
-                'email': '',
-                'phone': '',
-                'password': '12345678',
-                'password2': '12345678',
-                'captcha': '5',
-                # Legacy hidden field: the pre-change view needed it, the new view ignores it.
-                'captcha_expected': '5',
-            })
+        response = self.client.post('/register/', {
+            'username': 'bob',
+            'email': 'bob@example.invalid',
+            'password': '12345678',
+            'password2': '12345678',
+        })
         self.assertEqual(response.status_code, 200)
         self.assertFalse(User.objects.filter(username='bob').exists())
-        self.assertTrue(
-            b'password' in response.content.lower(),
-            'weak-password rejection must be reported to the user',
-        )
+        self.assertContains(response, '<span role="status" data-i18n-dynamic>Use 12 to 128 characters.</span>', html=True)
+        self.assertContains(response, '<span role="status" data-i18n-dynamic>This password is too common.</span>', html=True)
+        self.assertContains(response, 'class="auth-error-dismiss"', count=2)
 
     def test_password_change_rejects_a_weak_password(self):
         make_user()
@@ -223,6 +240,7 @@ class PasswordValidationTests(TestCase):
             'new_password2': '12345678',
         })
         self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '<div class="alert alert-error" data-i18n-dynamic>Use 12 to 128 characters.</div>', html=True)
         user = User.objects.get(username='alice')
         self.assertTrue(user.check_password('Str0ng-Pass-9x'))
 
@@ -247,7 +265,7 @@ class LoginRedirectTests(TestCase):
         user = User.objects.get(username='alice')
         user.set_password('Str0ng-Pass-9x')
         user.save()
-        response = Client().post('/login/?next=%s' % query, {'username': 'alice', 'password': 'Str0ng-Pass-9x'})
+        response = Client().post('/login/?next=%s' % query, {'username': 'alice', 'password': 'Str0ng-Pass-9x', 'accept_terms': 'yes'})
         return response
 
     def test_login_next_rejects_offsite_redirect(self):
@@ -281,7 +299,7 @@ class ThrottleTests(TestCase):
         )
 
     def _web_login(self, password='wrong'):
-        return Client().post('/login/', {'username': 'alice', 'password': password})
+        return Client().post('/login/', {'username': 'alice', 'password': password, 'accept_terms': 'yes'})
 
     def test_security_module_hashes_the_throttle_key(self):
         security = importlib.import_module('accounts.security')
@@ -320,7 +338,7 @@ class ThrottleTests(TestCase):
         make_user('bob', 'Other-Pass-9x')
         self.assertEqual(self._web_login().status_code, 200)
         self.assertEqual(self._web_login().status_code, 200)
-        own = Client().post('/login/', {'username': 'bob', 'password': 'Other-Pass-9x'})
+        own = Client().post('/login/', {'username': 'bob', 'password': 'Other-Pass-9x', 'accept_terms': 'yes'})
         self.assertEqual(own.status_code, 302)
         self.assertEqual(self._web_login().status_code, 200)
         self.assertEqual(self._web_login().status_code, 429)
@@ -350,7 +368,7 @@ class ThrottleTests(TestCase):
         make_user()
         for _ in range(2):
             self.assertEqual(
-                Client().post('/login/', {'username': 'carol', 'password': 'wrong'}).status_code,
+                Client().post('/login/', {'username': 'carol', 'password': 'wrong', 'accept_terms': 'yes'}).status_code,
                 200,
             )
         self.assertEqual(self._web_login('Str0ng-Pass-9x').status_code, 302)
@@ -421,14 +439,14 @@ class ThrottleTests(TestCase):
                     'username': 'bob',
                     'password': 'Str0ng-Pass-9x',
                     'password2': 'Str0ng-Pass-9x',
-                    'captcha': '000000',
+                    'email': 'bob@example.invalid', 'code': '000000',
                 })
                 self.assertEqual(response.status_code, 200)
             response = Client().post('/register/', {
                 'username': 'bob',
                 'password': 'Str0ng-Pass-9x',
                 'password2': 'Str0ng-Pass-9x',
-                'captcha': '000000',
+                'email': 'bob@example.invalid', 'code': '000000',
             })
         self.assertEqual(response.status_code, 429)
         self.assertTrue(int(response['Retry-After']) > 0)

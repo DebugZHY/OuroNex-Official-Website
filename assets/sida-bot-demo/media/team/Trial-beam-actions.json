@@ -1,0 +1,10 @@
+{
+  "section": "UB 610×305×149",
+  "member": 13,
+  "node": 19,
+  "combination": "1.4(SW + DL) + 1.6 LL",
+  "moment_kNm": 927.344,
+  "shear_kN": 361.29,
+  "tension_kN": 189.566,
+  "member_utilisation": 0.935
+}

@@ -1,8 +1,8 @@
-"""The hero product shot runs 30% wider than its column on desktop.
+"""The hero is one vertical stack: centred copy, then the live demo filling it.
 
-The card keeps its own aspect ratio, so a wider card is a taller card too. Below
-1301px the column already carries the whole width, and the bleed would leave the
-copy without room, so the enlargement is desktop-only.
+These are deliberately small, base-stylesheet checks. Responsive behaviour is
+verified in the browser; a hand-written cascade interpreter would only pretend
+to model selector specificity.
 """
 
 from __future__ import annotations
@@ -15,43 +15,84 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 HOME_CSS = REPO_ROOT / "assets" / "home.css"
 
 
-class HeroScaleTests(unittest.TestCase):
+def rule_body(pattern: str, css: str) -> str | None:
+    """First matching rule body, comments already stripped by the caller."""
+    match = re.search(pattern + r"\s*\{([^}]*)\}", css)
+    return match.group(1) if match else None
+
+
+def declarations(body: str | None) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for part in (body or "").split(";"):
+        if ":" not in part:
+            continue
+        name, value = part.split(":", 1)
+        out[name.strip()] = re.sub(r"\s*!important\s*$", "", value.strip())
+    return out
+
+
+def top_level_tracks(value: str) -> int:
+    depth = 0
+    count = 0
+    inside = False
+    for char in value:
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+        if char.isspace() and depth == 0:
+            inside = False
+        elif not inside:
+            count += 1
+            inside = True
+    return count
+
+
+class HeroLayoutTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.css = HOME_CSS.read_text(encoding="utf-8")
-
-    def _block(self) -> str:
-        match = re.search(r"@media\(min-width:1301px\)\{(.*?)\}\s*$", self.css, re.S)
-        self.assertIsNotNone(match, "the desktop enlargement block must exist")
-        return match.group(1)
-
-    def test_card_is_thirty_percent_wider_than_its_column(self) -> None:
-        block = self._block()
-        self.assertIn(".hero-demo{justify-self:start;width:130%;max-width:none}", block)
-
-    def test_card_bleeds_to_the_right(self) -> None:
-        block = self._block()
-        self.assertIn("justify-self:start", block, "the card starts at the column edge and overflows right")
-
-    def test_bleed_edge_fades_into_the_page(self) -> None:
-        block = self._block()
-        self.assertIn("mask-image:linear-gradient(90deg,#000 0,#000 82%,rgba(0,0,0,.45) 93%,transparent 100%)", block)
-        self.assertIn("-webkit-mask-image:", block, "Safari still needs the prefixed property")
-
-    def test_the_column_keeps_its_own_geometry(self) -> None:
-        block = self._block()
-        self.assertIn(
-            ".hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,min(884px,calc(100% - 540px)))}",
-            block,
-            "the copy column must not shrink to make room for the bleed",
+        cls.css = re.sub(
+            r"/\*.*?\*/", "", HOME_CSS.read_text(encoding="utf-8"), flags=re.DOTALL
         )
 
-    def test_phone_and_tablet_keep_the_card_inside_its_column(self) -> None:
-        self.assertIn(".hero-demo{justify-self:stretch}", self.css, "the single-column layout stretches the card")
-        self.assertNotRegex(self.css, r"@media\(max-width:1300px\)\{[^}}]*width:130%")
+    def test_the_base_hero_is_one_column_and_centred(self) -> None:
+        hero = declarations(rule_body(r"\.hero-inner", self.css))
+        columns = hero.get("grid-template-columns")
+        self.assertIsNotNone(columns, "the hero needs an explicit column count")
+        self.assertEqual(top_level_tracks(columns), 1, "the hero must not split into columns")
 
-    def test_aspect_ratio_is_untouched(self) -> None:
-        self.assertIn(".hero-demo__stage{position:relative;display:block;width:100%;aspect-ratio:3200/2200", self.css)
+        copy = declarations(rule_body(r"\.hero-copy", self.css))
+        self.assertTrue(
+            "center" in (copy.get("text-align"), copy.get("justify-items"),
+                         hero.get("justify-items"), hero.get("place-items")),
+            "the copy block must be centred",
+        )
+
+    def test_the_demo_never_reintroduces_the_horizontal_bleed(self) -> None:
+        bodies = re.findall(r"\.hero-demo(?:--app)?\s*\{([^}]*)\}", self.css)
+        self.assertTrue(bodies, "the demo needs its own rules")
+        for body in bodies:
+            declarations_for_rule = declarations(body)
+            width = declarations_for_rule.get("width", "")
+            if width.endswith("%"):
+                self.assertLessEqual(float(width[:-1]), 100.0,
+                                     "the demo may not overflow its column")
+            for name in ("mask-image", "-webkit-mask-image"):
+                mask = declarations_for_rule.get(name)
+                self.assertIn(mask, (None, "none"),
+                              "the demo must end on the page edge, not fade out")
+
+    def test_the_live_workspace_is_given_a_definite_size(self) -> None:
+        bodies = re.findall(r"\.hero-demo--app\s+\.hero-demo__app\s*\{([^}]*)\}", self.css)
+        self.assertTrue(bodies, "the workspace host needs a layout rule")
+        sized = any(
+            declarations(body).get("width") == "var(--workspace-width,100%)"
+            and (declarations(body).get("height") not in (None, "auto")
+                 or declarations(body).get("min-height") not in (None, "auto")
+                 or declarations(body).get("aspect-ratio") is not None)
+            for body in bodies
+        )
+        self.assertTrue(sized, "the live embed would collapse or overflow")
 
 
 if __name__ == "__main__":

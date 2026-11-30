@@ -10,7 +10,7 @@ html:not(.js) body.home-page main.home-scroll {
   height: auto;
   overflow: visible;
 }
-html:not(.js) body.home-page .site-header {
+html:not(.js) body:is(.home-page,.legal-page) .site-header {
   position: relative;
 }
 
@@ -27,6 +27,63 @@ body.home-page .home-scene-stage {
   width: 100%;
   min-width: 0;
   transition: none !important;
+}
+
+/* A frame or a portrait whose source has not been requested yet keeps its box and
+   shows the panel surface instead of a hole, so a rapid jump never lands on a blank
+   rectangle. The gradient is drawn over whatever surface the element already has, and
+   it leaves width, aspect ratio and scale alone. scene-resources.js clears it through
+   data-home-src-state as soon as the document or image has loaded. */
+body.home-page :is(iframe, img)[data-home-src]:not([data-home-src-state=ready]) {
+  background-image: linear-gradient(158deg, rgba(139, 173, 214, .11), rgba(139, 173, 214, .035) 52%, rgba(139, 173, 214, .08));
+  box-shadow: inset 0 0 0 1px rgba(155, 181, 210, .16);
+  transition: box-shadow .3s ease;
+}
+body.home-page :is(iframe, img)[data-home-src][data-home-src-state=error] {
+  background-image: linear-gradient(158deg, rgba(214, 139, 139, .10), rgba(139, 173, 214, .03));
+  box-shadow: inset 0 0 0 1px rgba(214, 139, 139, .22);
+}
+@media (prefers-reduced-motion: reduce) {
+  body.home-page :is(iframe, img)[data-home-src] {transition: none}
+}
+
+/* The workflow preview is a document of its own, so on a cold visit its stage stays empty
+   until that document has parsed. Keep a quiet spinner over the stage while the frame is
+   still loading, and drop it on the error surface instead of spinning for ever. */
+.application-workflow-stage:has(> .application-workflow:not([data-home-src-state=ready]):not([data-home-src-state=error]))::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(139, 173, 214, .07), transparent 60%),
+    linear-gradient(180deg, rgba(139, 173, 214, .05), transparent 30%);
+  box-shadow: inset 0 0 0 1px rgba(155, 181, 210, .12);
+}
+.application-workflow-stage:has(> .application-workflow:not([data-home-src-state=ready]):not([data-home-src-state=error]))::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  border: 2px solid rgba(155, 181, 210, .22);
+  border-top-color: #9dc0ef;
+  pointer-events: none;
+  animation: sc-stage-loading .9s linear infinite;
+}
+@keyframes sc-stage-loading {to {transform: rotate(1turn)}}
+@media (prefers-reduced-motion: reduce) {
+  .application-workflow-stage:has(> .application-workflow:not([data-home-src-state=ready]):not([data-home-src-state=error]))::after {
+    animation: none;
+    border-top-color: #9dc0ef;
+    opacity: .8;
+  }
 }
 
 /* Leftover wrappers remain an ordinary, visible document before enhancement
@@ -61,10 +118,12 @@ body.home-page[data-home-theatre=reduced] [data-motion-item] {
    band would swallow the scrollbar while the page sits at the top. Only the
    navigation shell takes pointer input; the rest of the band passes clicks
    through to the scroll container underneath. */
-body.home-page .site-header {
+body:is(.home-page,.legal-page) .site-header {
   pointer-events: none;
+  /* Keep the frosted surface off both classic and overlay scrollbars; allow the menu below. */
+  clip-path: inset(0 max(10px, var(--home-scrollbar-width, 0px)) -100vh 0);
 }
-body.home-page .site-header .nav-shell {
+body:is(.home-page,.legal-page) .site-header .nav-shell {
   pointer-events: auto;
 }
 
@@ -95,6 +154,83 @@ body.home-page[data-home-theatre=on] .home-scene-track > .home-scene-stage {
   height: var(--scene-vh, 100svh);
   overflow: clip;
   clip-path: inset(var(--header-height, 82px) 0 0);
+}
+/* The first scene paints molten steel behind the navigation from the viewport edge. */
+body.home-page[data-home-theatre=on] .home-scene-track > .home-scene-stage:has(> #home) {
+  clip-path: inset(0);
+}
+/* Clip Features with the stage bounds so the logo can filter the page backdrop. */
+body.home-page[data-home-theatre=on] .home-scene-track > .home-scene-stage:has(> #sida) {
+  top: var(--header-height);
+  height: calc(var(--scene-vh, 100svh) - var(--header-height));
+  clip-path: none;
+}
+body.home-page[data-home-theatre=on] .home-scene-stage > #sida {
+  margin-top: calc(-1 * var(--header-height));
+}
+body.home-page:has(.home-scene-track[data-scene-active=true] > .home-scene-stage > #home) .site-header {
+  background: transparent;
+}
+@media (min-width: 761px) {
+  /* Keep the frost over the hero once the reader scrolls. */
+  body:is(.home-page,.legal-page) .site-header.has-scroll-backdrop,
+  body.home-page:has(.home-scene-track[data-scene-active=true] > .home-scene-stage > #home) .site-header.has-scroll-backdrop {
+    background-color: rgba(8, 14, 23, .32);
+    border-bottom-color: rgba(155, 181, 210, .08);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}
+/* Keep the navigation legible and sharp above the translucent frost. */
+body:is(.home-page,.legal-page) .site-header.has-scroll-backdrop .nav-shell {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body:is(.home-page,.legal-page) .site-header.has-scroll-backdrop .desktop-nav a {
+  color: #e6eef9;
+}
+body:is(.home-page,.legal-page) .site-header.has-scroll-backdrop .desktop-nav a:hover,
+body:is(.home-page,.legal-page) .site-header.has-scroll-backdrop .desktop-nav a[aria-current='page'] {
+  color: #fff;
+}
+/* If backdrop-filter is unavailable, use a denser tint so the header still reads. */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  @media (min-width: 761px) {
+    body:is(.home-page,.legal-page) .site-header.has-scroll-backdrop,
+    body.home-page:has(.home-scene-track[data-scene-active=true] > .home-scene-stage > #home) .site-header.has-scroll-backdrop {
+      background-color: rgba(8, 14, 23, .60);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:is(.home-page,.legal-page) .site-header.has-scroll-backdrop,
+  body.home-page:has(.home-scene-track[data-scene-active=true] > .home-scene-stage > #home) .site-header.has-scroll-backdrop {
+    transition: none;
+  }
+}
+@media (max-width: 760px) {
+  body:is(.home-page,.legal-page) .site-header {
+    --mobile-nav-tint: rgba(8, 14, 23, .72);
+    background-color: transparent;
+  }
+  body:is(.home-page,.legal-page) .site-header.is-scrolled { background-color: transparent; }
+  /* Separate backdrop layers let both surfaces sample the page beneath them. */
+  body:is(.home-page,.legal-page) .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  body:is(.home-page,.legal-page) .site-header::before,
+  body:is(.home-page,.legal-page) .site-header .desktop-nav.is-open {
+    background-color: var(--mobile-nav-tint);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    body:is(.home-page,.legal-page) .site-header { --mobile-nav-tint: rgba(8, 14, 23, .92); }
+  }
 }
 body.home-page[data-home-theatre=on] .home-scene-track[data-scene-active=false] > .home-scene-stage {
   visibility: hidden;
@@ -179,6 +315,13 @@ body.home-page[data-home-theatre=on] .home-scene-stage [data-motion-item][data-m
   --scene-to-y: -56px;
 }
 
+body.home-page[data-home-theatre=on] .home-scene-stage .hero-demo--app[data-motion-item] {
+  --scene-from-x: 0px;
+  --scene-to-x: 0px;
+  --scene-from-scale: 1;
+  --scene-to-scale: 1;
+}
+
 /* Local feedback may use CSS transitions. Entry and exit progress follows
    each part's complete clock sequence without adding another transition. */
 body.home-page[data-home-theatre=on] .home-scene-stage .hero-actions .button[data-motion-item],
@@ -191,18 +334,23 @@ body.home-page[data-home-theatre=on] .home-scene-stage .feature-tab-list > butto
   --scene-local-transition: color .22s ease;
 }
 
+body.home-page[data-home-theatre=on] .home-scene-stage .pricing-tier[data-motion-item] {
+  --scene-local-transition: transform .3s var(--ease, ease), border-color .3s ease, box-shadow .3s ease;
+}
+@media (max-width: 760px) {
+  body.home-page[data-home-theatre=on] .home-scene-stage .pricing-free[data-motion-item] {
+    --scene-from-x: 24px;
+    --scene-to-x: 20px;
+  }
+}
+
 /* Resolve separator alpha on the section so descendants with their own item
    progress inherit the scene clock's result. Border widths and layout stay put. */
 @media (prefers-reduced-motion: no-preference) {
   body.home-page[data-home-theatre=on] .home-scene-stage > .home-section {
     --scene-divider-alpha: calc(var(--scene-enter, 1) * (1 - var(--scene-exit, 0)));
   }
-  body.home-page[data-home-theatre=on] .home-scene-stage .feature-panels {
-    border-color: rgb(155 181 210 / calc(.13 * var(--scene-divider-alpha, 1)));
-  }
-  body.home-page[data-home-theatre=on] .home-scene-stage .feature-panels::before {
-    opacity: var(--scene-divider-alpha, 1);
-  }
+
   body.home-page[data-home-theatre=on] .home-scene-stage .plan-mini + .plan-mini,
   body.home-page[data-home-theatre=on] .home-scene-stage .enterprise-examples {
     border-color: rgb(155 181 210 / calc(.18 * var(--scene-divider-alpha, 1)));
@@ -213,11 +361,8 @@ body.home-page[data-home-theatre=on] .home-scene-stage .feature-tab-list > butto
   }
 }
 
-/* Desktop Enterprise is a sequence of ReactFlow nodes, not one sliding bitmap.
-   Keep its coordinate system fixed. The canvas/chrome appears before the cards
-   and leaves after them; all timing below is a fraction of the inherited clock.
-   At <=760px the separate static cards remain exclusively under JS control. */
-@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+/* Show the canvas before its nodes and keep it visible until the nodes leave. */
+@media (prefers-reduced-motion: no-preference) {
   body.home-page[data-home-theatre=on] .home-scene-track > .home-scene-stage .business-flow[data-motion-item] {
     --scene-graph-enter: clamp(0, calc(var(--scene-enter, 1) / .04), 1);
     --scene-graph-exit: clamp(0, calc((var(--scene-exit, 0) - .96) / .04), 1);

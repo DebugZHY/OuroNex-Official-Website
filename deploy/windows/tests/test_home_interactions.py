@@ -209,7 +209,11 @@ class HomeFixtures(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.index = read_text(INDEX_HTML)
-        cls.home_js = read_text(HOME_JS)
+        pages = HOME_JS.parent / "pages" / "home"
+        cls.home_js = "\n".join(read_text(path) for path in (
+            HOME_JS, pages / "availability.js", pages / "backgrounds.js", pages / "sections.js",
+            HOME_JS.parent / "shared" / "backgrounds.js",
+        ))
         cls.motion_js = read_text(MOTION_JS) if MOTION_JS.is_file() else ""
         cls.sections = parse_sections(cls.index)
 
@@ -488,7 +492,7 @@ class SidaDownloadActionsTests(HomeFixtures):
         )
         self.assertIn("COMING_SOON_SELECTOR = '[data-coming-soon]'", self.home_js)
         self.assertIn("handleComingSoon(event, view)", self.home_js)
-        self.assertIn("COMING_SOON_SELECTOR: COMING_SOON_SELECTOR", self.home_js)
+        self.assertRegex(self.home_js, r"export \{[^}]*\bCOMING_SOON_SELECTOR\b")
         self.assertNotIn("<dialog", self.index)
         self.assertNotIn("showModal", self.home_js)
         self.assertNotIn("data-i18n", self.home_js)

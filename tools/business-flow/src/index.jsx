@@ -6,7 +6,10 @@ import {
   Position,
   ReactFlow,
   ReactFlowProvider,
+  SmoothStepEdge,
+  useInternalNode,
   useReactFlow,
+  useStore,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import './styles.css';
@@ -54,10 +57,7 @@ function translator(language) {
   };
 }
 
-const HANDLES = { horizontal: ['Left', 'Right'], vertical: ['Top', 'Bottom'] };
-
 const FlowCard = memo(function FlowCard({ data }) {
-  const [targetSide, sourceSide] = HANDLES[data.axis];
   // The mark sits to the left of the words on the closing card, so the words get
   // their own column; every other card keeps the same stack, just wrapped once.
   const body = createElement(
@@ -85,13 +85,13 @@ const FlowCard = memo(function FlowCard({ data }) {
       body,
       createElement(Handle, {
         type: 'target',
-        position: Position[targetSide],
+        position: data.vertical ? Position.Top : Position.Left,
         className: 'bf-handle',
         isConnectable: false,
       }),
       createElement(Handle, {
         type: 'source',
-        position: Position[sourceSide],
+        position: data.vertical ? Position.Bottom : Position.Right,
         className: 'bf-handle',
         isConnectable: false,
       }),
@@ -99,102 +99,95 @@ const FlowCard = memo(function FlowCard({ data }) {
   );
 });
 
-function FlowDot() {
-  return createElement('span', { className: 'bf-dot' });
+const nodeTypes = { card: FlowCard };
+
+function FlowEdge(props) {
+  const source = useInternalNode(props.source);
+  const target = useInternalNode(props.target);
+  if (!source?.measured.width || !target?.measured.height) return null;
+
+  // Use canvas coordinates because the outer scale also affects DOM handle bounds.
+  const start = source.internals.positionAbsolute;
+  const end = target.internals.positionAbsolute;
+  const vertical = props.data.vertical;
+  return createElement(SmoothStepEdge, {
+    ...props,
+    sourceX: start.x + source.measured.width * (vertical ? 0.5 : 1),
+    sourceY: start.y + source.measured.height * (vertical ? 1 : 0.5),
+    targetX: end.x + (vertical ? target.measured.width / 2 : 0),
+    targetY: end.y + (vertical ? 0 : target.measured.height / 2),
+    sourcePosition: vertical ? Position.Bottom : Position.Right,
+    targetPosition: vertical ? Position.Top : Position.Left,
+  });
 }
 
-const nodeTypes = { card: FlowCard, dot: FlowDot };
+const edgeTypes = { flow: FlowEdge };
 
-function verticalWidth(viewportWidth) {
-  return Math.min(520, Math.max(300, Math.round(viewportWidth * 0.62)));
-}
-
-function buildGraph(t, axis, viewportWidth = 1000) {
-  const horizontal = axis === 'horizontal';
-
+function buildGraph(t, vertical) {
+  function label(key) {
+    const variants = Object.entries(window.OuroNexI18n?.[key] || {});
+    return createElement('span', { className: 'home-copy-grid' },
+      createElement('span', null, t(key)),
+      variants.map(([lang, sample]) => createElement('span', {
+        key: lang, lang, 'aria-hidden': true, 'data-layout-text': sample,
+      })),
+    );
+  }
   const entries = [1, 2, 3].map((n) => ({
     id: `entry-${n}`,
     tone: 'entry',
-    kicker: t(`home.flow-entry-${n}-kicker`),
-    title: t(`home.flow-entry-${n}-title`),
-    copy: t(`home.flow-entry-${n}-copy`),
+    kicker: label(`home.flow-entry-${n}-kicker`),
+    title: label(`home.flow-entry-${n}-title`),
+    copy: label(`home.flow-entry-${n}-copy`),
   }));
 
   const lanes = [1, 2, 3].map((n) => ({
     id: `lane-${n}`,
     tone: 'lane',
     index: `0${n}`,
-    kicker: t(`home.flow-lane-${n}-kicker`),
-    title: t(`home.flow-lane-${n}-title`),
-    copy: t(`home.flow-lane-${n}-copy`),
+    kicker: label(`home.flow-lane-${n}-kicker`),
+    title: label(`home.flow-lane-${n}-title`),
+    copy: label(`home.flow-lane-${n}-copy`),
   }));
 
   const decision = {
     id: 'decision',
     tone: 'gate',
     kicker: 'Match',
-    title: t('home.flow-band-title'),
-    copy: t('home.flow-band-note'),
+    title: label('home.flow-band-title'),
+    copy: label('home.flow-band-note'),
   };
 
   const delivery = {
     id: 'delivery',
     tone: 'delivery',
     kicker: 'Deliverables',
-    title: t('home.flow-final-title'),
+    title: label('home.flow-final-title'),
     logo: true,
   };
 
-  const sizes = horizontal
-    ? HORIZONTAL_SIZE
-    : Object.fromEntries(
-        Object.entries(VERTICAL_SIZE).map(([tone, [width, height]]) => [
-          tone,
-          [verticalWidth(viewportWidth), height],
-        ]),
-      );
-  const positions = horizontal ? horizontalLayout() : verticalLayout();
+  const sizes = vertical ? VERTICAL_SIZE : HORIZONTAL_SIZE;
+  const positions = vertical ? verticalLayout() : horizontalLayout();
   const nodes = [...entries, decision, ...lanes, delivery].map((node) => ({
     id: node.id,
     type: 'card',
     position: positions[node.id],
-    data: { ...node, axis },
-    // The closing card hugs its own content; the other cards keep the fixed
-    // sizes the layout is built around.
-    style:
-      node.tone === 'delivery'
-        ? { width: sizes.delivery[0], height: 'auto' }
-        : { width: sizes[node.tone][0], height: sizes[node.tone][1] },
+    data: { ...node, vertical },
+    style: {
+      width: sizes[node.tone][0],
+      height: !vertical && node.tone === 'delivery' ? 'auto' : sizes[node.tone][1],
+    },
     draggable: true,
     selectable: false,
   }));
-
-  if (horizontal) {
-    // Junction dots mark the fan-in points so three lines meet at one mark.
-    nodes.push({
-      id: 'junction-1',
-      type: 'dot',
-      position: { x: positions.decision.x - 3, y: positions.decision.y + sizes.gate[1] / 2 - 3 },
-      data: { axis },
-      draggable: false,
-      selectable: false,
-    });
-    nodes.push({
-      id: 'junction-2',
-      type: 'dot',
-      position: { x: positions.delivery.x - 3, y: positions.delivery.y + sizes.delivery[1] / 2 - 3 },
-      data: { axis },
-      draggable: false,
-      selectable: false,
-    });
-  }
 
   const link = (id, source, target) => ({
     id,
     source,
     target,
-    type: 'smoothstep',
-    pathOptions: { borderRadius: 18, offset: 26 },
+    type: 'flow',
+    data: { vertical },
+    pathOptions: vertical ? { borderRadius: 8, offset: 12 } : { borderRadius: 18, offset: 26 },
     animated: true,
     markerEnd: { type: MarkerType.ArrowClosed, width: 10, height: 10, color: 'rgba(150,186,255,.85)' },
   });
@@ -222,17 +215,40 @@ const HORIZONTAL_SIZE = {
 };
 
 const VERTICAL_SIZE = {
-  entry: [300, 52],
-  gate: [300, 64],
-  lane: [300, 56],
-  delivery: [300, 84],
+  entry: [106, 156],
+  gate: [208, 76],
+  lane: [106, 208],
+  delivery: [260, 84],
 };
+
+function verticalLayout() {
+  const [columnWidth, entryHeight] = VERTICAL_SIZE.entry;
+  const gutter = 14;
+  const rowGap = 38;
+  const rowWidth = columnWidth * 3 + gutter * 2;
+  const gateY = entryHeight + rowGap;
+  const laneY = gateY + VERTICAL_SIZE.gate[1] + rowGap;
+  const deliveryY = laneY + VERTICAL_SIZE.lane[1] + rowGap;
+  const centered = (width, y) => ({ x: (rowWidth - width) / 2, y });
+  const column = (index, y) => ({ x: index * (columnWidth + gutter), y });
+
+  return {
+    'entry-1': column(0, 0),
+    'entry-2': column(1, 0),
+    'entry-3': column(2, 0),
+    decision: centered(VERTICAL_SIZE.gate[0], gateY),
+    'lane-1': column(0, laneY),
+    'lane-2': column(1, laneY),
+    'lane-3': column(2, laneY),
+    delivery: centered(VERTICAL_SIZE.delivery[0], deliveryY),
+  };
+}
 
 function horizontalLayout() {
   const [entryW, entryH] = HORIZONTAL_SIZE.entry;
   const [gateW, gateH] = HORIZONTAL_SIZE.gate;
   const [laneW, laneH] = HORIZONTAL_SIZE.lane;
-  const [delW, delH] = HORIZONTAL_SIZE.delivery;
+  const [, delH] = HORIZONTAL_SIZE.delivery;
 
   const entryTop = 0;
   const entryStep = 156; // 126 tall + 30 gutter
@@ -261,25 +277,6 @@ function horizontalLayout() {
   };
 }
 
-function verticalLayout() {
-  const gap = 16;
-  const out = {};
-  let y = 0;
-  const push = (id, tone, extra = gap) => {
-    out[id] = { x: 0, y };
-    y += VERTICAL_SIZE[tone][1] + extra;
-  };
-  push('entry-1', 'entry');
-  push('entry-2', 'entry');
-  push('entry-3', 'entry', gap + 8);
-  push('decision', 'gate', gap + 8);
-  push('lane-1', 'lane', gap - 2);
-  push('lane-2', 'lane', gap - 2);
-  push('lane-3', 'lane', gap + 8);
-  push('delivery', 'delivery', 0);
-  return out;
-}
-
 function Controls({ label }) {
   const flow = useReactFlow();
   return createElement(
@@ -303,31 +300,26 @@ function Controls({ label }) {
   );
 }
 
-function Canvas() {
+function Canvas({ vertical }) {
   const [language, setLanguage] = useState(currentLanguage);
-  const [axis, setAxis] = useState(() => (window.innerWidth >= 1100 ? 'horizontal' : 'vertical'));
-  const [viewportWidth, setViewportWidth] = useState(() => window.innerWidth);
+  const flow = useReactFlow();
+  const width = useStore((state) => state.width);
+  const height = useStore((state) => state.height);
   const litRef = useRef({ id: null, root: null });
 
   useEffect(() => {
+    if (width > 0 && height > 0 && flow.viewportInitialized) flow.fitView({ padding: 0.09 });
+  }, [width, height, flow]);
+
+  useEffect(() => {
     const onLanguage = (event) => setLanguage(event.detail.language);
-    const onResize = () => {
-      setAxis(window.innerWidth >= 1100 ? 'horizontal' : 'vertical');
-      setViewportWidth(window.innerWidth);
-    };
     document.addEventListener('ouronex:languagechange', onLanguage);
-    window.addEventListener('resize', onResize);
-    return () => {
-      document.removeEventListener('ouronex:languagechange', onLanguage);
-      window.removeEventListener('resize', onResize);
-    };
+    return () => document.removeEventListener('ouronex:languagechange', onLanguage);
   }, []);
 
   const t = useMemo(() => translator(language), [language]);
-  const graph = useMemo(() => buildGraph(t, axis, viewportWidth), [t, axis, viewportWidth]);
+  const graph = useMemo(() => buildGraph(t, vertical), [t, vertical]);
 
-  const nodes = useMemo(() => graph.nodes, [graph.nodes]);
-  const edges = useMemo(() => graph.edges, [graph.edges]);
 
   const clearLit = () => {
     const state = litRef.current;
@@ -348,7 +340,7 @@ function Canvas() {
     const node = event.target.closest ? event.target.closest('.react-flow__node') : null;
     if (!node) return;
     const id = node.getAttribute('data-id');
-    if (!id || id.indexOf('junction') === 0) return;
+    if (!id) return;
     if (id === litRef.current.id) return;
 
     clearLit();
@@ -366,9 +358,10 @@ function Canvas() {
   return createElement(
     ReactFlow,
     {
-      nodes,
-      edges,
+      nodes: graph.nodes,
+      edges: graph.edges,
       nodeTypes,
+      edgeTypes,
       fitView: true,
       fitViewOptions: { padding: 0.09, duration: 0 },
       minZoom: 0.5,
@@ -400,9 +393,14 @@ function Canvas() {
 
 function mount(container) {
   const root = createRoot(container);
-  root.render(
-    createElement(ReactFlowProvider, null, createElement(Canvas, null)),
-  );
+  const narrow = window.matchMedia('(max-width: 760px)');
+  const render = () => {
+    const vertical = narrow.matches;
+    root.render(createElement(ReactFlowProvider, { key: vertical ? 'vertical' : 'horizontal' },
+      createElement(Canvas, { vertical })));
+  };
+  narrow.addEventListener('change', render);
+  render();
   return root;
 }
 
@@ -422,15 +420,9 @@ function boot() {
   const container = document.querySelector('[data-flow-canvas]');
   if (!container) return;
   const root = container.closest('[data-flow-root]') || container;
-  const wide = () => window.matchMedia('(min-width: 761px)').matches;
-
   const start = () => {
-    if (container.dataset.flowMounted === 'true' || !wide()) return;
+    if (container.dataset.flowMounted === 'true') return;
     container.dataset.flowMounted = 'true';
-    container.dataset.axis = window.innerWidth >= 1100 ? 'horizontal' : 'vertical';
-    window.addEventListener('resize', () => {
-      container.dataset.axis = window.innerWidth >= 1100 ? 'horizontal' : 'vertical';
-    });
 
     // React Flow measures its container on mount, so the canvas has to be laid out
     // first; the static stack stays visible until the frame after that.

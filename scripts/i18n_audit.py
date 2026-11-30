@@ -5,10 +5,18 @@ import json
 import re
 import sys
 
+from django.conf import settings
+from django.template import Context, Engine
+
 ROOT = Path(__file__).resolve().parents[1]
 I18N = ROOT / 'assets' / 'i18n'
-FILES = sorted(ROOT.glob('*.html')) + sorted((ROOT / 'news').glob('*.html')) + sorted((ROOT / 'backend' / 'templates').glob('**/*.html'))
-FILES = [path for path in FILES if not path.name.startswith('_')]
+TEMPLATES = ROOT / 'backend' / 'templates'
+manifest = json.loads((ROOT / 'package-manifest.json').read_text(encoding='utf-8'))
+FILES = sorted(ROOT / entry['path'] for entry in manifest['files']
+               if entry['path'].endswith('.html') and not entry['path'].startswith('workflow-stages/'))
+FILES.extend(sorted(path for path in TEMPLATES.rglob('*.html') if not path.name.startswith('_')))
+settings.configure(USE_I18N=False)
+engine = Engine(dirs=[str(TEMPLATES)])
 KEY_REFERENCE = re.compile(r'\bdata-i18n(?:-(?:content|alt|aria-label|placeholder|title|value))?="([^"]+)"')
 PAGE = re.compile(r'\bdata-i18n-page="([^"]+)"')
 SCRIPT = re.compile(r'<script[^>]+src="([^"]+)"')
@@ -22,7 +30,12 @@ entry_count = 0
 for path in FILES:
     rel = path.relative_to(ROOT)
     text = path.read_text(encoding='utf-8')
-    page_match = PAGE.search(text)
+    if path.is_relative_to(TEMPLATES):
+        template = engine.get_template(path.relative_to(TEMPLATES).as_posix())
+        rendered = template.render(Context({'csrf_token': 'audit'}, use_l10n=False, use_tz=False))
+    else:
+        rendered = text
+    page_match = PAGE.search(rendered)
     if not page_match:
         errors.append(f'{rel}: missing data-i18n-page')
         continue
@@ -33,23 +46,24 @@ for path in FILES:
     for required in (shared_path, page_path):
         if not required.exists():
             errors.append(f'{rel}: missing {required.relative_to(ROOT)}')
-    if 'data-i18n-dynamic' in text and not dynamic_path.exists():
+    has_dynamic = 'data-i18n-dynamic' in text or 'data-i18n-dynamic' in rendered
+    if has_dynamic and not dynamic_path.exists():
         errors.append(f'{rel}: missing dynamic.json')
     dictionaries = {}
     for dictionary_path in (shared_path, page_path, dynamic_path):
         if dictionary_path.exists():
             data = json.loads(dictionary_path.read_text(encoding='utf-8'))
             dictionaries.update(data)
-    keys = set(KEY_REFERENCE.findall(text))
+    keys = set(KEY_REFERENCE.findall(text)) | set(KEY_REFERENCE.findall(rendered))
     referenced.update(keys)
     for key in sorted(keys):
         if key not in dictionaries:
             errors.append(f'{rel}: unresolved key {key}')
-    if USER_VALUE.search(text) or EDITABLE_VALUE.search(text):
+    if any(USER_VALUE.search(markup) or EDITABLE_VALUE.search(markup) for markup in (text, rendered)):
         errors.append(f'{rel}: user-editable value has a translation annotation')
-    scripts = SCRIPT.findall(text)
+    scripts = SCRIPT.findall(rendered)
     expected = ['/assets/i18n/shared.js']
-    if 'data-i18n-dynamic' in text:
+    if has_dynamic:
         expected.append('/assets/i18n/dynamic.js')
     expected.extend([f'/assets/i18n/{page}.js', '/assets/i18n.js'])
     positions = []
@@ -60,9 +74,11 @@ for path in FILES:
             errors.append(f'{rel}: missing script {resource}')
     if len(positions) == len(expected) and positions != sorted(positions):
         errors.append(f'{rel}: translation scripts are out of order')
-    for earlier in ('assets/site.js', '../assets/site.js', '/assets/site.js'):
-        if earlier in scripts and scripts.index(earlier) < scripts.index('/assets/i18n.js'):
-            errors.append(f'{rel}: site.js runs before i18n.js')
+    if '/assets/i18n.js' in scripts:
+        runtime = scripts.index('/assets/i18n.js')
+        for index, resource in enumerate(scripts):
+            if index < runtime and resource.rsplit('/', 1)[-1] in ('site.js', 'motion.js'):
+                errors.append(f'{rel}: {resource} runs before i18n.js')
 
 for dictionary_path in sorted(I18N.glob('*.json')):
     data = json.loads(dictionary_path.read_text(encoding='utf-8'))

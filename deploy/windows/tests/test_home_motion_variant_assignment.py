@@ -177,7 +177,10 @@ def brace_body(text: str, start: int) -> str:
 class MotionSourceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.js = HOME_JS.read_text(encoding="utf-8")
+        modules = HOME_JS.parent / "pages" / "home"
+        cls.js = "\n".join(path.read_text(encoding="utf-8") for path in (
+            HOME_JS, modules / "scene-elements.js", modules / "scene-controller.js",
+        ))
         marker = cls.js.index("function initSectionMotion(")
         cls.motion = brace_body(cls.js, cls.js.index("{", marker))
 
@@ -185,7 +188,7 @@ class MotionSourceTests(unittest.TestCase):
         self.assertIn("function motionVariantFor(", self.js)
         self.assertRegex(
             self.js,
-            r"motionVariantFor:\s*motionVariantFor",
+            r"export \{[^}]*\bmotionVariantFor\b",
             "the pure classifier must be exported for the Node harness",
         )
 

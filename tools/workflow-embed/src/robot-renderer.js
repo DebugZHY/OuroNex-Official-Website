@@ -2,6 +2,23 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
+async function loadRobotModel() {
+  const loader = new GLTFLoader();
+  if (typeof DecompressionStream === 'function') {
+    try {
+      const response = await fetch(`${modelUrl}.gz`);
+      if (response.ok && response.body) {
+        const decoded = response.body.pipeThrough(new DecompressionStream('gzip'));
+        const bytes = await new Response(decoded).arrayBuffer();
+        return await loader.parseAsync(bytes, new URL('.', modelUrl).href);
+      }
+    } catch {
+      // Use the original GLB when the compressed representation cannot be decoded.
+    }
+  }
+  return loader.loadAsync(modelUrl);
+}
+
 const modelUrl = new URL('../../SIDA-Logo-3D/建造者机器人立体图标.glb', document.currentScript.src).href;
 const diagnostics = new WeakMap();
 const SWAY = 14 * Math.PI / 180;
@@ -217,7 +234,7 @@ function mount(canvas, size, onReady) {
     observer.observe(canvas);
   }
 
-  new GLTFLoader().loadAsync(modelUrl).then((gltf) => {
+  loadRobotModel().then((gltf) => {
     root = gltf.scene;
     if (disposed) { disposeModel(); return; }
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });

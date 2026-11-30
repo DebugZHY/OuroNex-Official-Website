@@ -155,7 +155,7 @@ class TopbarTests(unittest.TestCase):
         self.assertIn('action="/logout/"', opening)
         self.assertIn("{% csrf_token %}", form)
         self.assertIn('type="submit"', form)
-        self.assertIn("account-dashboard.sign-out.dc1649", form)
+        self.assertIn("shared.sign-out.dc1649", form)
 
     def test_no_get_logout_link_exists_anywhere(self):
         for page in TEMPLATES.glob("*.html"):
@@ -214,7 +214,7 @@ class SidebarTests(unittest.TestCase):
         self.assertNotIn("<form", lowered)
         self.assertNotIn("<style", lowered)
         self.assertNotIn("sign out", lowered)
-        self.assertNotIn("account-dashboard.sign-out.dc1649", self.sidebar)
+        self.assertNotIn("shared.sign-out.dc1649", self.sidebar)
 
     def test_plans_link_opens_the_home_price_section_in_a_new_tab(self):
         anchor = tag(

@@ -7,6 +7,8 @@ import postcss from 'postcss';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const outdir = path.resolve(here, '../../workflow-stages/ui');
+const robotModel = path.resolve(here, '../../SIDA-Logo-3D/建造者机器人立体图标.glb');
+fs.writeFileSync(`${robotModel}.gz`, gzipSync(fs.readFileSync(robotModel), { level: 9 }));
 fs.mkdirSync(outdir, { recursive: true });
 fs.cpSync(path.join(here, 'assets/soda-icons'), path.join(outdir, 'soda-icons'), { recursive: true });
 

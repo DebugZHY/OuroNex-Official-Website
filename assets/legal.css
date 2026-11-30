@@ -10,59 +10,6 @@
 .legal-page .site-header {
   position: sticky;
   top: 0;
-  z-index: 50;
-  background: rgba(8, 14, 23, .9);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(18px);
-}
-
-.legal-page .nav-shell {
-  width: min(1520px, calc(100% - 64px));
-  min-height: 96px;
-}
-
-/* The footer shares the header shell so the brand marks line up. */
-.legal-page .site-footer > .wrap {
-  width: min(1520px, calc(100% - 64px));
-}
-
-.legal-page .brand {
-  gap: 14px;
-}
-
-.legal-page .brand img {
-  width: 80px;
-  height: 48px;
-}
-
-.legal-page .brand > span {
-  font-size: 30px;
-  letter-spacing: -.04em;
-}
-
-.legal-page .desktop-nav {
-  gap: 32px;
-}
-
-.legal-page .nav-primary {
-  gap: 28px;
-}
-
-.legal-page .nav-primary a {
-  font-size: 20px;
-}
-
-.legal-page .desktop-nav .nav-secondary .language-switcher {
-  gap: 6px;
-}
-
-.legal-page .desktop-nav .nav-secondary .language-switcher button {
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
-  min-height: 40px;
-  font-size: 20px;
 }
 
 .legal-main {
@@ -419,77 +366,12 @@
 }
 
 @media (max-width: 1000px) {
-  .legal-page .nav-shell {
-    width: calc(100% - 72px);
-    min-height: 88px;
-  }
-
-  .legal-page .site-footer > .wrap {
-    width: calc(100% - 72px);
-  }
-
-  .legal-page .brand img {
-    width: 72px;
-    height: 44px;
-  }
-
-  .legal-page .brand > span {
-    font-size: 27px;
-  }
-
-  .legal-page .desktop-nav {
-    gap: 18px;
-  }
-
-  .legal-page .nav-primary {
-    gap: 16px;
-  }
-
-  .legal-page .nav-primary a {
-    font-size: 16px;
-  }
-
-  .legal-page .desktop-nav .nav-secondary .language-switcher button {
-    flex-basis: 36px;
-    width: 36px;
-    min-width: 36px;
-    height: 36px;
-    min-height: 36px;
-    font-size: 18px;
-  }
-
   .legal-sidebar {
     top: 118px;
   }
 }
 
 @media (max-width: 760px) {
-  .legal-page .site-header {
-    position: sticky;
-  }
-
-  .legal-page .nav-shell {
-    width: calc(100% - 32px);
-    min-height: 82px;
-  }
-
-  .legal-page .site-footer > .wrap {
-    width: calc(100% - 32px);
-  }
-
-  .legal-page .brand {
-    gap: 10px;
-  }
-
-  .legal-page .brand img {
-    width: 68px;
-    height: 41px;
-  }
-
-  .legal-page .brand > span {
-    font-size: 26px;
-  }
-
   .legal-main {
     padding-top: 34px;
   }

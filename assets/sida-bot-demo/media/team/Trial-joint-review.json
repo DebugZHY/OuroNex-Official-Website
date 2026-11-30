@@ -1,0 +1,11 @@
+{
+  "source": "Trial-beam-actions.json",
+  "section": "UB 610×305×149",
+  "connection": "Bolted extended end plate",
+  "modified_demand_kNm": 983.5,
+  "resistance_kNm": 660.4,
+  "outcome": "Return section to Frame Engineer",
+  "failed": [
+    "Moment resistance Mj,Rd"
+  ]
+}

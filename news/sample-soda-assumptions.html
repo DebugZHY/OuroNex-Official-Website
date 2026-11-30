@@ -45,7 +45,7 @@
   @media(max-width:760px){.news-col{max-width:none}.news-article{font-size:16px}.news-head{padding-top:10px}}
 </style>
 <link href="../assets/motion.css" rel="stylesheet"/>
-<link href="/assets/i18n.css" rel="stylesheet"/><!-- cjk font preload --><script>(function(){try{var lang=localStorage.getItem('ouronex.language');if(lang!=='zh-CN'&&lang!=='zh-TW')return;var link=document.createElement('link');link.rel='preload';link.as='font';link.type='font/woff2';link.crossOrigin='anonymous';link.href=lang==='zh-TW'?'/assets/fonts/noto-sans-tc-cjk.woff2':'/assets/fonts/noto-sans-sc-cjk.woff2';document.head.appendChild(link);}catch(e){}})();</script><script defer="" src="/assets/i18n/shared.js"></script><script defer="" src="/assets/i18n/sample-soda-assumptions.js"></script><script defer="" src="/assets/i18n.js"></script><script defer="" src="../assets/site.js"></script>
+<link href="/assets/i18n.css" rel="stylesheet"/><script src="/assets/shared/font-preload.js"></script><script defer="" src="/assets/i18n/shared.js"></script><script defer="" src="/assets/i18n/sample-soda-assumptions.js"></script><script defer="" src="/assets/i18n.js"></script><script type="module" src="../assets/site.js"></script>
 <script defer="" src="../assets/motion.js"></script>
 </head>
 <body data-i18n-page="sample-soda-assumptions" data-page="news">
@@ -64,7 +64,9 @@
 <a href="/index.html#business"><span data-i18n="shared.business.d6663d">Enterprise</span></a>
 <a href="/index.html#about"><span data-i18n="shared.about.6b21fb">About</span></a>
 </div>
-<div class="nav-secondary"><div aria-label="Language / 語言 / 语言" class="language-switcher" data-no-i18n="" role="group"><button aria-label="繁體中文" aria-pressed="false" data-lang="zh-TW" type="button">繁</button><button aria-label="简体中文" aria-pressed="false" data-lang="zh-CN" type="button">简</button><button aria-label="English" aria-pressed="true" data-lang="en" type="button">EN</button></div>
+<div class="nav-secondary"><!-- site-component: language-switcher -->
+<div aria-label="Language / 語言 / 语言" class="language-switcher" data-no-i18n="" role="group"><button aria-label="繁體中文" aria-pressed="false" data-lang="zh-TW" type="button">繁</button><button aria-label="简体中文" aria-pressed="false" data-lang="zh-CN" type="button">简</button><button aria-label="English" aria-pressed="true" data-lang="en" type="button">EN</button></div>
+<!-- /site-component: language-switcher -->
 
 <a data-signin="" href="/login/"><span data-i18n="shared.log-in.f7c400">Log in</span></a>
 </div>
@@ -106,6 +108,7 @@
 <a href="../index.html#business"><span data-i18n="shared.business.d6663d">Enterprise</span></a>
 <a href="../index.html#about"><span data-i18n="shared.about.6b21fb">About</span></a>
 </nav>
+<!-- site-component: footer-socials -->
 <div class="footer-socials">
 <button aria-label="X" class="footer-social" data-coming-soon="" type="button"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button>
 <button aria-label="LinkedIn" class="footer-social" data-coming-soon="" type="button"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="7.2" cy="7" fill="currentColor" r="1.5" stroke="none"/><path d="M7.2 10.6V17M11.9 17v-6.4M11.9 13.4c0-1.7 1.3-2.9 2.9-2.9s2.8 1.2 2.8 2.9V17"/></svg></button>
@@ -113,6 +116,7 @@
 <button aria-label="WeChat" class="footer-social" data-coming-soon="" type="button"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M9.4 5.2c-3.4 0-6.2 2.1-6.2 4.7 0 1.4.8 2.7 2.1 3.6L4.6 16l2.7-1.2c.6.2 1.3.3 2.1.3"/><path d="M14.6 9.7c2.9 0 5.2 1.9 5.2 4.2 0 1.2-.7 2.3-1.8 3l.5 2-2.2-1c-.5.1-1.1.2-1.7.2-2.9 0-5.2-1.9-5.2-4.2s2.3-4.2 5.2-4.2z"/></svg></button>
 <button aria-label="RedNote" class="footer-social" data-coming-soon="" type="button"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><rect height="15" rx="2.5" width="14" x="5" y="4.5"/><path d="M8.5 9.5h7M8.5 13h7M8.5 16.5h4"/></svg></button>
 </div>
+<!-- /site-component: footer-socials -->
 </div>
 <div class="wrap footer-bottom">
 <p class="footer-copyright">Copyright © 2026 OuroNex Technology Company Limited. All Rights Reserved.</p>

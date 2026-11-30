@@ -1,0 +1,472 @@
+/* SIDA agent-first workspace — scoped styles for assets/sida-agent/workspace.js.
+ *
+ * The parent page is light and supplies the section title, outer width and body
+ * font (var(--body) with a fallback stack); the locale is parent-controlled.
+ * This section is a dark midnight inset explorer (#182544) with off-white text,
+ * periwinkle structure (#a9b8ff) and orange actions (#ff9956). Layout: desktop
+ * is a 35/65 two-column explorer; at every width the layer overview stays three
+ * compact rows (2 + 3 + 2 inline chips; chip roles hide below 700px so one row
+ * fits even at 320px). Motion is short and finite (0.16-0.28s), tied to user
+ * actions only, and removed under prefers-reduced-motion.
+ */
+
+.aw-root {
+  background: #182544;
+  color: #f4f6ff;
+  border: 1px solid rgba(169, 184, 255, 0.22);
+  border-radius: 22px;
+  padding: clamp(18px, 3vw, 30px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  font-family: var(--body, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif);
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.aw-root *, .aw-root *::before, .aw-root *::after { box-sizing: border-box; }
+.aw-root :where(p, h3, ul) { margin: 0; padding: 0; }
+.aw-root :where(ul) { list-style: none; }
+.aw-root :where(button) { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.aw-root :focus-visible {
+  outline: 2px solid #a9b8ff;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.aw-sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------- two-column relationship explorer */
+.aw-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+  gap: 16px 26px;
+  align-items: start;
+}
+
+/* left: three labelled rows — layer name + its chips inline (2, 3, 2) */
+.aw-nav { display: grid; gap: 10px; min-width: 0; }
+.aw-layergroup {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.aw-layername {
+  flex: none;
+  color: #a9b8ff;
+  font-size: 11.5px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.aw-layerchips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; min-width: 0; }
+.aw-chip {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 2px;
+  min-width: 0;
+  height: 60px;
+  line-height: 1.2;
+  text-align: left;
+  padding: 5px 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(169, 184, 255, 0.2);
+  background: rgba(169, 184, 255, 0.05);
+  transition: background-color 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+.aw-chip:hover { background: rgba(169, 184, 255, 0.12); }
+.aw-chip.is-on {
+  background: rgba(169, 184, 255, 0.16);
+  border-color: rgba(169, 184, 255, 0.85);
+  box-shadow: inset 0 0 0 1px rgba(169, 184, 255, 0.45);
+}
+.aw-chipname { font-weight: 700; color: #f4f6ff; }
+.aw-chiprole { font-size: 11px; line-height: 1.2; color: #b5c2e5; }
+
+/* right: detail surface */
+.aw-detail { min-width: 0; }
+.aw-panel { display: grid; gap: 14px; }
+.aw-panelhead { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.aw-modname {
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  margin: 0;
+}
+.aw-modname:focus { outline: none; }
+.aw-modname:focus-visible { outline: 2px solid #a9b8ff; outline-offset: 3px; }
+.aw-modlayer {
+  color: #a9b8ff;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.aw-sentence { color: #dfe5fa; }
+.aw-demo {
+  background: rgba(10, 18, 40, 0.55);
+  border: 1px solid rgba(169, 184, 255, 0.16);
+  border-radius: 14px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.aw-caption { color: #8ea0cb; font-size: 12.5px; }
+.aw-resolved {
+  color: #cfd9ff;
+  font-size: 13.5px;
+  border: 1px solid rgba(169, 184, 255, 0.35);
+  background: rgba(169, 184, 255, 0.12);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.aw-statusline { color: #dfe5fa; font-size: 13.5px; min-height: 21px; }
+
+/* ------------------------------------------------------ related modules */
+.aw-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.aw-linkstitle {
+  flex: none;
+  margin-right: 2px;
+  color: #93a3cf;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.aw-linkchip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px dashed rgba(169, 184, 255, 0.35);
+  font-size: 12.5px;
+  transition: background-color 0.18s, border-color 0.18s;
+}
+.aw-linkchip b { color: #a9b8ff; font-weight: 750; }
+.aw-linkhint { color: #93a3cf; }
+.aw-linkchip:hover {
+  background: rgba(169, 184, 255, 0.1);
+  border-style: solid;
+  border-color: #a9b8ff;
+}
+
+/* ----------------------------------------------------------------- buttons */
+.aw-btn {
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-weight: 650;
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s;
+}
+.aw-btn--primary {
+  background: #ff9956;
+  color: #22160c;
+  border: 1px solid #ff9956;
+}
+.aw-btn--primary:hover { background: #ffab77; border-color: #ffab77; }
+.aw-btn--secondary { background: #344165; border: 1px solid #8595bf; color: #fff; }
+.aw-btn--secondary:hover { background: #45547b; }
+.aw-btn--ghost {
+  background: rgba(169, 184, 255, 0.08);
+  border: 1px solid rgba(169, 184, 255, 0.42);
+  color: #dbe2ff;
+}
+.aw-btn--ghost:hover { background: rgba(169, 184, 255, 0.16); }
+.aw-asks { display: flex; flex-wrap: wrap; gap: 10px; }
+.aw-reset {
+  justify-self: start;
+  min-height: 36px;
+  padding: 4px 10px;
+  color: #9fb0dd;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 13px;
+}
+.aw-reset:hover { color: #cfd9ff; }
+
+/* -------------------------------------------------------------- chat demo */
+.aw-thread { display: flex; flex-direction: column; gap: 8px; }
+.aw-bubble {
+  max-width: 86%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 13.5px;
+}
+.aw-bubble.is-user {
+  align-self: flex-end;
+  background: rgba(169, 184, 255, 0.16);
+  border: 1px solid rgba(169, 184, 255, 0.4);
+}
+.aw-bubble.is-bot {
+  align-self: flex-start;
+  background: #0f1a36;
+  border: 1px solid rgba(169, 184, 255, 0.22);
+}
+
+/* --------------------------------------------------------------- bot demo */
+.aw-memchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.aw-memchip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(169, 184, 255, 0.25);
+  color: #b9c6ec;
+  font-size: 12.5px;
+  transition: border-color 0.18s, color 0.18s, background-color 0.18s;
+}
+.aw-memchip.is-lit {
+  border-color: #ff9956;
+  color: #ffc79e;
+  background: rgba(255, 153, 86, 0.12);
+}
+.aw-botstate { color: #b9c6ec; font-size: 13.5px; }
+.aw-botstate.is-running { color: #ffd9bd; }
+
+/* ------------------------------------------------------------- tasks demo */
+.aw-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+.aw-who { color: #dfe5fa; font-weight: 650; }
+.aw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  border: 1px solid rgba(169, 184, 255, 0.3);
+  color: #b9c6ec;
+  overflow-wrap: anywhere;
+}
+.aw-badge.is-ok {
+  border-color: rgba(169, 184, 255, 0.55);
+  background: rgba(169, 184, 255, 0.14);
+  color: #dfe5ff;
+}
+.aw-badge.is-warn {
+  border-color: rgba(255, 153, 86, 0.65);
+  background: rgba(255, 153, 86, 0.14);
+  color: #ffc79e;
+}
+.aw-conflict { display: grid; gap: 10px; }
+
+/* --------------------------------------------------------- workflows demo */
+.aw-inputrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.aw-inputlabel {
+  color: #93a3cf;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.aw-inputchip {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 12.5px;
+  color: #cfd9ff;
+  background: rgba(169, 184, 255, 0.1);
+  border: 1px solid rgba(169, 184, 255, 0.3);
+  border-radius: 8px;
+  padding: 3px 8px;
+  overflow-wrap: anywhere;
+}
+.aw-stagerow { display: flex; flex-wrap: wrap; gap: 8px 0; align-items: center; }
+.aw-node {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(169, 184, 255, 0.25);
+  color: #c3cdf1;
+  font-size: 13px;
+  background: rgba(169, 184, 255, 0.04);
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+.aw-node.is-done {
+  border-color: rgba(169, 184, 255, 0.5);
+  background: rgba(169, 184, 255, 0.12);
+  color: #dfe5ff;
+}
+.aw-node.is-active {
+  border-color: #ff9956;
+  background: rgba(255, 153, 86, 0.16);
+  color: #ffc79e;
+}
+.aw-stageconn {
+  width: 18px;
+  height: 2px;
+  background: rgba(169, 184, 255, 0.4);
+}
+.aw-loopnote {
+  justify-self: start;
+  color: #8ea0cb;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px dashed rgba(169, 184, 255, 0.3);
+  transition: color 0.18s, border-color 0.18s, background-color 0.18s;
+}
+.aw-loopnote.is-lit {
+  color: #ffc79e;
+  border-color: rgba(255, 153, 86, 0.7);
+  background: rgba(255, 153, 86, 0.1);
+}
+
+/* ----------------------------------------------------------- experts demo */
+.aw-profiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+.aw-profilecard {
+  border: 1px solid rgba(169, 184, 255, 0.22);
+  background: rgba(169, 184, 255, 0.05);
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+.aw-profilename { color: #f4f6ff; font-weight: 750; }
+.aw-toolsof {
+  color: #93a3cf;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.aw-toollist { display: flex; flex-wrap: wrap; gap: 6px; }
+.aw-toolchip {
+  font-size: 12.5px;
+  color: #cfd9ff;
+  border: 1px solid rgba(169, 184, 255, 0.35);
+  background: rgba(169, 184, 255, 0.1);
+  border-radius: 8px;
+  padding: 4px 9px;
+}
+
+/* ------------------------------------------------------------ market demo */
+.aw-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.aw-tile {
+  border: 1px solid rgba(169, 184, 255, 0.2);
+  background: rgba(169, 184, 255, 0.05);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 2px;
+}
+.aw-tilename { color: #a9b8ff; font-weight: 750; }
+.aw-tiledesc { color: #93a3cf; font-size: 12.5px; }
+.aw-skillrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+.aw-skillname { color: #dfe5fa; font-weight: 650; }
+
+/* ------------------------------------------------------------- files demo */
+.aw-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.aw-tab {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(169, 184, 255, 0.28);
+  color: #c3cdf1;
+  font-size: 13px;
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s;
+}
+.aw-tab:hover { background: rgba(169, 184, 255, 0.1); }
+.aw-tab.is-on {
+  background: rgba(169, 184, 255, 0.18);
+  border-color: #a9b8ff;
+  color: #eef1ff;
+}
+.aw-filelist { display: grid; gap: 6px; }
+.aw-file {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 12.5px;
+  color: #cfd9ff;
+  background: rgba(169, 184, 255, 0.05);
+  border: 1px solid rgba(169, 184, 255, 0.18);
+  border-radius: 8px;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.aw-file::before {
+  content: "";
+  width: 7px; height: 7px;
+  flex: none;
+  border-radius: 2px;
+  background: rgba(169, 184, 255, 0.6);
+}
+.aw-file.is-new { border-color: #ff9956; }
+.aw-file.is-new::before { background: #ff9956; }
+
+/* ------------------------------------------------------------------- foot */
+.aw-foot {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(169, 184, 255, 0.16);
+  color: #8ea0cb;
+  font-size: 12.5px;
+}
+
+/* ------------------------------------------------------- entry animations */
+.aw-in { animation: aw-pop 0.24s ease-out both; }
+@keyframes aw-pop {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------------------------------------------------------- responsiveness */
+@media (max-width: 900px) {
+  .aw-frame { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+@media (max-width: 1100px) {
+  .aw-chiprole { display: none; }
+  .aw-chip { height: 44px; padding: 4px; justify-items: center; }
+  .aw-chipname { font-size: 12.5px; }
+}
+@media (max-width: 900px) {
+  .aw-layergroup { grid-template-columns: minmax(38px, 14%) minmax(0, 1fr); gap: 6px; align-items: center; }
+  .aw-layername { font-size: 10.5px; letter-spacing: 0.04em; }
+  .aw-layerchips { max-width: 440px; }
+}
+@media (max-width: 370px) {
+  .aw-chipname { font-size: 11.5px; }
+}
+@media (max-width: 560px) {
+  .aw-root { padding: 14px; border-radius: 16px; font-size: 14px; }
+  .aw-modname { font-size: 21px; }
+  .aw-demo { padding: 12px; }
+  .aw-profiles, .aw-tiles { grid-template-columns: minmax(0, 1fr); }
+  .aw-bubble { max-width: 100%; }
+  .aw-btn { width: 100%; }
+  .aw-asks .aw-btn { width: auto; flex: 1 1 46%; }
+}
+
+/* ------------------------------------------------------ reduced motion off */
+@media (prefers-reduced-motion: reduce) {
+  .aw-root *, .aw-root *::before, .aw-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

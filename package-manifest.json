@@ -3,9 +3,9 @@
   "files": [
     {
       "path": "404.html",
-      "bytes": 7133,
-      "sha256": "801a0462fa5d20099aca8d10f5c5bb0543e5016175f8ac4db984eadce4cb0ca8",
-      "size": 7133
+      "bytes": 7360,
+      "sha256": "34216df8017dbab0ddd760122b3749371d5902799237ede5e356b3294801b288",
+      "size": 7360
     },
     {
       "path": "SIDA-Logo-3D/建造者机器人立体图标.glb",
@@ -14,22 +14,22 @@
       "size": 5781844
     },
     {
-      "path": "arena.html",
-      "bytes": 9331,
-      "sha256": "9ca473d87d05eb515d50c52053371ecd05da7ba777f0a944b0b11b96d4de0aee",
-      "size": 9331
+      "path": "SIDA-Logo-3D/建造者机器人立体图标.glb.gz",
+      "bytes": 1483781,
+      "sha256": "d896dc7778eaa1d2ea198842949becaea11358c1780714d9768f548a6ed348b8",
+      "size": 1483781
     },
     {
       "path": "assets/account.css",
-      "bytes": 35476,
-      "sha256": "9f09e2e821f10d577637870779283077aa7ff9e39add881ffa7c267114b75297",
-      "size": 35476
+      "bytes": 35716,
+      "sha256": "383ae9d6aac1deca56ee53e9224da0b26901506b1dd1e818a8b1dbfcbeb6fee4",
+      "size": 35716
     },
     {
       "path": "assets/auth-bg.js",
-      "bytes": 2056,
-      "sha256": "fa64abcb494b753b7662bbfebbf258b78baead1621e45e07435e79789a1f72e0",
-      "size": 2056
+      "bytes": 364,
+      "sha256": "45c9b8c2a2616c7eedd56c10d6f70bd5920e508b6e18e05e1f514e1100982e7e",
+      "size": 364
     },
     {
       "path": "assets/backgrounds/contour-field.svg",
@@ -69,33 +69,27 @@
     },
     {
       "path": "assets/business-flow.css",
-      "bytes": 21258,
-      "size": 21258,
-      "sha256": "35a25c753b510b1e01f6b973e55fb4b5bd9adb5eab71aa13fd105841b2d5981d"
+      "bytes": 21990,
+      "size": 21990,
+      "sha256": "edc127705149e50be1afceb305056ffc37018d1e229697cac35c64a3e6e985c1"
     },
     {
       "path": "assets/business-flow.js",
-      "bytes": 213104,
-      "size": 213104,
-      "sha256": "6993034680fef6dd3811c3506ce40f17136839d835adfdd0927d6ca3e3a73eec"
-    },
-    {
-      "path": "assets/company.css",
-      "bytes": 16005,
-      "sha256": "7e743b22a4bb63ea84073246d6f05e33129eb0ee19a762d535c6aa64887ce7db",
-      "size": 16005
+      "bytes": 213071,
+      "size": 213071,
+      "sha256": "623f9a2057da02ac71a76a01639c8c81a426462aa8b65c11aeae78394be459fe"
     },
     {
       "path": "assets/early-access.css",
-      "bytes": 9539,
-      "sha256": "d4e67db9f8c4f4000464cb9cf19b36b7b281e4b6119a6c2290ff6325ef55c24f",
-      "size": 9539
+      "bytes": 3159,
+      "sha256": "f52cb8dd719d5c144e2528fc3b791a99fa4433ffaf3099747afaef886a3bddda",
+      "size": 3159
     },
     {
       "path": "assets/early-access.js",
-      "bytes": 4900,
-      "sha256": "5a674096d749bff53aeb7ff645fe1533a951a46ab5a74240c8609f3273075e10",
-      "size": 4900
+      "bytes": 10771,
+      "sha256": "73d441067387320b8d2cd73edd0e31500b3621a20a9c541ba6ea426d6cf405b9",
+      "size": 10771
     },
     {
       "path": "assets/fonts/ibm-plex-mono-400.woff2",
@@ -158,100 +152,154 @@
       "size": 4395
     },
     {
-      "path": "assets/home-scene-clock.js",
-      "bytes": 6020,
-      "sha256": "a0d43ec465fc8b50e7ec1e52f8a92353144c1118114c2b9498515b84c6c027c8",
-      "size": 6020
+      "path": "assets/fonts/noto-sans-cjk-OFL.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "size": 4301
     },
     {
-      "path": "assets/home-scenes.css",
-      "bytes": 12898,
-      "sha256": "750ef00ed07539af07d753fe6378c93c96e8f5f45b79a53eac1506edb3ea74e4",
-      "size": 12898
+      "path": "assets/fonts/noto-sans-sc-cjk.woff2",
+      "bytes": 410836,
+      "sha256": "1c5e1012538471726d57adcffb1a8f14133d7427b5a6aa189be46d7c8337ec6e",
+      "size": 410836
     },
     {
-      "path": "assets/home.css",
-      "bytes": 51414,
-      "sha256": "d86cefb968c713ad2058a022667a2b9bce3c146918c774263f9c4471e0b46988",
-      "size": 51414
+      "path": "assets/fonts/noto-sans-tc-cjk.woff2",
+      "bytes": 415496,
+      "sha256": "d068409968b9a6638b0555ad76830d0c5c3fa6aa6144fbcc21bbfc3bc434f4f4",
+      "size": 415496
     },
     {
-      "path": "assets/home.js",
-      "bytes": 70313,
-      "sha256": "fc4135d1549c09afffce5d6691eace0ca5b20a353e4a9a9e18571dd808a7d742",
-      "size": 70313
+      "path": "assets/home-hero-light.js",
+      "bytes": 21304,
+      "sha256": "480059f20e0901bcdbefcd873f8539baaddc6678088242a9c34a531c9c4c0e30",
+      "size": 21304
     },
     {
-      "path": "assets/i18n.css",
-      "bytes": 3505,
-      "sha256": "f7105856eab484c21cb8c4383d494dd66dc755c5967aa06535cee973948e947a",
-      "size": 3505
+      "path": "assets/home-demo-conversations.js",
+      "bytes": 8183,
+      "sha256": "02564bcf37a6f0419ccc3c09e3b4fff82c70170f26205bc1c32549aede92bb83",
+      "size": 8183
     },
     {
-      "path": "assets/i18n.js",
-      "bytes": 5360,
-      "sha256": "29a8cc053198bc0f750634ca6761e8533df01db497a5f2c5b35c9a6fcb2e91bd",
-      "size": 5360
+      "path": "assets/home-demo-notifications.js",
+      "bytes": 1809,
+      "sha256": "9a77751a1b580c3a3140b3179112eaf4c92d4efbe9ce4f3deb44509f7b18f68b",
+      "size": 1809
     },
     {
-      "path": "assets/i18n/404.js",
-      "bytes": 1430,
-      "sha256": "4b6ad677caddd3d13a23f71629ff85e1a720cd2c966bdac1f86881bb952114e6",
-      "size": 1430
-    },
-    {
-      "path": "assets/i18n/account-dashboard.js",
-      "bytes": 11841,
-      "sha256": "69c89dcf16c46a11d0c51fc023258e34545fd55a078604d5afabd0c720b4543b",
-      "size": 11841
-    },
-    {
-      "path": "assets/i18n/account-login.js",
-      "bytes": 1118,
-      "sha256": "50c425b23fc76f57be9ca6f2e848190f9b8b92ae120e297c2a8dacf132d82154",
-      "size": 1118
-    },
-    {
-      "path": "assets/i18n/account-profile.js",
-      "bytes": 4050,
-      "sha256": "197424a0807592a4017650d2b4e337e15583bbcdc6db9fa3765836f13ecd05b5",
-      "size": 4050
-    },
-    {
-      "path": "assets/i18n/account-register.js",
-      "bytes": 1754,
-      "sha256": "a4fd10a7a45531a71d5d4b9a9583005489df63b35a9196b3b62a878298e2bbf8",
-      "size": 1754
-    },
-    {
-      "path": "assets/i18n/account-security.js",
-      "bytes": 2928,
-      "sha256": "aa9cb304cd192ed5173911ca35beaedadb8536bc4f5df495943ae4b58fac4a2a",
-      "size": 2928
-    },
-    {
-      "path": "assets/i18n/arena.js",
-      "bytes": 2422,
-      "sha256": "0df624eb3b691a61fce3ee34ff6df9a086fd7876064c60127e44f7ee1cb6684c",
-      "size": 2422
-    },
-    {
-      "path": "assets/i18n/dynamic.js",
-      "bytes": 7041,
-      "sha256": "4092a9cb8dcf191c845f9fe6838abbdc101ed87309b9336c3c46be224549114f",
-      "size": 7041
-    },
-    {
-      "path": "assets/i18n/early-access.js",
+      "path": "assets/demo-notifications/worker.js",
       "bytes": 171,
-      "sha256": "b7c22585a499c3b7da185c82113a972de14d8bde3c9ade19ff3abea072a329e8",
+      "sha256": "3438918a44bf604415af6cecdbf56b5aca33c1c037fa48b17849e0231db470c9",
       "size": 171
     },
     {
+      "path": "assets/home-impact-sparks.js",
+      "bytes": 23273,
+      "sha256": "c2752cde10300065bbde358c0c91e9979281ca3193822b2fa575b7558e0b64be",
+      "size": 23273
+    },
+    {
+      "path": "assets/home-pricing.css",
+      "bytes": 21050,
+      "sha256": "d58018089d8b565aa83335522d0e4c51c0dde1d4cca4171bcc30ecb98d3b9421",
+      "size": 21050
+    },
+    {
+      "path": "assets/home-pricing.js",
+      "bytes": 9908,
+      "sha256": "f6c225d1ab4b9f273837341bb96dbce1713965b7a94a609b3ddeaf63ee3dcaa2",
+      "size": 9908
+    },
+    {
+      "path": "assets/home-scene-clock.js",
+      "bytes": 5365,
+      "sha256": "4c0c09c1640f38ace14ffb6edd09dff8b60fd80734e13c24c219d89d36662ee9",
+      "size": 5365
+    },
+    {
+      "path": "assets/home-scenes.css",
+      "bytes": 19069,
+      "sha256": "df8ca4a61f9752f1a62f9e83aa10c0d6de79f078de7d6630cf59b0e44e5cbfa1",
+      "size": 19069
+    },
+    {
+      "path": "assets/home.css",
+      "bytes": 54962,
+      "sha256": "7847a11ba026300b0c81e15a7962eb5468aa799f03efb4f01595643e97a554ff",
+      "size": 54962
+    },
+    {
+      "path": "assets/home.js",
+      "bytes": 11658,
+      "sha256": "b144ea79dd3acc502216d3d087b9c4744ac0b8c069078478e42e62a8f74ec9a2",
+      "size": 11658
+    },
+    {
+      "path": "assets/i18n.css",
+      "bytes": 9831,
+      "sha256": "494610f1f6b516fe79d1a5011fa08127c7fe450bf92dc7ef445ac75e0ce335bc",
+      "size": 9831
+    },
+    {
+      "path": "assets/i18n.js",
+      "bytes": 6766,
+      "sha256": "8fa3e0767fdca000424ccbd393f0c493caa03239c95fd55308a58d03e8b9bf26",
+      "size": 6766
+    },
+    {
+      "path": "assets/i18n/404.js",
+      "bytes": 1424,
+      "sha256": "482b947b30b626ffbd222ced5a6a52c6053a32755b87e2554f6a0717eb699a49",
+      "size": 1424
+    },
+    {
+      "path": "assets/i18n/account-dashboard.js",
+      "bytes": 11102,
+      "sha256": "df14db86527018b1e02bdebac76c9101e8abc0de18f3275e138b5b14e280a9e5",
+      "size": 11102
+    },
+    {
+      "path": "assets/i18n/account-login.js",
+      "bytes": 2832,
+      "sha256": "a86f0a0488a1e5344dab165ccb0e4a3a731b0d0b8016d2b9000bc656f0bddb75",
+      "size": 2832
+    },
+    {
+      "path": "assets/i18n/account-profile.js",
+      "bytes": 4032,
+      "sha256": "573d8f7ed152f18f1a2cb6da7be3e5e29d7982b9bf386d25098cb4a8454d7847",
+      "size": 4032
+    },
+    {
+      "path": "assets/i18n/account-register.js",
+      "bytes": 1763,
+      "sha256": "4908349689f486979414653c7c34a9011a980448becf85a4931ccefd12d25596",
+      "size": 1763
+    },
+    {
+      "path": "assets/i18n/account-security.js",
+      "bytes": 2916,
+      "sha256": "81981b99be89019ab07db38c95feea21765019e86638b2621cca92d00bc3d005",
+      "size": 2916
+    },
+    {
+      "path": "assets/i18n/dynamic.js",
+      "bytes": 11881,
+      "sha256": "64480fd72099b14f169919f08acdc1ff44dce71a05fbd42996504c61ad9e4022",
+      "size": 11881
+    },
+    {
+      "path": "assets/i18n/early-access.js",
+      "bytes": 7052,
+      "sha256": "01803866201e11a12793ce34f0bc5458f1b7c163150cbc8be3b0ae65229bee60",
+      "size": 7052
+    },
+    {
       "path": "assets/i18n/home.js",
-      "bytes": 29109,
-      "sha256": "4e89a0a14acdd771e7b1cf79188de63fcaf533df7c5b73c6406951bc87457c74",
-      "size": 29109
+      "bytes": 38029,
+      "sha256": "df762d7ed5401f836ccb088b0951ae713852cbc7d9c77b9c6074456d9274de26",
+      "size": 38029
     },
     {
       "path": "assets/i18n/news-template.js",
@@ -261,63 +309,63 @@
     },
     {
       "path": "assets/i18n/privacy.js",
-      "bytes": 166,
-      "sha256": "7ef64c472a98f5b9b52aaa3a94eb78b8a5bdc2e07d8f6b477cb9b0b125364006",
-      "size": 166
+      "bytes": 107893,
+      "sha256": "a4046de87c0091e1c3c221253bd5eec750af74b06b1f1a58c12b6a43f79223b4",
+      "size": 107893
     },
     {
       "path": "assets/i18n/sample-drawings-as-engineer.js",
-      "bytes": 9196,
-      "sha256": "18a6243a79c013022cdf22f1d4b47df5869a1ace8106ac9952fa1ad5ee2199c8",
-      "size": 9196
+      "bytes": 9106,
+      "sha256": "d3f6b6c6dafaf2363cb776b9c09a8bb36fb06eaeb2fd86d8d3269ff2a02d8072",
+      "size": 9106
     },
     {
       "path": "assets/i18n/sample-hong-kong-gba.js",
-      "bytes": 8762,
-      "sha256": "9cebdb8e6bef4d9e9c2b55a79fbe0dad04aa790fb71d7cb73de2451d780724bd",
-      "size": 8762
+      "bytes": 8519,
+      "sha256": "7828acf6082bed803ff063dc201d8b87364e1d9f570cb3e27cd5b0589d9ce146",
+      "size": 8519
     },
     {
       "path": "assets/i18n/sample-llm-drawing-review.js",
-      "bytes": 8609,
-      "sha256": "e9ac0777330479de1b67c824d0a6ed8965ddf47f356bedf4dbd616468bc321ec",
-      "size": 8609
+      "bytes": 8540,
+      "sha256": "6e522dbd20ba00f17b96380a2e1ce8729cd67c021cbdb4242126b90f2506d4a5",
+      "size": 8540
     },
     {
       "path": "assets/i18n/sample-pilot-to-practice.js",
-      "bytes": 8384,
-      "sha256": "7e7f6bb47cded1481aa16ef3dda55a93e2cfbf0c06c4872f47c419c0e7918fcc",
-      "size": 8384
+      "bytes": 8189,
+      "sha256": "d1ad4304661d6b23699ba74a3525aca3b003ea3f3c9b607dab5693e4960fb225",
+      "size": 8189
     },
     {
       "path": "assets/i18n/sample-review-as-product.js",
-      "bytes": 8559,
-      "sha256": "b557de652d48abc1e13ebdfd0b66f21e23f28b1c7959a3a4f4560b0f3c5f21d0",
-      "size": 8559
+      "bytes": 8514,
+      "sha256": "4994bae18c58f19f69194596f1f49cb449e2dbaffcff0a4cd4c46179156e4b3f",
+      "size": 8514
     },
     {
       "path": "assets/i18n/sample-sida-2026.js",
-      "bytes": 9375,
-      "sha256": "8ceaea332001fa3c8f4eaea56abc5b0589ad8a3cad6ea86c8a41e1b91ba52c1b",
-      "size": 9375
+      "bytes": 9315,
+      "sha256": "5e8bc7cac59e8ee6a469704b7f4e038addb2c1ac0037855170f384cac5a013c7",
+      "size": 9315
     },
     {
       "path": "assets/i18n/sample-soda-assumptions.js",
-      "bytes": 9221,
-      "sha256": "5949dccf15fe5797f341c2659fc984067b0550368b2cea07af9ae7ccb609af7e",
-      "size": 9221
+      "bytes": 9017,
+      "sha256": "60fdd016b448bf6f21efc13e74a27b7d2e82a4c40ffcd51797c60d0fff350f0a",
+      "size": 9017
     },
     {
       "path": "assets/i18n/shared.js",
-      "bytes": 3819,
-      "sha256": "f7399ce48ce066d9e1e9c8e3b95830f79e86403f04ce7ff06a10d410e53dde19",
-      "size": 3819
+      "bytes": 5199,
+      "sha256": "7acecbf77086684f3ef14ec35f24d106ccf7e65a5e50971c49f7c0776deb8b86",
+      "size": 5199
     },
     {
       "path": "assets/i18n/terms.js",
-      "bytes": 164,
-      "sha256": "7446f98c4996c814f46e4266f13e1aa583376aafbe2594386012f65bc281b4a5",
-      "size": 164
+      "bytes": 114978,
+      "sha256": "e6195a751a47fe1825f5dcc5a2f96bf1c11ee6b753a7dc150eef82fcc0646bd5",
+      "size": 114978
     },
     {
       "path": "assets/illustrations/haoyi-zhang.png",
@@ -332,10 +380,22 @@
       "sha256": "90ade1f77fd63cc2efd6456696f6133087cbf0c103ac5f6c9be1a34de6f5dcf0"
     },
     {
+      "path": "assets/illustrations/Dr. Guanhua LI.png",
+      "bytes": 51011,
+      "sha256": "b5336ada2721438f8fec1d4a62291872498387cc58a158c5a94172a6a46dbd3d",
+      "size": 51011
+    },
+    {
       "path": "assets/illustrations/sida-logo.png",
       "bytes": 357417,
       "sha256": "2a09deb138b5a3143c4860e604aa6df68bf0ab0553a82e6489777f239826c4d0",
       "size": 357417
+    },
+    {
+      "path": "assets/illustrations/sida-transparent.png",
+      "bytes": 225226,
+      "sha256": "52a1f46499160061f7bfb0b720377b28368f10a2e2af11140fc1634dca6b7852",
+      "size": 225226
     },
     {
       "path": "assets/illustrations/siwei-liu.jpg",
@@ -345,9 +405,9 @@
     },
     {
       "path": "assets/legal.css",
-      "bytes": 9093,
-      "sha256": "4d8f8b411e233d8cf3e623165aa3802914ec731059e4e5e58f29dde1833162a8",
-      "size": 9093
+      "bytes": 7164,
+      "sha256": "1f2b7a7ae0849d6d2e87f1d07a5f308001d34ff4143d14a8a3c3babf9efc3ced",
+      "size": 7164
     },
     {
       "path": "assets/motion.css",
@@ -369,45 +429,33 @@
     },
     {
       "path": "assets/ouronex-mark.svg",
-      "bytes": 2436,
-      "sha256": "ff10b96aa535f1c6f919ab53264104842217cf86d2b542e9b5762c805f4d3733",
-      "size": 2436
-    },
-    {
-      "path": "assets/practice.css",
-      "bytes": 19216,
-      "sha256": "6f52291ac514620b348ae8da0f662d61410f5763eade9f753edcce6d9db30037",
-      "size": 19216
-    },
-    {
-      "path": "assets/sida-3d.js",
-      "bytes": 528994,
-      "sha256": "a6eef61afa64cc65b2fe30d5c90fe7ab334446a8f8a4b745eaa7104b3b096107",
-      "size": 528994
+      "bytes": 36019,
+      "sha256": "76cb20a905af9f62c8a4d58e2728fd115124ab62f1944bc8187bd891c95d7318",
+      "size": 36019
     },
     {
       "path": "assets/sida-panels.css",
-      "bytes": 2985,
-      "sha256": "cf67e00f9e47168e4da89fc3f822f108dacf383c8baa182d2294c30cd6f68153",
-      "size": 2985
+      "bytes": 6928,
+      "sha256": "5b554a3823a6878ccc76c08df22dc3a55c3a59379170d2d7052b2e8dee77f75f",
+      "size": 6928
     },
     {
       "path": "assets/site.css",
-      "bytes": 21963,
-      "sha256": "9b82dac9a15ad45f183ed58dd618f50cb2658789347b274614a1e06d02ddc64e",
-      "size": 21963
+      "bytes": 21850,
+      "sha256": "7fd429a374c84bc52559a2bd4e5ac18e9ea41c6920621f2f78f2609c05fb98f3",
+      "size": 21850
     },
     {
       "path": "assets/site.js",
-      "bytes": 20817,
-      "sha256": "15a364cafe2ac3ff41c92970e50c29f6c52b1f3fb2c5f919389c5faa017a830c",
-      "size": 20817
+      "bytes": 847,
+      "sha256": "0517b625b299fec18ac1eee6b475092080c78343fc3624ba535756a7896e3317",
+      "size": 847
     },
     {
       "path": "assets/solutions.css",
-      "bytes": 5693,
-      "sha256": "32abc15ebe892acbbb00592a0f7e92eee881642c221bba25488f629edfb23108",
-      "size": 5693
+      "bytes": 6112,
+      "sha256": "8d28aec0b6c3a818f46564c9e3b619308c293650ec8a77d4d366b5bc08e07b57",
+      "size": 6112
     },
     {
       "path": "assets/token-usage.css",
@@ -423,69 +471,63 @@
     },
     {
       "path": "early-access.html",
-      "bytes": 9599,
-      "sha256": "9d2b3671a2b19c13cfd3368db1d38adf5a69f28f6c5ef0dd9c57012d90ff8f2d",
-      "size": 9599
+      "bytes": 24066,
+      "sha256": "0a3f6c99edb08c4a7e849bd85387cc48651f213b3578be8a10b57d7311469af2",
+      "size": 24066
     },
     {
       "path": "index.html",
-      "bytes": 25622,
-      "sha256": "f3cba45c5535ef8ba10f0275da8b99680818aa371c4c1039e7078fc31f18d3c8",
-      "size": 25622
-    },
-    {
-      "path": "news/_template.html",
-      "bytes": 9717,
-      "sha256": "d3ce60ba2de8586fb2593a8fb4a47c8536d73fe7d8cc4325f291626f85ef79f1",
-      "size": 9717
+      "bytes": 31773,
+      "sha256": "736afbfd9291b2ed35510b55a140b001c2ef967e779ee90524251e02495210e3",
+      "size": 31773
     },
     {
       "path": "news/sample-drawings-as-engineer.html",
-      "bytes": 13411,
-      "sha256": "0d39a13d8ae6f86414d3d5c94620e154f3ef6178d9d4800df7e6988b550133ec",
-      "size": 13411
+      "bytes": 13638,
+      "sha256": "a541bc1c68f0315cd2e36e6c6cfc0730501ce713b58e76ba0a117faa93d749f3",
+      "size": 13638
     },
     {
       "path": "news/sample-hong-kong-gba.html",
-      "bytes": 13110,
-      "sha256": "94763da47cda29366c0d98b9f21a89c724078bee6bf92100e859a5de05a75c70",
-      "size": 13110
+      "bytes": 13337,
+      "sha256": "965b7da719db4819808bdc8e7a86d703bee7e9b13f42cafbdd916aa0d529ae7d",
+      "size": 13337
     },
     {
       "path": "news/sample-llm-drawing-review.html",
-      "bytes": 13266,
-      "sha256": "fa0d628e408f9407ff728c407b502fd1da670b32f004c32f600d4bb1dac2065d",
-      "size": 13266
+      "bytes": 13493,
+      "sha256": "1242c42ff04bb742903be341697f984df21299b06598358310ed74bac68d0240",
+      "size": 13493
     },
     {
       "path": "news/sample-pilot-to-practice.html",
-      "bytes": 13054,
-      "sha256": "0de3ba011647aae6e41e8f8db479b12d2d569b3a22c314bea5364a4c343f48be",
-      "size": 13054
+      "bytes": 13281,
+      "sha256": "e27a71fe08a2689ae1a31e2d690432da8b1ffbc275792233242e3e70552334b6",
+      "size": 13281
     },
     {
       "path": "news/sample-review-as-product.html",
-      "bytes": 13246,
-      "sha256": "829fc6d81a9e983e780c1b647cb1c4222025818ffc78bc2332a4d15a72041f05",
-      "size": 13246
+      "bytes": 13473,
+      "sha256": "b8096036787f756e9cc0e0ad1e9e620364d3133b6497db66db321465c81093ab",
+      "size": 13473
     },
     {
       "path": "news/sample-sida-2026.html",
-      "bytes": 13352,
-      "sha256": "d5520be037919f414b74139f1556c870d04ee805e53625c189f32b3642ccda34",
-      "size": 13352
+      "bytes": 13579,
+      "sha256": "50d924de79c2ff7cc6054168625f6553c007c55088b1bed66b519fc5a5bfcc70",
+      "size": 13579
     },
     {
       "path": "news/sample-soda-assumptions.html",
-      "bytes": 13509,
-      "sha256": "11e268c078f4e239899d0c804fac1ac2bc25450bb479a26ec0be62c37a11cbfa",
-      "size": 13509
+      "bytes": 13736,
+      "sha256": "0a4efc73827dc0a69faaa9cd96f5114073a9616f0290b86c01a8c0c70b33daff",
+      "size": 13736
     },
     {
       "path": "privacy.html",
-      "bytes": 43126,
-      "sha256": "3db92d7e59aef828b7b4c96ed27e6768e43090056733cabda41838ee8087bf0e",
-      "size": 43126
+      "bytes": 58094,
+      "sha256": "2cb94a23ec2b9d7c140ab665195566e11c7452ba10c86a124dfe00091d694166",
+      "size": 58094
     },
     {
       "path": "robots.txt",
@@ -501,15 +543,21 @@
     },
     {
       "path": "sitemap.xml",
-      "bytes": 1327,
-      "sha256": "646cf9a271b290ce4c014bbfdc89212e679eda0cd6cf77f79c9188a63838dda3",
-      "size": 1327
+      "bytes": 1230,
+      "sha256": "e5b7906c83c7de64620eacadb464389a5e64fdadad2f0ac6b5c202d536724910",
+      "size": 1230
     },
     {
       "path": "terms.html",
-      "bytes": 51481,
-      "sha256": "9b8a206e218eaeb8d5701ffb4cc0f9ecd9f0e7b88d43b172037361695db1eb8e",
-      "size": 51481
+      "bytes": 64551,
+      "sha256": "c1ceb8ba6c6a7ff7ba83374f6d4370fa5d7b740424a4af378b7ae0d37aa1d0bf",
+      "size": 64551
+    },
+    {
+      "path": "workflow-stages/features/SIDA-logo-flow.html",
+      "bytes": 1816235,
+      "sha256": "cd73544a12e46b1210aae4e55f44e938dcd69d8b85bbfc1e899bf0ea73e1c11f",
+      "size": 1816235
     },
     {
       "path": "workflow-stages/features/application-assets/app-flow.css",
@@ -534,6 +582,48 @@
       "bytes": 3763,
       "sha256": "9bbf9dca41fa4e323cd66296f0138fa312fb81cdea04f6c6c582c868e4653864",
       "size": 3763
+    },
+    {
+      "path": "workflow-stages/features/ewm-experts.html",
+      "bytes": 55002,
+      "sha256": "26b9bb21e849d967f7669880e8f068288988da5ea1f7300a37a1350128e18839",
+      "size": 55002
+    },
+    {
+      "path": "workflow-stages/features/ewm-information.html",
+      "bytes": 124103,
+      "sha256": "caca09307a6d3310f1c3d3f69252d32db228079103673e6a52db2ba53531ff1a",
+      "size": 124103
+    },
+    {
+      "path": "workflow-stages/features/ewm-information-light.css",
+      "bytes": 3225,
+      "sha256": "8b9f815149c9fced21bee618cd5a1038b0b2da1b99b6ca5839a8fdbca70fb457",
+      "size": 3225
+    },
+    {
+      "path": "workflow-stages/features/ewm-information-window.html",
+      "bytes": 103798,
+      "sha256": "e04279333102763911b6a5043b856c28e2a763ac0d1e7308420440a8793473dd",
+      "size": 103798
+    },
+    {
+      "path": "workflow-stages/sida-demo.html",
+      "bytes": 4104128,
+      "sha256": "5387824aa9d5a3ee6337f0b56c10a795319fd4924ce30e90b07cfa8cfa9a8829",
+      "size": 4104128
+    },
+    {
+      "path": "workflow-stages/features/ewm-installed.html",
+      "bytes": 43990,
+      "sha256": "4469889ff50e24251cdc07409e728c0170fffff4831290a366f6a48db16963d1",
+      "size": 43990
+    },
+    {
+      "path": "workflow-stages/features/ewm-workflow.html",
+      "bytes": 48734,
+      "sha256": "0a30b548f99346488b2d970e2a9919d26656d3b0d1ee2b7ac206eb25f08a3174",
+      "size": 48734
     },
     {
       "path": "workflow-stages/features/expert-avatars.css",
@@ -705,9 +795,9 @@
     },
     {
       "path": "workflow-stages/features/multidisciplinary-experts.html",
-      "bytes": 60885,
-      "sha256": "b8e4bd705fdf6dd303ed5672e80e39c1e4990fcf6e94c984c3d6ad93954fb092",
-      "size": 60885
+      "bytes": 63185,
+      "sha256": "ffa17ed8523dd56c19d78109ea66bc5b08822809741683e73e17e5cca65d077a",
+      "size": 63185
     },
     {
       "path": "workflow-stages/features/professional-tools.html",
@@ -747,9 +837,9 @@
     },
     {
       "path": "workflow-stages/ui/welcome-robot.js",
-      "bytes": 623676,
-      "sha256": "9376fec44f05ae235ca94f755cd8efa86b0d453a1159ef097275b17030143465",
-      "size": 623676
+      "bytes": 623961,
+      "sha256": "4b197fe89594dc779dadb3aff93e030f14dd2bb38764959ab2fb126b94d2c69a",
+      "size": 623961
     },
     {
       "path": "workflow-stages/ui/soda-viewer.css",
@@ -825,15 +915,1653 @@
     },
     {
       "path": "assets/gate.css",
-      "bytes": 483,
-      "sha256": "4534a5a93b3c633565f410491cf9a30f3ca3e53e82d787c7226a902c36de1809",
-      "size": 483
+      "bytes": 2899,
+      "sha256": "dca4585b00725433f16f9cc555bd3d45c8b9ad3368af3a274b59f9ddb0041381",
+      "size": 2899
     },
     {
       "path": "assets/gate.js",
-      "bytes": 2093,
-      "sha256": "2477e77feabefc0a2d0b8990bc7a6676ec89d03bdb048a394f61517a180bc4fb",
-      "size": 2093
+      "bytes": 1465,
+      "sha256": "032a72c26a5dc9f94f7d603c8669741af36f93b805ddbfd3e9af7d311d9904ef",
+      "size": 1465
+    },
+    {
+      "path": "assets/pages/auth/forms.css",
+      "bytes": 8624,
+      "sha256": "82e7c96560e9939444ee92619c96f6c7c6a117b13a854aeb07a7c01fa1e5e373",
+      "size": 8624
+    },
+    {
+      "path": "assets/pages/auth/forms.js",
+      "bytes": 7215,
+      "sha256": "26fa90ce3724d2e1daba29c0b42166207861d0b9c72c75650a9bd7cdc2883b85",
+      "size": 7215
+    },
+    {
+      "path": "assets/pages/home/application-tabs.js",
+      "bytes": 2367,
+      "sha256": "1014d5c418382292c65e3a9e2b8f2e54f0c16b5792303a660a81a5cd3ebb069e",
+      "size": 2367
+    },
+    {
+      "path": "assets/pages/home/availability.js",
+      "bytes": 2121,
+      "sha256": "5629def4cb2c7263d268dd7c5e0edfd46904166efddff9a3ddd0611dd15742e6",
+      "size": 2121
+    },
+    {
+      "path": "assets/pages/home/backgrounds.js",
+      "bytes": 4838,
+      "sha256": "eb97b8925b0ae8a779f2c00ec567140c0512924080596cf5f326fc6717470048",
+      "size": 4838
+    },
+    {
+      "path": "assets/pages/home/carousel.js",
+      "bytes": 5587,
+      "sha256": "30642e197ed403fc85469774928169b8870fb60ba3a28259211a6da4b030a1ce",
+      "size": 5587
+    },
+    {
+      "path": "assets/pages/home/feature-tabs.js",
+      "bytes": 6179,
+      "sha256": "7c9e45d58fcf56a1cc7a96066f8bc17eff4d2b134f9942c89ca676000eda2381",
+      "size": 6179
+    },
+    {
+      "path": "assets/pages/home/scene-controller.js",
+      "bytes": 30345,
+      "sha256": "5c8c0dd4dca9570afd7e2de9379ff9b28a891536f126be8755aa754d225bd177",
+      "size": 30345
+    },
+    {
+      "path": "assets/pages/home/scene-elements.js",
+      "bytes": 3863,
+      "sha256": "d7d401d278cb422b1da40312a10d5fc69b914d3996d2e1dd19682390f4fb2d2b",
+      "size": 3863
+    },
+    {
+      "path": "assets/pages/home/scene-metrics.js",
+      "bytes": 9247,
+      "sha256": "835a1ff76dfabeaa56855d51cd3691a7dc8c09a0185c09c2886a03cededb0ac6",
+      "size": 9247
+    },
+    {
+      "path": "assets/pages/home/section-resources.js",
+      "bytes": 3290,
+      "sha256": "ec6b7ef5815bc2ddc87f8dd30edd015075d29d91e54ba31fe02958ded54329f2",
+      "size": 3290
+    },
+    {
+      "path": "assets/pages/home/sections.js",
+      "bytes": 1469,
+      "sha256": "4d854a0116f8b8cf85906c56834a31dfabeee051643c5b083faeac99fb520859",
+      "size": 1469
+    },
+    {
+      "path": "assets/shared/backgrounds.js",
+      "bytes": 1758,
+      "sha256": "eec704b06b3b43f8f453efb52e5b39cb748f8b631b0b73f5ff2b96498424a2c4",
+      "size": 1758
+    },
+    {
+      "path": "assets/shared/font-preload.js",
+      "bytes": 624,
+      "sha256": "03a1f6c1e226c310dcbe8cae9fe354d490668b72b268c2c8e1472ceea1bf71f9",
+      "size": 624
+    },
+    {
+      "path": "assets/shared/header.js",
+      "bytes": 2845,
+      "sha256": "6b88d28a8eab43c07cec10cf5459dda973c723edee3f852c8a22922c38264a69",
+      "size": 2845
+    },
+    {
+      "path": "assets/shared/pointer-light.js",
+      "bytes": 1185,
+      "sha256": "3f59219ae76e399f1f4e969287a303a8dee6a61ff5616cf006c8ff74e1ea1532",
+      "size": 1185
+    },
+    {
+      "path": "assets/shared/reveal.js",
+      "bytes": 1349,
+      "sha256": "3ee54ca2237048e173153b06ec90d8168797cd1ce72c9fb4b370a13807c35e0c",
+      "size": 1349
+    },
+    {
+      "path": "assets/shared/session-link.js",
+      "bytes": 4523,
+      "sha256": "684d078417478d6c2e5e9722280a03b061fe68039f2b388fbc07cb2b8fa9a402",
+      "size": 4523
+    },
+    {
+      "path": "assets/shared/tabs.js",
+      "bytes": 2746,
+      "sha256": "7101bc48ddaadbcc01fb23cff697e3a17881e339bab0ee396eb57dedecf0147d",
+      "size": 2746
+    },
+    {
+      "path": "assets/pages/home/business-flow.js",
+      "bytes": 2242,
+      "sha256": "97d8d2bd4d6edb0199cba1d6b9b6f29f32f8079f3720f1e2bd5cd8c8745cfeea",
+      "size": 2242
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size": 11357
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/LICENSE.deep-view",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size": 11357
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/LICENSE.dsh-client-ui-primitives",
+      "bytes": 1065,
+      "sha256": "ebb4f09972aee8608be255debaf78451a68e95c290f55c240dec2ecfa16ea6be",
+      "size": 1065
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/NOTICE",
+      "bytes": 15675,
+      "sha256": "9950f67d1743a33a420581e44e8f7473e6ab78b69c7e55ea8a84b476c3cf2a39",
+      "size": 15675
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2",
+      "bytes": 28076,
+      "sha256": "0cdd387c9590a1a9f9794560022dbb59654a7d86f187aa0c81495ad42d3a7308",
+      "size": 28076
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_AMS-Regular-DMm9YOAa.woff",
+      "bytes": 33516,
+      "sha256": "30da91e84c893f875e252689faebdc590b2871145e8adc7f9a9d4dbd8ce0b251",
+      "size": 33516
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_AMS-Regular-DRggAlZN.ttf",
+      "bytes": 63632,
+      "sha256": "68534840bcfdd2bffb6f0e8deb48684dd01e7f04ea2813267577afb906de1d13",
+      "size": 63632
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Caligraphic-Bold-ATXxdsX0.ttf",
+      "bytes": 12368,
+      "sha256": "07d8e303ce4fc12b4bb54f1004170dd190a1f3db45d400fe68060df3e0897268",
+      "size": 12368
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Caligraphic-Bold-BEiXGLvX.woff",
+      "bytes": 7716,
+      "sha256": "1ae6bd7475590e97e7f145a89e09ccde322f7a6bc0b91607b1c8b8ee28290fed",
+      "size": 7716
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Caligraphic-Bold-Dq_IR9rO.woff2",
+      "bytes": 6912,
+      "sha256": "de7701e42cf1f4cf0b766c03fb27977207eee2f4fd5d76fa82188406da43ea4c",
+      "size": 6912
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Caligraphic-Regular-CTRA-rTL.woff",
+      "bytes": 7656,
+      "sha256": "3398dd02302557a793f2863f88e02d96ce10df2abffa07c8e9fa90775116e65c",
+      "size": 7656
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2",
+      "bytes": 6908,
+      "sha256": "5d53e70ad607c2352162dec9e0923fb54ecdafaccbf604cd8dcf7d00facb989b",
+      "size": 6908
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Caligraphic-Regular-wX97UBjC.ttf",
+      "bytes": 12344,
+      "sha256": "ed0b74372feefcbb9c0666b2e210da37b7e49fa7fbbf3eeb11db5f693dacfbb7",
+      "size": 12344
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Fraktur-Bold-BdnERNNW.ttf",
+      "bytes": 19584,
+      "sha256": "9163df9c7122432e6495b4229fa9071cf9ae86a758ae5efc4924ec2e1a6dbce1",
+      "size": 19584
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Fraktur-Bold-BsDP51OF.woff",
+      "bytes": 13296,
+      "sha256": "9be7ceb88004ab8ad124082246fbfcca4091e36385d4ec6ed1df67375dad50fb",
+      "size": 13296
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Fraktur-Bold-CL6g_b3V.woff2",
+      "bytes": 11348,
+      "sha256": "74444efd593c005e3f4573b44524704c0af0a937fe911cca9e94068d0d140d3f",
+      "size": 11348
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Fraktur-Regular-CB_wures.ttf",
+      "bytes": 19572,
+      "sha256": "1e6f9579e90e2cac37f8f60a597c436e075c114385652b7cbeb0dec0421291b3",
+      "size": 19572
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Fraktur-Regular-CTYiF6lA.woff2",
+      "bytes": 11316,
+      "sha256": "51814d270d06ff0255dba0799994fa4d8c84d11f09951d47595f4abb1f3602dc",
+      "size": 11316
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Fraktur-Regular-Dxdc4cR9.woff",
+      "bytes": 13208,
+      "sha256": "5e28753be717dac97f559f49bc10be9cf3c124ddcabda6659d11cb68febc6463",
+      "size": 13208
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Main-Bold-Cx986IdX.woff2",
+      "bytes": 25324,
+      "sha256": "0f60d1b897938ec918c8ce073092411baf9438f6739465693ff18b0f9d20b021",
+      "size": 25324
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Main-Bold-Jm3AIy58.woff",
+      "bytes": 29912,
+      "sha256": "c76c5d696297d51b9cb1639c7da4334f0e7dec81b42b11213b5e25ef671bb822",
+      "size": 29912
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Main-Bold-waoOVXN0.ttf",
+      "bytes": 51336,
+      "sha256": "138ac28d1663b3037e9c5f52371fa5c63d8324f4a38d22cd573e6ea3a3fd0cf8",
+      "size": 51336
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Main-BoldItalic-DxDJ3AOS.woff2",
+      "bytes": 16780,
+      "sha256": "99cd42a3c072d918f2f44984a807cf7aa16e13545fd0875fc07c6c65f99e715b",
+      "size": 16780
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Main-BoldItalic-DzxPMmG6.ttf",
+      "bytes": 32968,
+      "sha256": "70ee1f64a20f2048c21940ef46d0144fd215baa953ca69afd1e31e98544f708f",
+      "size": 32968
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Main-BoldItalic-SpSLRI95.woff",
+      "bytes": 19412,
+      "sha256": "a6f7ec0d846ac7ad975adb8959c37ed49b94acbc4ae436db9ce9e20287e4a64c",
+      "size": 19412
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Main-Italic-3WenGoN9.ttf",
+      "bytes": 33580,
+      "sha256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a",
+      "size": 33580
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Main-Italic-BMLOBm91.woff",
+      "bytes": 19676,
+      "sha256": "f1d6ef86f3b11a528bd5185199bd2443ecb2b0dead96d88674b5a2c12be24bdf",
+      "size": 19676
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2",
+      "bytes": 16988,
+      "sha256": "97479ca6cce906abc961ecac96faa5f9ca2e61b8e7670d475826bcdee9a7c267",
+      "size": 16988
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Main-Regular-B22Nviop.woff2",
+      "bytes": 26272,
+      "sha256": "c2342cd8b869e01752a9321dc17213fc40d4d04c79688c1d43f2cf316abd7866",
+      "size": 26272
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Main-Regular-Dr94JaBh.woff",
+      "bytes": 30772,
+      "sha256": "c6368d87e8a1a3a5d337623d83d8dc4b868f242a9ad476237d6f8d1e0f168cdc",
+      "size": 30772
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Main-Regular-ypZvNtVU.ttf",
+      "bytes": 53580,
+      "sha256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "size": 53580
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Math-BoldItalic-B3XSjfu4.ttf",
+      "bytes": 31196,
+      "sha256": "f9377ab0271cda59af24bcffbd46a4d0c8a3572ffafdbb38de2ad5ea7b0d5ee5",
+      "size": 31196
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Math-BoldItalic-CZnvNsCZ.woff2",
+      "bytes": 16400,
+      "sha256": "dc47344dbb6cb5b655c8460d561f4df5f501b90c804ad3c6cec65fe322351ab1",
+      "size": 16400
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Math-BoldItalic-iY-2wyZ7.woff",
+      "bytes": 18668,
+      "sha256": "850c0af5c2238497febaf5e461d880bf458c341f42f4f330f1b1ab5698b1998e",
+      "size": 18668
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Math-Italic-DA0__PXp.woff",
+      "bytes": 18748,
+      "sha256": "8a8d244581371912b8f3f5a23e2437cb2a59cd9bcaebb0346e722c05737a2571",
+      "size": 18748
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Math-Italic-flOr_0UB.ttf",
+      "bytes": 31308,
+      "sha256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "size": 31308
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Math-Italic-t53AETM-.woff2",
+      "bytes": 16440,
+      "sha256": "7af58c5ec8f132a2ddde9027c6d7814decce4d3b822a11192a42a20e2e973264",
+      "size": 16440
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_SansSerif-Bold-CFMepnvq.ttf",
+      "bytes": 24504,
+      "sha256": "1ece03f79f95277d57dc7f6b435a74e1379b0d46104a8530286b60ff49369ea0",
+      "size": 24504
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_SansSerif-Bold-D1sUS0GD.woff2",
+      "bytes": 12216,
+      "sha256": "e99ae51144bf1232efcc1bfe5add36262c6866b0faab24fa75740e1b98577a62",
+      "size": 12216
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_SansSerif-Bold-DbIhKOiC.woff",
+      "bytes": 14408,
+      "sha256": "ece03cfd83e22c212cdef66feb8442d25a083beb988db3f1883f3f9738d750ba",
+      "size": 14408
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_SansSerif-Italic-C3H0VqGB.woff2",
+      "bytes": 12028,
+      "sha256": "00b26ac825e2095056396e0553b8ac26d3f8ad158c3826e28b4c45b385c4714a",
+      "size": 12028
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_SansSerif-Italic-DN2j7dab.woff",
+      "bytes": 14112,
+      "sha256": "91ee67500cc0129aa0ace3ac5c61ff1692102f0f31d02b69347fba35dcb75bf2",
+      "size": 14112
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_SansSerif-Italic-YYjJ1zSn.ttf",
+      "bytes": 22364,
+      "sha256": "3931dd81faed86ba021bb2bbdc36f5bed9a38d6b4f4077aca59b265aa1b02083",
+      "size": 22364
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_SansSerif-Regular-BNo7hRIc.ttf",
+      "bytes": 19436,
+      "sha256": "f36ea897e19f4a2e571d1e900e4e3710e438deb05a842486045ba0a3e616a4ad",
+      "size": 19436
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_SansSerif-Regular-CS6fqUqJ.woff",
+      "bytes": 12316,
+      "sha256": "11e4dc8a6471ff6d6ee561d53d10fde8f7489e798257ff449c5d37c197435605",
+      "size": 12316
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_SansSerif-Regular-DDBCnlJ7.woff2",
+      "bytes": 10344,
+      "sha256": "68e8c73ef42afd3ccec58bf0fba302cce448938e7fc020a5e31f8a952eee1342",
+      "size": 10344
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Script-Regular-C5JkGWo-.ttf",
+      "bytes": 16648,
+      "sha256": "1c67f068fea8bb09bf099c088b1cf64bd27516a6e07f4684344873564bb66a67",
+      "size": 16648
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Script-Regular-D3wIWfF6.woff2",
+      "bytes": 9644,
+      "sha256": "036d4e95149b69ff9bcc0cd55771efeb25ffa3947293e69acd78d5ac328c684b",
+      "size": 9644
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Script-Regular-D5yQViql.woff",
+      "bytes": 10588,
+      "sha256": "d96cdf2b3bdd4d64a8fd5f74a4c467f123a8a73931cd435889f08ffaf9bf947a",
+      "size": 10588
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Size1-Regular-C195tn64.woff",
+      "bytes": 6496,
+      "sha256": "c943cc986384f59e86bea5fd7dc50a9c4dfe567a7c05eb40d6790720dead97c9",
+      "size": 6496
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Size1-Regular-Dbsnue_I.ttf",
+      "bytes": 12228,
+      "sha256": "95b6d2f1a50173bfedb8c63e1d1c99b10427d0a4df4201cb44513b226951a22b",
+      "size": 12228
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2",
+      "bytes": 5468,
+      "sha256": "6b47c40166b6dbe21a5dfca7718413f2147fd2399be1ba605d8ad39cedf25dfe",
+      "size": 5468
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Size2-Regular-B7gKUWhC.ttf",
+      "bytes": 11508,
+      "sha256": "a6b2099fb555c60e3a0db3a08842ebf1d732c6eb4e4bf44913613bed4fc4e39b",
+      "size": 11508
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2",
+      "bytes": 5208,
+      "sha256": "d04c54219f9eaec6d4d4fd42dfb28785975a4794d6b2fc71e566b9cd6db842dd",
+      "size": 5208
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Size2-Regular-oD1tc_U0.woff",
+      "bytes": 6188,
+      "sha256": "2014c523c3210bcc166648c4d4cc57f05b747df07a24277bf71c51e67dc79e3d",
+      "size": 6188
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Size3-Regular-CTq5MqoE.woff",
+      "bytes": 4420,
+      "sha256": "6ab6b62e9b62dae2c00dd90f791bd10950be0ecc3490d7d6045f51c2e8fe0949",
+      "size": 4420
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Size3-Regular-DgpXs0kz.ttf",
+      "bytes": 7588,
+      "sha256": "500e04d54f0d51666332c9d2089aa803be22aa878eca539e59fa53c6e522b082",
+      "size": 7588
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Size4-Regular-BF-4gkZK.woff",
+      "bytes": 5980,
+      "sha256": "99f9c6750b489c9462bf04900bd3f939df9b829339daaaaa99ef5495cdddea58",
+      "size": 5980
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Size4-Regular-DWFBv043.ttf",
+      "bytes": 10364,
+      "sha256": "c647367d1dd4e162468717d020e1fc0f1dc5c26ebfdffbe55261713bf88c5877",
+      "size": 10364
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Size4-Regular-Dl5lxZxV.woff2",
+      "bytes": 4928,
+      "sha256": "a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0",
+      "size": 4928
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff",
+      "bytes": 16028,
+      "sha256": "e14fed02b1aba7ce9f5afd5844b5d0321b22351febc720e0de8b8723527609f7",
+      "size": 16028
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2",
+      "bytes": 13568,
+      "sha256": "71d517d67827787cfabdf186914cc3358eda539e37931941f2b2fd4a21f68c0b",
+      "size": 13568
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf",
+      "bytes": 27556,
+      "sha256": "f01f3e87d9c6a61c0c081ceb577abd864eb00a612f7ac1620dd6915fad2ef5aa",
+      "size": 27556
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/asciidoc-CSVQ5wI8.js",
+      "bytes": 136051,
+      "sha256": "9b414e47f97214f443fc137698fc42b6d4a633b91cb476241f8a1e7f2e84c4ae",
+      "size": 136051
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/bat-CickPsom.js",
+      "bytes": 12894,
+      "sha256": "0bd1f69ed1594d1e3832ca1d1108c52060f732c435e5cd2f10a1503bebeeca54",
+      "size": 12894
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/bibtex-CHM0blh-.js",
+      "bytes": 4795,
+      "sha256": "0a3dd8093d3aa1baaad2d1d98ecbf09c7f093517baee20e4d8e7de768c8dca37",
+      "size": 4795
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/c-BIGW1oBm.js",
+      "bytes": 72113,
+      "sha256": "d6cf83167ef5e3f3ce64b34b57082b5ad6824eba4970eae9a278ab9285c9f3d8",
+      "size": 72113
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/clojure-P80f7IUj.js",
+      "bytes": 6413,
+      "sha256": "d84e3798038c4ac8cc2748cd8a7b606de826d38cda40fcd1af0157a2c205fad3",
+      "size": 6413
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/cmake-D1j8_8rp.js",
+      "bytes": 9855,
+      "sha256": "20de18825679753afc48318521d760d4daea701c95137a58b7343f6ad6bed4f9",
+      "size": 9855
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/cpp-DddhVWhK.js",
+      "bytes": 796962,
+      "sha256": "b9dfa8023b6f306908141bf8b39b56f6ef9702fc17b9f9154836248444899256",
+      "size": 796962
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/csharp-DSvCPggb.js",
+      "bytes": 90189,
+      "sha256": "1ed6cae3a3f91c58b1ce9d8da2f95090c1804cd330b3ef813d35df14da2b88c6",
+      "size": 90189
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/css-CLj8gQPS.js",
+      "bytes": 49041,
+      "sha256": "2848016b846e4595ae4798cb70305f259eb0e8d297b0cc9fa4ac5b0b612a3166",
+      "size": 49041
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/csv-fuZLfV_i.js",
+      "bytes": 1143,
+      "sha256": "e78e725cd6790c0062e5e941943b776280c971046b16144a117a28f248156091",
+      "size": 1143
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/dart-bE4Kk8sk.js",
+      "bytes": 8623,
+      "sha256": "2cdb81143af7036eaaee976385babd4e4610838e94e72c95eea43825a6d8260d",
+      "size": 8623
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/diff-D97Zzqfu.js",
+      "bytes": 2569,
+      "sha256": "071f6c7f36d51227bb0701147c7508f96a0f342ba5df808ed83a820ee486c17b",
+      "size": 2569
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/dotenv-Da5cRb03.js",
+      "bytes": 1422,
+      "sha256": "551287cfbe5723329a252cc084780c0511bcf7e9fc6370c241cc458fe2b7dc62",
+      "size": 1422
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/elixir-CvYZzuDY.js",
+      "bytes": 16321,
+      "sha256": "f61d1dc8ba708ce65bf742f5ff7bcd4e7697071c8e4198a72391dfbedfc2fb07",
+      "size": 16321
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/erlang-DsQrWhSR.js",
+      "bytes": 37480,
+      "sha256": "5dea30124e59e6a84f9519a5da5944d3470182989e62d9aa65bb9b068df90c13",
+      "size": 37480
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/fish-BvzEVeQv.js",
+      "bytes": 13038,
+      "sha256": "31e609691f04394f54edcf86890e0f7a66aa8fed436d63da5480381875b1a3e5",
+      "size": 13038
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/fsharp-CXgrBDvD.js",
+      "bytes": 25305,
+      "sha256": "2c0618c951b62650650d0c44950072534f0cfe3b4fcd58573a0024a64e53c52a",
+      "size": 25305
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/go-C27-OAKa.js",
+      "bytes": 46818,
+      "sha256": "46ec75c1455e917fb6e0b1b4aa0f0b15686386aba0c8e3ca3615984ae9be696e",
+      "size": 46818
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/graphql-B701F_ao.js",
+      "bytes": 371213,
+      "sha256": "6ed2863138a74f24c818981c286683288826c2244546b025de34a75eb41a44a6",
+      "size": 371213
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/groovy-gcz8RCvz.js",
+      "bytes": 19179,
+      "sha256": "a03245cec1dc1cbbf9d68a083dcc04b77cbf748ad95bdd0291bf7ae3555bc1b2",
+      "size": 19179
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/haskell-Df6bDoY_.js",
+      "bytes": 41490,
+      "sha256": "164e3b023115e70432602c2da71d1c0ac7184ea91deea1dc70cf17ef74b84fa6",
+      "size": 41490
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/hcl-BWvSN4gD.js",
+      "bytes": 10053,
+      "sha256": "2d11254542388410861c6a6a3c0f57deb9c218fdc2c1c5ffac901bdb876fe80a",
+      "size": 10053
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/html-derivative-DOyKdj44.js",
+      "bytes": 835,
+      "sha256": "22ea0d2ae5046492fec6b2ac4be7ba3f06c03d117625a1c77b7627a447724f34",
+      "size": 835
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/html-fwsONPVS.js",
+      "bytes": 57252,
+      "sha256": "5e4b403386a1d987fc3fa50dabb557ac3809d3ef6a233b55d6872e2b78a65045",
+      "size": 57252
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/http-CyzyEHVW.js",
+      "bytes": 4436,
+      "sha256": "48e9f7b7f94774ff0e72f9e5b5e76eb3bb4315a4a48144c32a23a7cc4bc49dc8",
+      "size": 4436
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/index-BNAvrPQB.css",
+      "bytes": 68552,
+      "sha256": "80de6007697882bf6af8e1602c7f0d46a10a915ff74bf572e8a5ca81d4a71ffb",
+      "size": 68552
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/index-BTvqQgkD.js",
+      "bytes": 2992115,
+      "sha256": "d2fb4699440d1ffcaec58aa956a92b581bddef245a0c8bb8dbadcaec8d48066e",
+      "size": 2992115
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/ini-BEwlwnbL.js",
+      "bytes": 1525,
+      "sha256": "7830e62a2a96e22c418b5a1e52ba15545ece3c5684346dd50fc174a60b3c225f",
+      "size": 1525
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/java-CylS5w8V.js",
+      "bytes": 27219,
+      "sha256": "2bec4be5ba0dea3d8258669df1e6957e1ba2590a1ad56c6e103ea8c00baeba7e",
+      "size": 27219
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/javascript-DI5JR1nB.js",
+      "bytes": 174821,
+      "sha256": "172f88e8b64cda25f9597bc907eade6fa42d6120db9913a8b27d95fa128e01c8",
+      "size": 174821
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/julia-BfSmLjIk.js",
+      "bytes": 31025,
+      "sha256": "87f772218a45d3e316417eddc07d274878f7578c9adb9c2c491aa3af8af1537f",
+      "size": 31025
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/kotlin-BdnUsdx6.js",
+      "bytes": 8785,
+      "sha256": "2a95758b9ec1532516fb3fa38cdd82fed5534d944ca791f327e624ec94e829ac",
+      "size": 8785
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/latex-B2nUCzCX.js",
+      "bytes": 82486,
+      "sha256": "9c9a1491068572b808c62bf65f3b117e2b22792cec3aa0ee80be5149a89e1c84",
+      "size": 82486
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/less-B1dDrJ26.js",
+      "bytes": 97633,
+      "sha256": "ed3ea44927fda1db6ba56ae932f08ce7f82f8d8a06d2b3d63e3b29db54ec5c65",
+      "size": 97633
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/log-2UxHyX5q.js",
+      "bytes": 2852,
+      "sha256": "784500daa4b6a6ac32f95c19dc166914133189decc3ed10faf43578fe522a786",
+      "size": 2852
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/lua-BaeVxFsk.js",
+      "bytes": 15535,
+      "sha256": "890724e2d1bc79e6f6498ce6cedd5a4bed0d9489121621c1946ef05e209f5623",
+      "size": 15535
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/make-CHLpvVh8.js",
+      "bytes": 8961,
+      "sha256": "50df72a259773a4ca73a97534238010cdef78d632729871d880b58fcc6d3112f",
+      "size": 8961
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/markdown-Cvjx9yec.js",
+      "bytes": 59335,
+      "sha256": "ce6a8b1a6ed9b803b1847231214ba37621c2fa51611ec3037d38b561b360c278",
+      "size": 59335
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/mdx-Cmh6b_Ma.js",
+      "bytes": 136114,
+      "sha256": "c2c652334464f6085341dd1c46e32717e22556890fbc0d2651d9200f372069bb",
+      "size": 136114
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/nix-CwoSXNpI.js",
+      "bytes": 15511,
+      "sha256": "1d064eb88b18c48846c1ad0e438c869aa25813361efba72de9725932c0310449",
+      "size": 15511
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/perl-DsWkoyyU.js",
+      "bytes": 43161,
+      "sha256": "0e608f162a21da0aee8ab0c19bcd22ab89564ee3220fcea5cc52310086949c22",
+      "size": 43161
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/php-B8w28hN6.js",
+      "bytes": 113101,
+      "sha256": "71639f5234a35a9a14c509320aa995f152c854a83804b3976a432afc83bd888c",
+      "size": 113101
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/powershell-BmBUJMz7.js",
+      "bytes": 20158,
+      "sha256": "dc784b8a7baa1ec8a68fe8a790d540ae21c924c3181b239683d48bea87cfb1e0",
+      "size": 20158
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/proto-C7zT0LnQ.js",
+      "bytes": 6548,
+      "sha256": "2f6893062281306a31a73dcc50949a332ade86a11565f7b78d66e28ed2aaa627",
+      "size": 6548
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/python-B6aJPvgy.js",
+      "bytes": 69952,
+      "sha256": "7652ab863f920a5959c4aa52d6decb8c11d23fd590773977ce8aa0fbb3c555c4",
+      "size": 69952
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/r-Cf5RLm7j.js",
+      "bytes": 6735,
+      "sha256": "128c2bf72b3160e52494e9ee0a7ff6b89bf33eb2ceb8c03de16cacd8cedd1614",
+      "size": 6735
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/rst-CERRvHX_.js",
+      "bytes": 10514,
+      "sha256": "d22e5acf9a994f2630379cac57589697d98fd5577b827b44f92562949ada004b",
+      "size": 10514
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/ruby-ay8gjfIj.js",
+      "bytes": 54710,
+      "sha256": "b4a4cc5bd18dbeed0f4d46f90486a347a5e15d9468cb2705ebdc0f5b1226da78",
+      "size": 54710
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/rust-B1yitclQ.js",
+      "bytes": 15069,
+      "sha256": "c48161f6b21740ac415d982a627f24bb81081225f7405632784f667cf915d985",
+      "size": 15069
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/scala-CqE71os6.js",
+      "bytes": 28889,
+      "sha256": "49722f789f01275a832469db84cef6009c48b2e9ceb5bf047b798399d5ce6093",
+      "size": 28889
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/scss-D5BDwBP9.js",
+      "bytes": 27204,
+      "sha256": "82424791b215254726f7754b2b7ac79cf90ec58a31c023cc959957e832fa0326",
+      "size": 27204
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/sql-CRqJ_cUM.js",
+      "bytes": 23428,
+      "sha256": "6df4a8b7587aced94ab3c692d791a8095269b8cb3106c7276088aaa3b7a016e7",
+      "size": 23428
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/svelte-CzLxESs2.js",
+      "bytes": 24594,
+      "sha256": "997d5b8d02c356ad69554b5993aa6afd28a356afb1fa7df10beca1bf7083395f",
+      "size": 24594
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/swift-C2oV4EkX.js",
+      "bytes": 87231,
+      "sha256": "9f7077844a225a537eea5869de8ca98bd00d512cf62674f7d0b903d827cab839",
+      "size": 87231
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/system-verilog-0hqHdDBg.js",
+      "bytes": 26556,
+      "sha256": "94cef5676056c5a825431204170f562e1c4ddddcaf298ed19ed095c079fda2f7",
+      "size": 26556
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/toml-vGWfd6FD.js",
+      "bytes": 6426,
+      "sha256": "13957c3e75de850523d59c55223a274de54f38319159b54c11a41e1e909965de",
+      "size": 6426
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/vb-Cu-pLBUe.js",
+      "bytes": 6075,
+      "sha256": "90340c8b81180fcf3b886697596aa2d9519645c8c2a9cd4eaf92703898338938",
+      "size": 6075
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/verilog-nZwndyjY.js",
+      "bytes": 6407,
+      "sha256": "4f4570244b06c1271caac10a3993318e7dc8badbba3d36c978500adb673b8e10",
+      "size": 6407
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/vue-CGVg-790.js",
+      "bytes": 24939,
+      "sha256": "8e73551009a489d6807abd344554102d84bf4910c1da1b96c362cd01b55357ed",
+      "size": 24939
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/xml-sdJ4AIDG.js",
+      "bytes": 5384,
+      "sha256": "50f00554f7503986c098ada8706f8e6a8fdad39e5158c7626d31532a883a51e8",
+      "size": 5384
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/assets/yaml-Buea-lGh.js",
+      "bytes": 10506,
+      "sha256": "a7a8b4fc14fa7ba338598f61185a3a13e49d7450830af367407ae61b9634bede",
+      "size": 10506
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/chat-motion.js",
+      "bytes": 6173,
+      "sha256": "3fbe183604c678ee1484fab3455b23d5adfd75a5ff52d25244a0d0cc4b85d489",
+      "size": 6173
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/expert-avatar-art.js",
+      "bytes": 15976,
+      "sha256": "7889ef7fb08a8564f96b559aa997337a23684b963f2468859598aaf688254b04",
+      "size": 15976
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/expert-avatar-motion.css",
+      "bytes": 1686,
+      "sha256": "82cd04e99787a26f11909741fe9a3bf18d97365619d4aaf4388bcbc3d2d92579",
+      "size": 1686
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/expert-avatar-motion.js",
+      "bytes": 6233,
+      "sha256": "eb3232fdd0113f5d79b66e7bc0eadf7cd8eaa612ab30b5cbd630e8586da24602",
+      "size": 6233
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/files.js",
+      "bytes": 21717,
+      "sha256": "8d0513eb00c15f868c84ae2ba827aea627e48829ba7a4075933fb6e7791cc824",
+      "size": 21717
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/group-case.js",
+      "bytes": 2177,
+      "sha256": "c43da39c57c9b41b80470d84e8d786d6a21c05bb9ea178cca4d16b1172deeb5c",
+      "size": 2177
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/group-chat.js",
+      "bytes": 9633,
+      "sha256": "3f11e4ae710d5694c493e6ace45a215d387e214db74c48d1500a777664ea3556",
+      "size": 9633
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/group-status.css",
+      "bytes": 12518,
+      "sha256": "878b969c171e3f48eb63dd941481f6d0433d32b6d9102b1707f8cd97c700b3ae",
+      "size": 12518
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/group-status.js",
+      "bytes": 8014,
+      "sha256": "1e7c590ff59eada1c71968578c71624afe7e1f1a568a7e4ec6da9b5ac4fda7be",
+      "size": 8014
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/index.html",
+      "bytes": 1183,
+      "sha256": "e2de649175793553c23ef4266a8c5dbe3bc300a39a32ce495850fb709263cefb",
+      "size": 1183
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/live-code.js",
+      "bytes": 5341,
+      "sha256": "0e04d3c075947c1913378eea85224c5dc782e7883ae1f36a716bb9a88f9d0f4e",
+      "size": 5341
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/mock.js",
+      "bytes": 40568,
+      "sha256": "033c8d76055eeb4be8b1d965b156e811476745683da5c65fc4bf72f5dab7b122",
+      "size": 40568
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/scripts-work.js",
+      "bytes": 8835,
+      "sha256": "4c091f08d40681d736aa971d8d59fa277ddf4683b7a1ea218ee692d29ec3da32",
+      "size": 8835
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/scripts.js",
+      "bytes": 23398,
+      "sha256": "794eda561f46a162dd02336f33918fc55ab596bb44db97616c43c571b1b658de",
+      "size": 23398
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/showcase.css",
+      "bytes": 30043,
+      "sha256": "233e5c0535c3a01089a85632580ccc39d745f1c768a84b59cf8a50de99104c10",
+      "size": 30043
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/standards-answer.js",
+      "bytes": 4187,
+      "sha256": "0bbbb5324b63f5f3fa69ee4f48703cb99989296d3ae0feb891e5f7670c756079",
+      "size": 4187
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/viewer3d.js",
+      "bytes": 819960,
+      "sha256": "1b7007974bc8a53aa9b779bf9f8624d16fce958511bed887a86566446518f8dd",
+      "size": 819960
+    },
+    {
+      "path": "assets/sida-bot-demo/index.html",
+      "bytes": 10941,
+      "sha256": "493fc7307a44fa874b5c0233ab7f96714cf97e8cf8908241a128144858c6de2e",
+      "size": 10941
+    },
+    {
+      "path": "assets/sida-bot-demo/media/Steel-frame-model.json",
+      "bytes": 28715,
+      "sha256": "3688ebef26d7399cdfc4c710ea12ccfa4e0fc3d3e93e19dcea81b7c4373c5dd7",
+      "size": 28715
+    },
+    {
+      "path": "assets/sida-bot-demo/media/cad/drawing.pdf",
+      "bytes": 59078,
+      "sha256": "8670bb084d71da938064bef39e9489f4823623fbba388b8728ea031e9982d149",
+      "size": 59078
+    },
+    {
+      "path": "assets/sida-bot-demo/media/cad/drawing.png",
+      "bytes": 76701,
+      "sha256": "62129e2414a92a3c7db0b12d71431ed68121ccda1c0ae856b48dacb6e21bf813",
+      "size": 76701
+    },
+    {
+      "path": "assets/sida-bot-demo/media/cad/model.glb",
+      "bytes": 23756,
+      "sha256": "d607a264da1bc9627fc2eb6d1f04daffbaffc60300aea95d3ea83adb74d8c3d6",
+      "size": 23756
+    },
+    {
+      "path": "assets/sida-bot-demo/media/cad/model.step",
+      "bytes": 89045,
+      "sha256": "42228bc4a1bd37a4e9e721cb764eacc705f8a2dce044ef5c680290b4adae40e6",
+      "size": 89045
+    },
+    {
+      "path": "assets/sida-bot-demo/media/code/benchmark.png",
+      "bytes": 43143,
+      "sha256": "4f00be9b9c9cc964c662fd302d29ed15f685987d2ebabbe91be326fdf7c0cc3e",
+      "size": 43143
+    },
+    {
+      "path": "assets/sida-bot-demo/media/code/change-summary.md",
+      "bytes": 3071,
+      "sha256": "35a107b811a0d372605512f01bb2c63f3199c9e6eb07111efbf19dea7a2436e3",
+      "size": 3071
+    },
+    {
+      "path": "assets/sida-bot-demo/media/code/fix-export-timeout.patch",
+      "bytes": 7512,
+      "sha256": "8336356660268f807a8139c0971b3974aaffa5db18c69a1cf831f906dd3f529b",
+      "size": 7512
+    },
+    {
+      "path": "assets/sida-bot-demo/media/code/live-edit.json",
+      "bytes": 7265,
+      "sha256": "fc37af546abf8ac925bc26eca4705d7fdceb2fc4c0cb65f48f4f2eff3970ba4b",
+      "size": 7265
+    },
+    {
+      "path": "assets/sida-bot-demo/media/code/test-report.txt",
+      "bytes": 3497,
+      "sha256": "d1f5df81743e194bcc63721fff5ca71b5a141cfe8d3ebf2c3ac8cea806b91b10",
+      "size": 3497
+    },
+    {
+      "path": "assets/sida-bot-demo/media/office/Quotation-comparison.xlsx",
+      "bytes": 44579,
+      "sha256": "26530770d36191949789e8c2bdab727f3f0db121a4b610ea4c84cd93c9e2875e",
+      "size": 44579
+    },
+    {
+      "path": "assets/sida-bot-demo/media/office/Recommendation-memo.docx",
+      "bytes": 39191,
+      "sha256": "cd6193a9d8063067692464b41d7fa54265044e231e829053e78053cf3fd0990e",
+      "size": 39191
+    },
+    {
+      "path": "assets/sida-bot-demo/media/office/memo-p1.png",
+      "bytes": 444031,
+      "sha256": "4e6bc5c670a340a2bf0ec954f01c520c7be51679814a459cc51d3caf3fd8052e",
+      "size": 444031
+    },
+    {
+      "path": "assets/sida-bot-demo/media/office/sheet-comparison.png",
+      "bytes": 988372,
+      "sha256": "9d00b0c6084f83ce7c2102ddd92dece9f26d61c3af726c14cfb01c301b7230c9",
+      "size": 988372
+    },
+    {
+      "path": "assets/sida-bot-demo/media/office/sheet-exceptions.png",
+      "bytes": 237258,
+      "sha256": "542b9cd4ac58a09926b4898d42223e1d6e58e3303843a05818f8268e75fc0d82",
+      "size": 237258
+    },
+    {
+      "path": "assets/sida-bot-demo/media/office/sheet-mapping-p1.png",
+      "bytes": 884405,
+      "sha256": "c07dff0129a3af9316ceb8572d6727f3108606690ef8a6381d811c540d7267b1",
+      "size": 884405
+    },
+    {
+      "path": "assets/sida-bot-demo/media/office/sheet-summary.png",
+      "bytes": 313124,
+      "sha256": "58055290deaf0fd787f87e04e6a3f47e39a58b6f85c9dc0fc4204421ad421e1a",
+      "size": 313124
+    },
+    {
+      "path": "assets/sida-bot-demo/media/research/Concrete-strength-drivers.pdf",
+      "bytes": 146608,
+      "sha256": "c6592a7bc8dd8f19313959d8b8ebd169b7964f6f94ccd2a2f23a0075bc2ae2d6",
+      "size": 146608
+    },
+    {
+      "path": "assets/sida-bot-demo/media/research/Concrete-strength-drivers.tex",
+      "bytes": 9891,
+      "sha256": "f063b30171fd2b39122604de1a45fa0bd7148a9e3dca7d3114914c3283b0ac93",
+      "size": 9891
+    },
+    {
+      "path": "assets/sida-bot-demo/media/research/analysis.py",
+      "bytes": 10452,
+      "sha256": "574e5e97e289c39afe84daded926e4328b6217bd2249c5fff688dbfc9377a173",
+      "size": 10452
+    },
+    {
+      "path": "assets/sida-bot-demo/media/research/fig-a.png",
+      "bytes": 123310,
+      "sha256": "4b307bbe3fe47441497f7b72d6d15607cc05b751d9b76091a99646f8456d96d1",
+      "size": 123310
+    },
+    {
+      "path": "assets/sida-bot-demo/media/research/fig-b.png",
+      "bytes": 92645,
+      "sha256": "42c1f716b6b08a5584fbc95b2e8dd8559ae920d32e8dd76cda284cdd721155fa",
+      "size": 92645
+    },
+    {
+      "path": "assets/sida-bot-demo/media/research/fig-c.png",
+      "bytes": 53173,
+      "sha256": "a327ec90735385c96d285c0a2f4c83fb41ccdcc6a37bf75e23884a862eaaeca7",
+      "size": 53173
+    },
+    {
+      "path": "assets/sida-bot-demo/media/research/fig-d.png",
+      "bytes": 95727,
+      "sha256": "41f2d9068681be387c4b4db92ed4586c07f7e857afd7da4b829c4e72ef24f978",
+      "size": 95727
+    },
+    {
+      "path": "assets/sida-bot-demo/media/research/figures.zip",
+      "bytes": 409088,
+      "sha256": "e05ed5a4e3011a385ce12924acc13f1bba73d96cfd10a838335626393bb77d87",
+      "size": 409088
+    },
+    {
+      "path": "assets/sida-bot-demo/media/research/paper-p1.png",
+      "bytes": 674035,
+      "sha256": "668bcdbabcb6712ed06905f89380ac925acbcc8cec01a569b7745604e942d6ea",
+      "size": 674035
+    },
+    {
+      "path": "assets/sida-bot-demo/media/research/paper-p2.png",
+      "bytes": 600835,
+      "sha256": "63377c2eb35572ea21b272816c6b5b63584f31f326cdf47bd3eaba60d2919eae",
+      "size": 600835
+    },
+    {
+      "path": "assets/sida-bot-demo/media/research/paper-p3.png",
+      "bytes": 230628,
+      "sha256": "0deb8648f93db6fec674cd1a14955990fe4f287f02243c5d8f9b42af139546fd",
+      "size": 230628
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/Column-buckling-handout.pdf",
+      "bytes": 1402358,
+      "sha256": "f97aa08f71406161ebec3fcb1b3998a27bc7aeae79dbc959c73909164dedf493",
+      "size": 1402358
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/Column-buckling-lecture.pptx",
+      "bytes": 1180781,
+      "sha256": "92fff872243c9fbc7b61fec7dd8558de39db735623b804ad2767887093a76057",
+      "size": 1180781
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/handout-p01.png",
+      "bytes": 82445,
+      "sha256": "adeb6f1e062f62a99daff3567101602b4cb29fdc9345ab52c35e90a91d14d50f",
+      "size": 82445
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/handout-p02.png",
+      "bytes": 117679,
+      "sha256": "3364eee7fbe9fe8aefbf6be245796de4037d7d09bd785903f9cfd622de02abeb",
+      "size": 117679
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/handout-p03.png",
+      "bytes": 114618,
+      "sha256": "d74a171b4f641d57c1d285bf4b43ce9fcd0a9bf03d9b9ed8c0719e66d36dc87c",
+      "size": 114618
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/handout-p04.png",
+      "bytes": 108568,
+      "sha256": "910b651ced52aa3f29c4034f987bc5e74cb462f76c501cd82bf1db640195b067",
+      "size": 108568
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/handout-p05.png",
+      "bytes": 118875,
+      "sha256": "6bf0bdb588936178c83a8603800a6da50fd08a9a61ce174516625f5a475d9e5d",
+      "size": 118875
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/handout-p06.png",
+      "bytes": 155812,
+      "sha256": "b289a7a59670eb3a1c5621e93009f67c6e3e015564a201525e66a969b4c074e3",
+      "size": 155812
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/handout-p07.png",
+      "bytes": 142485,
+      "sha256": "6f5cb10d67b55c436901bdb6c789d7ed532c57fa31075073637b03073f6c02f6",
+      "size": 142485
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/handout-p08.png",
+      "bytes": 120278,
+      "sha256": "a5a4361ccbb07501ef785025806fa47f1872b42f70016eb8a682f2dd1a618b46",
+      "size": 120278
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/handout-p09.png",
+      "bytes": 124221,
+      "sha256": "f0bbf9740328b946b39d23ab28939bae79da62d029acf65e9c73062847b84202",
+      "size": 124221
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/handout-p10.png",
+      "bytes": 145190,
+      "sha256": "e875628d13bc8739f38da90f5f7a73c25e61c18f18a8bc93116e6376477fbc47",
+      "size": 145190
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/handout-p11.png",
+      "bytes": 96311,
+      "sha256": "779d764e590213d315e15f86c612b6ca1d5f82218513e1e6d2a6ed076b86bca1",
+      "size": 96311
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/handout-p12.png",
+      "bytes": 104833,
+      "sha256": "71300edd7876e25e928dd09a9aa364b06195103cb47b838155ef4c082238055b",
+      "size": 104833
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/notes.json",
+      "bytes": 4907,
+      "sha256": "afbf898f6a3a08e05aca9a1e530ad0ce09c41e05489c824165db08de29508529",
+      "size": 4907
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/slide-01.png",
+      "bytes": 95903,
+      "sha256": "47f004da4ab0f7dc21aac6956c524fb315e53e4dc4164f317ead4f7f72b1ce51",
+      "size": 95903
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/slide-02.png",
+      "bytes": 133264,
+      "sha256": "9947fd82730e5e349b7c66b8c4e4c05ea7a63effc6a4b88f638b2899bfb83a7a",
+      "size": 133264
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/slide-03.png",
+      "bytes": 140019,
+      "sha256": "30965c108b46e4d45e3449421ab3a78b2a9b647b0b95e982535f1a44545fdd25",
+      "size": 140019
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/slide-04.png",
+      "bytes": 115379,
+      "sha256": "69dfa579de243222a8a4d89bc8c4559664c6e8f68c9371ccc60660ebd140794e",
+      "size": 115379
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/slide-05.png",
+      "bytes": 140404,
+      "sha256": "ab6e264a3353412dcb4fbd3dbb2568ce91840fd684613fd6645fb6568df3aa03",
+      "size": 140404
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/slide-06.png",
+      "bytes": 192233,
+      "sha256": "bc202c6b69f42d8f9bb2deee22210a2585212afc72686a00a4f3e171118140fc",
+      "size": 192233
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/slide-07.png",
+      "bytes": 179745,
+      "sha256": "abf3d1ead8d626dd85101a8185fb9d9795fb1a83689e83dd9b7d92d0b0796563",
+      "size": 179745
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/slide-08.png",
+      "bytes": 135522,
+      "sha256": "3e5a4f3f579db0d04f7449641e0b14559031760274a6f061004dfa79ff340fe1",
+      "size": 135522
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/slide-09.png",
+      "bytes": 138201,
+      "sha256": "daaff63a3d5427764fe482d5d69d8fdb057670fd0832165c59d62d604491a549",
+      "size": 138201
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/slide-10.png",
+      "bytes": 178216,
+      "sha256": "3e8934152b0016f50d4aebf3e7864f103796f93047fc25b8539c9501abfb4902",
+      "size": 178216
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/slide-11.png",
+      "bytes": 64224,
+      "sha256": "c03e37eb9aa9b1b1641b3c21bca00bf5f42835d3345edd21cbc4f73aa9552f57",
+      "size": 64224
+    },
+    {
+      "path": "assets/sida-bot-demo/media/slides/slide-12.png",
+      "bytes": 102923,
+      "sha256": "3a8018c8dfb71a05ce68993d488a08ce784497efcb5c28a8aef0a340febd174e",
+      "size": 102923
+    },
+    {
+      "path": "assets/sida-bot-demo/media/team/Frame-design-summary.docx",
+      "bytes": 39636,
+      "sha256": "90dbc51616b2a61e4664e1e03ce4e1c2468975bd76d1e9f65dd55a988fe54e15",
+      "size": 39636
+    },
+    {
+      "path": "assets/sida-bot-demo/media/team/Frame-model.png",
+      "bytes": 116845,
+      "sha256": "bf7e1e0bf92bd03f4cc874e6361e81c27934514e343ba8cbbd10554dcf481819",
+      "size": 116845
+    },
+    {
+      "path": "assets/sida-bot-demo/media/team/HK-steel-code-digest.md",
+      "bytes": 7194,
+      "sha256": "4fa69d40b24ac698ed177ae2621886fc82f498f8f3e90831f7a759ed4413fcd2",
+      "size": 7194
+    },
+    {
+      "path": "assets/sida-bot-demo/media/team/Joint-design.pdf",
+      "bytes": 215083,
+      "sha256": "c9bff322cd47560907a66dc84b7cc20add6451f69ea030436b8df8af493c9970",
+      "size": 215083
+    },
+    {
+      "path": "assets/sida-bot-demo/media/team/SF-J-001-P2.dwg",
+      "bytes": 31564,
+      "sha256": "199d7a33a322ef6687e018e8119000c9fadb0a56b04a55346c228148b58c2e7c",
+      "size": 31564
+    },
+    {
+      "path": "assets/sida-bot-demo/media/team/SF-J-001-P2.glb",
+      "bytes": 487564,
+      "sha256": "e41b32297743522a409f6a67f9f3fe6e139622631e8d98bc114769ccac8057ac",
+      "size": 487564
+    },
+    {
+      "path": "assets/sida-bot-demo/media/team/SF-J-001-P2.png",
+      "bytes": 116300,
+      "sha256": "ced0efc28593efb7549ba8d6434a31e0844a58034ddb4d258bf876042ef2570d",
+      "size": 116300
+    },
+    {
+      "path": "assets/sida-bot-demo/media/team/Steel-cost-estimate.xlsx",
+      "bytes": 16599,
+      "sha256": "7ec65ad3fd2ddd27be164facbb5adf3475867deb779e7a66ea9d241dcbd238bc",
+      "size": 16599
+    },
+    {
+      "path": "assets/sida-bot-demo/media/team/Trial-beam-actions.json",
+      "bytes": 211,
+      "sha256": "4e39f0bb24976ba285c06217c7adc29f12d84ad57c3c78c610031cfdc8b04f15",
+      "size": 211
+    },
+    {
+      "path": "assets/sida-bot-demo/media/team/Trial-joint-review.json",
+      "bytes": 277,
+      "sha256": "e302bda16b41014f92e775d78c4d0392280c110769f16d19b329a76261acff46",
+      "size": 277
+    },
+    {
+      "path": "assets/sida-bot-demo/media/team/joint-p1.png",
+      "bytes": 194680,
+      "sha256": "fb70ff78d164e473601ea2d7b2770b10af8b1c316f677dc79fe3f53a7c642cc2",
+      "size": 194680
+    },
+    {
+      "path": "assets/sida-bot-demo/media/team/joint-p2.png",
+      "bytes": 450992,
+      "sha256": "a463ba970004f964310211efd7d028c0f6bd00f53c5b8213c46244aae1b652d2",
+      "size": 450992
+    },
+    {
+      "path": "assets/sida-bot-demo/media/team/joint-p3.png",
+      "bytes": 183708,
+      "sha256": "7a7af6e127ce86b6c535845c53ffc135b67672ba19ad3d9d9f4529048e4f12e2",
+      "size": 183708
+    },
+    {
+      "path": "assets/sida-bot-demo/media/team/report-p1.png",
+      "bytes": 353178,
+      "sha256": "5186e70bfbf863d87381cab098cde6e32e4e518b5dd8e8abcdc87313755134bc",
+      "size": 353178
+    },
+    {
+      "path": "assets/sida-bot-demo/media/team/report-p2.png",
+      "bytes": 259321,
+      "sha256": "30afac4a982e22f55528486c056b99d9618aac2d6c2148d07b3d1b6755a59c5b",
+      "size": 259321
+    },
+    {
+      "path": "assets/sida-bot-demo/media/team/sheet-final-design.png",
+      "bytes": 117632,
+      "sha256": "40e4fc4a7c7fed3b5bac96a403c34708c65a8f29a1a8c4d923a2b694f515cef9",
+      "size": 117632
+    },
+    {
+      "path": "assets/sida-bot-demo/media/team/sheet-rates.png",
+      "bytes": 186641,
+      "sha256": "b5bb5e93a05a63f180e18328b8ca5ef9619d34515c019873670ec6cf9891362e",
+      "size": 186641
+    },
+    {
+      "path": "assets/sida-bot-demo/media/team/sheet-summary.png",
+      "bytes": 189423,
+      "sha256": "f0199c7859e5b110878eff7bd403debdbbc1fe1ceea2b73eeb13510f1605ad80",
+      "size": 189423
+    },
+    {
+      "path": "assets/sida-bot-demo/media/thumbs/cad-drawing.png",
+      "bytes": 5656,
+      "sha256": "f7fcb672e980ad5a0b99ae58bd718a259f086d758d2f1b9daec78d58be644b48",
+      "size": 5656
+    },
+    {
+      "path": "assets/sida-bot-demo/media/thumbs/cad-model.png",
+      "bytes": 74945,
+      "sha256": "04ce4fc5cb9f96ec5e904ab2406eee21aaffdd0b8ccfe65bf61a5010d0db523e",
+      "size": 74945
+    },
+    {
+      "path": "assets/sida-bot-demo/media/thumbs/code-benchmark.png",
+      "bytes": 15508,
+      "sha256": "438ceac5b766a49e244977c8d39f659eb2b611fb2dff9216c25587a10f41d73b",
+      "size": 15508
+    },
+    {
+      "path": "assets/sida-bot-demo/media/thumbs/office-memo.png",
+      "bytes": 63438,
+      "sha256": "31ab4f555c5a3865154df84d4fb68ffc136f2b25dee9ec0c1cb2ed0a78bb66c3",
+      "size": 63438
+    },
+    {
+      "path": "assets/sida-bot-demo/media/thumbs/office-workbook.png",
+      "bytes": 44170,
+      "sha256": "43f13099c2e08dbc954f507b56646d3271e0e62e39e3fdb3f343d5a4c8f59d95",
+      "size": 44170
+    },
+    {
+      "path": "assets/sida-bot-demo/media/thumbs/research-figures.png",
+      "bytes": 51780,
+      "sha256": "a58290522dae0da6b7357f433f99ed58e23727b561008da9a66c1305972d52e7",
+      "size": 51780
+    },
+    {
+      "path": "assets/sida-bot-demo/media/thumbs/research-paper.png",
+      "bytes": 54405,
+      "sha256": "f5c24e9506140ca3e960a851e42e2eba3dbf525e37cb63e0a7c49517ef335536",
+      "size": 54405
+    },
+    {
+      "path": "assets/sida-bot-demo/media/thumbs/slides-deck.png",
+      "bytes": 25626,
+      "sha256": "54fcb4deb277294926d2c0909a4b6945a512a149b065b70579f5dc5b2bbabab5",
+      "size": 25626
+    },
+    {
+      "path": "assets/sida-bot-demo/media/thumbs/slides-handout.png",
+      "bytes": 38547,
+      "sha256": "6623f479426e03215bff7de9dccf941967c5bc3242de556ff41daa9e0074e394",
+      "size": 38547
+    },
+    {
+      "path": "assets/sida-bot-demo/media/thumbs/team-estimate.png",
+      "bytes": 145776,
+      "sha256": "e31c7b68916eb15800ad2761da271859b81eadcf5a55fb57a78b314a9e8464be",
+      "size": 145776
+    },
+    {
+      "path": "assets/sida-bot-demo/media/thumbs/team-report.png",
+      "bytes": 148913,
+      "sha256": "b52412eb63e2fb96642371fef79b75e59d6db67f106f072fa2187891f904a564",
+      "size": 148913
+    },
+    {
+      "path": "assets/sida-bot-demo/media/thumbs/web-site.png",
+      "bytes": 46282,
+      "sha256": "64b46c398e8940982669c97a7d138f4ec4d89087823ae83d530fa8e7e4725228",
+      "size": 46282
+    },
+    {
+      "path": "assets/sida-bot-demo/media/web/Open-day-site.zip",
+      "bytes": 23765,
+      "sha256": "821549fddc1327b69c2c7550ca95db467c38902d10b16323a7357f1a2097dde3",
+      "size": 23765
+    },
+    {
+      "path": "assets/sida-bot-demo/media/web/site/app.js",
+      "bytes": 25700,
+      "sha256": "8c085e0dea37fbc0fb8cf38c14d34d8cfcf2b1fa119c418cbb9b84e01cd906fb",
+      "size": 25700
+    },
+    {
+      "path": "assets/sida-bot-demo/media/web/site/favicon.svg",
+      "bytes": 447,
+      "sha256": "68ba59b85bb04fd7af9a6eda9b2bd95ac21d5b83dd0b56887aa573dd9964ccb7",
+      "size": 447
+    },
+    {
+      "path": "assets/sida-bot-demo/media/web/site/index.html",
+      "bytes": 31410,
+      "sha256": "a9b347fd55428b34b3837cd38d5705af6e5051fa70810eae227fcd19a57f463c",
+      "size": 31410
+    },
+    {
+      "path": "assets/sida-bot-demo/media/web/site/styles.css",
+      "bytes": 34256,
+      "sha256": "19d5ef9c87090f9450782408b7a5f06fff48be92412012d3f535ccd082fcb1ba",
+      "size": 34256
+    },
+    {
+      "path": "assets/sida-bot-demo/media/web/verification.txt",
+      "bytes": 21234,
+      "sha256": "769075690b18bafe53aba4237027e0148f85170a94503258df915b9570964531",
+      "size": 21234
+    },
+    {
+      "path": "assets/sida-bot-demo/shell/fonts/053481348fc656b8-s.22yxizt18_vg7.woff2",
+      "bytes": 19184,
+      "sha256": "ae886bb382c614ea68e6bda1cd664736c29c30d274678352e710f370cd58bbdb",
+      "size": 19184
+    },
+    {
+      "path": "assets/sida-bot-demo/shell/fonts/122ae3fd2eb25590-s.1-x31ia08vk0p.woff2",
+      "bytes": 65764,
+      "sha256": "875d9bf247435b086fb354916a2ab60cbdecfef7759bfa03a1347577029f1ed0",
+      "size": 65764
+    },
+    {
+      "path": "assets/sida-bot-demo/shell/fonts/19f01400f4b28c83-s.155kyup9w16f3.woff2",
+      "bytes": 13192,
+      "sha256": "6271f4e9135dfe2dc7d8616eeb6453e6548b41c4e524b7afa098795930b051ff",
+      "size": 13192
+    },
+    {
+      "path": "assets/sida-bot-demo/shell/fonts/434fa64db183c5f7-s.1bcopl5unazcv.woff2",
+      "bytes": 8432,
+      "sha256": "356d9c4eccf17e532c27088cbc240f39ec3ab11ba885048e5fabeec050061cd6",
+      "size": 8432
+    },
+    {
+      "path": "assets/sida-bot-demo/shell/fonts/72c852477dae22c1-s.1rj289vzyu1rd.woff2",
+      "bytes": 158936,
+      "sha256": "4f894ee27e92cfb08693e053ab4d272af9bab7d26d47e6ce1f529e78f1e91e8e",
+      "size": 158936
+    },
+    {
+      "path": "assets/sida-bot-demo/shell/fonts/7da1b2d9318915d2-s.p.1pt2_06aomutc.woff2",
+      "bytes": 32072,
+      "sha256": "82b5f644afea857da6400c45aff99ddc65f801569aacc6bb20a9a1a894b4a65d",
+      "size": 32072
+    },
+    {
+      "path": "assets/sida-bot-demo/shell/fonts/bfe1d01af4e99ec2-s.p.2x1i-5a98j7wb.woff2",
+      "bytes": 18568,
+      "sha256": "956690911e0428e56b0fc4a3654177865060fdfe863669bb4c043f6681594ed8",
+      "size": 18568
+    },
+    {
+      "path": "assets/sida-bot-demo/shell/fonts/geist-latin-ext.woff2",
+      "bytes": 15292,
+      "sha256": "f7604a53a00250f66db4b47dd44327ce2a43f6edec850d5217bb80238819efdd",
+      "size": 15292
+    },
+    {
+      "path": "assets/sida-bot-demo/shell/fonts/geist-latin.woff2",
+      "bytes": 28356,
+      "sha256": "1b5ebfb3a01a97343ac96873e6d59a8cb285c66012b6a1ac509cb2765e995ba8",
+      "size": 28356
+    },
+    {
+      "path": "assets/sida-bot-demo/shell/fonts/geist-mono-latin-ext.woff2",
+      "bytes": 13036,
+      "sha256": "7d5609538a79545ec945e019771ed562e2c65a6c1c3c4ccc4ea34372e277c396",
+      "size": 13036
+    },
+    {
+      "path": "assets/sida-bot-demo/shell/fonts/geist-mono-latin.woff2",
+      "bytes": 31288,
+      "sha256": "b7ac144b394cbd81052d6397ec0c33397977b1d7e9bc095e744e652a378c6fb3",
+      "size": 31288
+    },
+    {
+      "path": "assets/sida-bot-demo/shell/fonts/michroma_latin_400-s.2_r_zosx1tjfc.woff2",
+      "bytes": 17908,
+      "sha256": "754fdb31c9906e82cf9c0ecb1d0b528073818fc2c418a39932c83a34cca027b6",
+      "size": 17908
+    },
+    {
+      "path": "assets/sida-bot-demo/shell/shell.css",
+      "bytes": 482310,
+      "sha256": "0e020fee60000301fb4522745a4d1f093ee5c7fdad00346ce019dbf6f80b8ae6",
+      "size": 482310
+    },
+    {
+      "path": "assets/sida-bot-demo/shell/showcase.css",
+      "bytes": 876,
+      "sha256": "95dbc0f6fa1072674232b1c9e1398518d12dd5424bba33b6d611db810c803d17",
+      "size": 876
+    },
+    {
+      "path": "assets/sida-bot-demo/shell/showcase.js",
+      "bytes": 3950,
+      "sha256": "40b328f14088e921b7b2a9bceaf0bc94fed3f269ab550b519d6531db2cd1a0eb",
+      "size": 3950
+    },
+    {
+      "path": "assets/sida-bot-demo/shell/sida-mark.png",
+      "bytes": 34887,
+      "sha256": "86fe8624061ee0ecb564e9054299b91d847c4ebb664bd3f08656ed85813b2c6c",
+      "size": 34887
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/auto-demo.js",
+      "bytes": 6753,
+      "sha256": "cefa22a88c0fcc89e64d445f801b547cab4ca7af41d7df9f1674e12398d215b2",
+      "size": 6753
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/auto-demo.css",
+      "bytes": 1041,
+      "sha256": "664113da9ef30673b70995739a8490351aee8aa26f937fb38183c2b6e831712b",
+      "size": 1041
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/complete-cards.js",
+      "bytes": 8748,
+      "sha256": "e42e81f9c813c0a0f3ff2941ad97990d1a76f516f837a67da4744728ad8a3ddd",
+      "size": 8748
+    },
+    {
+      "path": "assets/sida-bot-demo/bot/complete-cards.css",
+      "bytes": 3076,
+      "sha256": "d67947680ab546e890eb32f4aa17c25f523e6522f83e1be0397b2473ca9cb91b",
+      "size": 3076
     }
   ]
 }

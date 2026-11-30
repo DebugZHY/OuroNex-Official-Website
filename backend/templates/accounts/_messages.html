@@ -1,0 +1,10 @@
+{% for message in messages %}
+{% if message.level_tag != 'success' %}
+<div class="error auth-error">
+<span role="status" data-i18n-dynamic>{{ message }}</span>
+{% include 'accounts/_error_dismiss.html' %}
+</div>
+{% else %}
+<div class="notice" role="status" data-i18n-dynamic>{{ message }}</div>
+{% endif %}
+{% endfor %}

@@ -156,8 +156,7 @@ class FeatureTabShellTests(unittest.TestCase):
         self.assertLess(self.list_pos, self.panels_pos, "tab list comes first")
 
     def test_brand_lockup_and_logo_markup_are_gone(self):
-        """The centre lockup left the feature shell; the shared PNG survives in the
-        hero title and the business-flow closing card, so pin where it may appear."""
+        """The hero uses the demo window mark and the closing card uses the original."""
         for marker in ("sida-brand-lockup", "sida-brand-mark", "sida-brand-name"):
             self.assertNotIn(marker, self.index, f"removed design remnant: {marker}")
             for name, css in (("home.css", self.css), ("site.css", self.site_css),
@@ -166,12 +165,14 @@ class FeatureTabShellTests(unittest.TestCase):
         self.assertEqual(re.findall(r"\.sida-brand[\w-]*", self.css), [])
         self.assertNotIn("sida-logo.png", self.tabs_inner,
                          "the feature tab shell references no brand asset")
-        logos = re.findall(r'<img[^>]*src="assets/illustrations/sida-logo\.png"[^>]*>', self.index)
+        logos = re.findall(r'<img[^>]*class="(hero-title__logo|flow-final__logo)"[^>]*>', self.index)
         self.assertEqual(
-            [re.search(r'class="([^"]+)"', tag).group(1) for tag in logos],
+            logos,
             ["hero-title__logo", "flow-final__logo"],
-            "the PNG ships in the hero title and the business-flow closing card only",
+            "the marks appear in the hero title and the business-flow closing card only",
         )
+        self.assertRegex(self.index, r'class="hero-title__logo"[^>]*src="assets/sida-bot-demo/shell/sida-mark\.png"')
+        self.assertRegex(self.index, r'class="flow-final__logo"[^>]*src="assets/illustrations/sida-logo\.png"')
         lockup = re.search(r'<span class="hero-title__lockup">.*?</span></span>', self.index, re.S)
         self.assertIsNotNone(lockup, "the hero wordmark still opens with the logo lockup")
         self.assertLess(lockup.group(0).index("hero-title__logo"),

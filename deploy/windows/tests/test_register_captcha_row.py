@@ -6,7 +6,7 @@ two controls at different heights with offset baselines, so the row must stretch
 instead and the Answer field must drop the stacking margin it inherits from
 `.card input`.
 
-Source inspection of the register template only.
+Source inspection of the shared account form stylesheet.
 """
 
 from __future__ import annotations
@@ -16,21 +16,18 @@ import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-REGISTER_HTML = REPO_ROOT / "backend" / "templates" / "accounts" / "register.html"
+FORMS_CSS = REPO_ROOT / "assets" / "pages" / "auth" / "forms.css"
 
 
 def style_block() -> str:
-    html = REGISTER_HTML.read_text(encoding="utf-8")
-    match = re.search(r"<style>(.*?)</style>", html, re.S)
-    assert match, "register.html has no <style> block"
-    return match.group(1)
+    return FORMS_CSS.read_text(encoding="utf-8")
 
 
 def declarations(selector: str) -> dict[str, str]:
     css = style_block()
     match = re.search(re.escape(selector) + r"\s*\{([^{}]*)\}", css)
     if not match:
-        raise AssertionError(f"{selector}: no such rule in register.html")
+        raise AssertionError(f"{selector}: no such rule in forms.css")
     found = {}
     for declaration in match.group(1).split(";"):
         if ":" not in declaration:

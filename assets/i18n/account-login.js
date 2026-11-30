@@ -10,15 +10,35 @@ window.OuroNexI18n = Object.assign(window.OuroNexI18n || {}, {
     "zh-CN": "登录",
     "zh-TW": "登入"
   },
-  "account-login.access-your-ouronex-dashboard.1ec8a4": {
-    "en": "Access your OuroNex dashboard",
-    "zh-CN": "登录您的 OuroNex 仪表板",
-    "zh-TW": "登入您的 OuroNex 儀表板"
+  "account-login.password-login": {
+    "en": "Account login",
+    "zh-CN": "账号密码登录",
+    "zh-TW": "帳號密碼登入"
   },
-  "account-login.username.84c290": {
-    "en": "Username",
-    "zh-CN": "用户名",
-    "zh-TW": "用戶名"
+  "account-login.identifier-label": {
+    "en": "Username or email address",
+    "zh-CN": "用户名或邮箱",
+    "zh-TW": "用戶名或電郵地址"
+  },
+  "account-login.identifier-placeholder": {
+    "en": "Enter your username or email address",
+    "zh-CN": "请输入用户名或邮箱",
+    "zh-TW": "請輸入用戶名或電郵地址"
+  },
+  "account-login.password-placeholder": {
+    "en": "Enter your password",
+    "zh-CN": "请输入密码",
+    "zh-TW": "請輸入密碼"
+  },
+  "account-login.agree-prefix": {
+    "en": "I have read and agree to the",
+    "zh-CN": "我已阅读并同意",
+    "zh-TW": "我已閱讀並同意"
+  },
+  "account-login.agree-and": {
+    "en": "and",
+    "zh-CN": "和",
+    "zh-TW": "和"
   },
   "account-login.password.8be3c9": {
     "en": "Password",
@@ -34,5 +54,50 @@ window.OuroNexI18n = Object.assign(window.OuroNexI18n || {}, {
     "en": "Create one",
     "zh-CN": "创建一个",
     "zh-TW": "建立一個"
+  },
+  "account-login.forgot-password": {
+    "en": "Forgot password?",
+    "zh-CN": "忘记密码？",
+    "zh-TW": "忘記密碼？"
+  },
+  "account-login.reset-title": {
+    "en": "Reset password — OuroNex",
+    "zh-CN": "重置密码 — OuroNex",
+    "zh-TW": "重設密碼 — OuroNex"
+  },
+  "account-login.email-reset": {
+    "en": "Reset password",
+    "zh-CN": "重置密码",
+    "zh-TW": "重設密碼"
+  },
+  "account-login.email": {
+    "en": "Email address",
+    "zh-CN": "邮箱地址",
+    "zh-TW": "電郵地址"
+  },
+  "account-login.reset-code": {
+    "en": "Verification code",
+    "zh-CN": "验证码",
+    "zh-TW": "驗證碼"
+  },
+  "account-login.new-password": {
+    "en": "New password",
+    "zh-CN": "新密码",
+    "zh-TW": "新密碼"
+  },
+  "account-login.confirm-password": {
+    "en": "Confirm new password",
+    "zh-CN": "确认新密码",
+    "zh-TW": "確認新密碼"
+  },
+  "account-login.confirm-reset": {
+    "en": "Reset password",
+    "zh-CN": "确认重置",
+    "zh-TW": "確認重設"
+  },
+  "account-login.back-to-login": {
+    "en": "Back to login",
+    "zh-CN": "返回登录",
+    "zh-TW": "返回登入"
   }
 });

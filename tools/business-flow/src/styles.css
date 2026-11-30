@@ -91,6 +91,7 @@ html[data-motion-state='reduced'] .bf-canvas .react-flow__edge.animated .react-f
 }
 
 .bf-card {
+  --bf-border-width: 1px;
   --bf-bg: #131f2f;
   --bf-line: rgba(150, 175, 210, .18);
   --bf-accent: #93c5fd;
@@ -104,7 +105,7 @@ html[data-motion-state='reduced'] .bf-canvas .react-flow__edge.animated .react-f
   justify-content: center;
   gap: 6px;
   padding: 14px 18px;
-  border: 1px solid var(--bf-line);
+  border: var(--bf-border-width) solid var(--bf-line);
   border-radius: 12px;
   background: var(--bf-bg);
   box-shadow:
@@ -315,20 +316,25 @@ html[data-motion-state='reduced'] .bf-canvas .react-flow__edge.animated .react-f
   box-shadow: 0 0 8px rgba(114, 158, 255, 0.8);
 }
 
-/* Tablet: single column, copy stays out of the way. */
-.bf-canvas[data-axis='vertical'] .bf-card__copy {
-  display: none;
-}
 
-/* Tablet: the same row, one size down so the card stays as short as its neighbours. */
-.bf-canvas[data-axis='vertical'] .bf-card--delivery {
-  gap: 12px;
-  padding-right: 16px;
-}
+@media (max-width: 760px) {
+  .bf-card {
+    padding: 10px 8px;
+    border-radius: 10px;
+  }
 
-.bf-canvas[data-axis='vertical'] .bf-card--delivery .bf-card__logo {
-  width: 40px;
-  height: 40px;
+  .bf-card__body { gap: 4px; overflow-wrap: anywhere; }
+  .bf-card__kicker { font-size: 9px; letter-spacing: 0.04em; }
+  .bf-card__title { font-size: 14px; }
+  .bf-card__copy { font-size: 11px; line-height: 1.36; }
+  .bf-card--gate, .bf-card--delivery { text-align: center; }
+  .bf-card--gate .bf-card__title, .bf-card--delivery .bf-card__title { font-size: 15px; }
+  .bf-card--lane .bf-card__title { padding-right: 0; }
+  .bf-card__index { top: 7px; right: 8px; font-size: 9px; }
+  .bf-card__logo { width: 36px; height: 36px; }
+  .bf-canvas .react-flow__pane { touch-action: pan-y; }
+  .bf-controls { display: flex; bottom: 6px; right: 8px; }
+  .bf-hint { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -342,15 +348,17 @@ html[data-motion-state='reduced'] .bf-canvas .react-flow__edge.animated .react-f
   }
 }
 
-.bf-dot {
-  display: block;
+/* Align the handle centres with the outer border where the paths terminate. */
+.bf-card .react-flow__handle-left { left: calc(-1 * var(--bf-border-width)); }
+.bf-card .react-flow__handle-right { right: calc(-1 * var(--bf-border-width)); }
+.bf-card .react-flow__handle-top { top: calc(-1 * var(--bf-border-width)); }
+.bf-card .react-flow__handle-bottom { bottom: calc(-1 * var(--bf-border-width)); }
+
+.bf-canvas :is(.bf-card--gate, .bf-card--delivery) .bf-handle.target {
+  opacity: 1;
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: #a8c6ff;
   box-shadow: 0 0 0 3px rgba(114, 158, 255, 0.16), 0 0 12px rgba(114, 158, 255, 0.55);
-}
-
-.bf-canvas .react-flow__node[data-id^='junction'] {
-  pointer-events: none;
 }

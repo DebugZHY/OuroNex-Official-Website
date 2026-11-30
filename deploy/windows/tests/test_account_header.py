@@ -1,14 +1,13 @@
-"""Public auth pages reuse the Home header, and its pills carry the CTA glow.
+"""Public authentication templates and shared header styling.
 
 Scope:
 
-* ``accounts/_site_header.html`` is the single copy of the public header and both
-  ``login.html`` and ``register.html`` include it exactly once;
-* that header is the Home header: same brand lockup, same six nav items in the
+* login, registration and password reset use the same standalone layout;
+* the shared header mirrors the Home header: same brand lockup, same six nav items in the
   same order with the same i18n keys, same language switcher and the same
   Log in / Register pills (only the link targets point back at ``/index.html``);
 * ``site.css`` mirrors the Home header metrics for the ``auth-page`` body class,
-  and both auth pages load ``site.css`` and ``site.js``;
+  and the standalone auth pages load ``site.css`` and ``site.js``;
 * the pills paint a pointer-tracked glow (``--mx``/``--my``) for the Log in
   outline pill and the Register primary pill, with touch and reduced-motion
   fallbacks, and ``site.js`` writes those custom properties.
@@ -27,10 +26,12 @@ TEMPLATES = REPO_ROOT / "backend" / "templates" / "accounts"
 HEADER_HTML = TEMPLATES / "_site_header.html"
 LOGIN_HTML = TEMPLATES / "login.html"
 REGISTER_HTML = TEMPLATES / "register.html"
+RESET_HTML = TEMPLATES / "password_reset.html"
 INDEX_HTML = REPO_ROOT / "index.html"
 SITE_CSS = REPO_ROOT / "assets" / "site.css"
 HOME_CSS = REPO_ROOT / "assets" / "home.css"
-SITE_JS = REPO_ROOT / "assets" / "site.js"
+POINTER_JS = REPO_ROOT / "assets" / "shared" / "pointer-light.js"
+AUTH_ASSETS = TEMPLATES / "_auth_assets.html"
 
 INCLUDE_TAG = "{% include 'accounts/_site_header.html' %}"
 
@@ -106,6 +107,7 @@ class AuthHeaderMarkupTest(unittest.TestCase):
         cls.index_header = header_markup(read(INDEX_HTML))
         cls.login = read(LOGIN_HTML)
         cls.register = read(REGISTER_HTML)
+        cls.reset = read(RESET_HTML)
 
     def test_partial_is_the_home_brand_lockup(self) -> None:
         self.assertIn('<header class="site-header">', self.header)
@@ -117,13 +119,9 @@ class AuthHeaderMarkupTest(unittest.TestCase):
         self.assertIn('class="brand"', self.header)
         self.assertIn('data-i18n="shared.ouronex.3343a9"', self.header)
 
-    def test_every_auth_page_includes_the_one_header(self) -> None:
-        for name, html in (("login", self.login), ("register", self.register)):
-            self.assertEqual(
-                html.count(INCLUDE_TAG),
-                1,
-                f"{name}.html must include the shared header exactly once",
-            )
+    def test_auth_pages_use_the_standalone_layout(self) -> None:
+        for name, html in (("login", self.login), ("register", self.register), ("password reset", self.reset)):
+            self.assertNotIn(INCLUDE_TAG, html)
             self.assertNotIn(
                 'class="site-header"',
                 html,
@@ -132,15 +130,25 @@ class AuthHeaderMarkupTest(unittest.TestCase):
             self.assertIn(
                 '<body class="auth-page"',
                 html,
-                f"{name}.html body needs the auth-page class that sizes the header",
+                f"{name} body needs the auth-page class",
             )
-            self.assertIn('/assets/site.css', html, f"{name}.html must load site.css")
-            self.assertIn('/assets/site.js', html, f"{name}.html must load site.js")
+            self.assertIn("{% include 'accounts/_auth_assets.html'", html)
+        assets = read(AUTH_ASSETS)
+        self.assertIn('/assets/site.css', assets)
+        self.assertIn('type="module" src="/assets/site.js"', assets)
 
-    def test_register_page_keeps_no_standalone_language_switcher(self) -> None:
-        self.assertNotIn("language-switcher--standalone", self.register)
-        self.assertEqual(self.register.count('class="language-switcher"'), 0)
-        self.assertEqual(self.header.count('class="language-switcher"'), 1)
+    def test_auth_pages_include_the_same_brand_switcher_and_copyright(self) -> None:
+        includes = (
+            "{% include 'accounts/_auth_brand.html' %}",
+            "{% include 'components/_language-switcher.html' %}",
+            "{% include 'accounts/_auth_copyright.html' %}",
+        )
+        for html in (self.login, self.register, self.reset):
+            for include in includes:
+                self.assertEqual(html.count(include), 1)
+            self.assertLess(html.index(includes[0]), html.index('<div class="card">'))
+            self.assertLess(html.index('</form>'), html.index(includes[1]))
+            self.assertLess(html.index('</main>'), html.index(includes[2]))
 
     def test_nav_items_match_the_home_header(self) -> None:
         primary = re.search(r'<div class="nav-primary">(.*?)</div>', self.header, re.S)
@@ -261,7 +269,7 @@ class AuthHeaderStyleTest(unittest.TestCase):
 class HeaderGlowScriptTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.js = read(SITE_JS)
+        cls.js = read(POINTER_JS)
 
     def test_site_js_leaves_the_header_out_of_the_pointer_glow(self) -> None:
         self.assertNotIn(
@@ -269,7 +277,7 @@ class HeaderGlowScriptTest(unittest.TestCase):
             self.js,
             "the retired Register pill must not linger in the script",
         )
-        self.assertIn(".plan-mini .plan-action", self.js)
+        self.assertIn(".plan-mini .plan-action", read(REPO_ROOT / "assets" / "home.js"))
         self.assertIn("addEventListener('pointermove'", self.js)
         self.assertIn("setProperty('--mx'", self.js)
         self.assertIn("setProperty('--my'", self.js)

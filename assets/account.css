@@ -726,6 +726,18 @@ body.account-page .form-group > label {
   line-height: 1.5;
 }
 
+body.account-page .form-group .password-requirements {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+body.account-page .password-requirements ul {
+  margin: 4px 0 0;
+  padding-inline-start: 1.25em;
+}
+
 body.account-page .form-group input[type='hidden'] {
   display: none;
 }

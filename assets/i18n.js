@@ -21,6 +21,26 @@
     return entry[current] || entry.en || null;
   }
 
+  // Reserve the largest translation at the current width, including wrapped lines.
+  function translateHomeCopy(element, value) {
+    let grid = element.firstElementChild;
+    if (!grid || !grid.classList.contains('home-copy-grid')) {
+      grid = document.createElement('span');
+      grid.className = 'home-copy-grid';
+      grid.append(document.createElement('span'));
+      const entry = dictionary[element.dataset.i18n];
+      for (const language of LANGUAGES) {
+        const sample = document.createElement('span');
+        sample.lang = language;
+        sample.dataset.layoutText = entry[language];
+        sample.setAttribute('aria-hidden', 'true');
+        grid.append(sample);
+      }
+      element.replaceChildren(grid);
+    }
+    if (grid.firstChild.textContent !== value) grid.firstChild.textContent = value;
+  }
+
   const sourceIndex = new Map();
   Object.entries(dictionary).forEach(([key, entry]) => {
     if (entry.en && !sourceIndex.has(entry.en)) sourceIndex.set(entry.en, key);
@@ -54,11 +74,18 @@
   }
 
   function translateElement(element) {
+    if (element.hasAttribute('data-lang')) {
+      const pressed = String(element.dataset.lang === current);
+      if (element.getAttribute('aria-pressed') !== pressed) element.setAttribute('aria-pressed', pressed);
+    }
     const userContent = element.matches('textarea, input:not([type="submit"]):not([type="button"]), [contenteditable], [data-user-input]')
       || element.closest('[contenteditable], [data-user-input]');
     if (!userContent && element.matches('[data-i18n]')) {
       const value = translated(element.dataset.i18n);
-      if (value !== null && element.textContent !== value) element.textContent = value;
+      const reserve = element.closest('.home-page main, :is(.home-page, .legal-page) .nav-primary, .legal-page .site-footer');
+      if (value !== null && reserve && !element.closest('.sr-only, [data-flow-fallback]')) {
+        translateHomeCopy(element, value);
+      } else if (value !== null && element.textContent !== value) element.textContent = value;
     }
     ATTRIBUTES.forEach(attribute => {
       if (userContent && attribute === 'value') return;
@@ -75,15 +102,16 @@
     if (!userContent && element.matches('[data-i18n-date]')) translateDate(element);
   }
 
-  function apply(root = document) {
+  function translateTree(root) {
     if (root instanceof Element) translateElement(root);
+    root.querySelectorAll('[data-i18n], [data-i18n-content], [data-i18n-alt], [data-i18n-aria-label], [data-i18n-placeholder], [data-i18n-title], [data-i18n-value], [data-i18n-dynamic], [data-i18n-date], [data-lang]').forEach(translateElement);
+  }
+
+  function apply(root = document) {
     const scope = root instanceof Element || root instanceof Document ? root : document;
-    scope.querySelectorAll('[data-i18n], [data-i18n-content], [data-i18n-alt], [data-i18n-aria-label], [data-i18n-placeholder], [data-i18n-title], [data-i18n-value], [data-i18n-dynamic], [data-i18n-date]').forEach(translateElement);
+    translateTree(scope);
     document.documentElement.lang = current === 'zh-CN' ? 'zh-Hans' : current === 'zh-TW' ? 'zh-Hant' : 'en';
     document.documentElement.dataset.language = current;
-    document.querySelectorAll('[data-lang]').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.lang === current));
-    });
   }
 
   function setLanguage(language) {
@@ -114,14 +142,14 @@
   const observer = new MutationObserver(records => {
     records.forEach(record => {
       if (record.type === 'attributes') {
-        apply(record.target);
+        translateTree(record.target);
         return;
       }
       if (record.target instanceof Element && record.target.matches('[data-i18n-dynamic]')) {
         translateElement(record.target);
       }
       record.addedNodes.forEach(node => {
-        if (node.nodeType === Node.ELEMENT_NODE) apply(node);
+        if (node instanceof Element && node.isConnected) translateTree(node);
       });
     });
   });

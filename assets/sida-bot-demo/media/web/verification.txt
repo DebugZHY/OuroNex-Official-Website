@@ -1,0 +1,229 @@
+Structures Lab Open Day: site verification
+Date: 2026-11-27T08:38:37.799Z
+URL: http://127.0.0.1:8377/
+Playwright 1.63.0, Chrome 158.0.8127.88, Node v24.14.0
+
+=== Page weight ===
+      app.js  25700 bytes
+      favicon.svg  447 bytes
+      index.html  31410 bytes
+      styles.css  34256 bytes
+      GET http://127.0.0.1:8377/  200  31410 bytes
+      GET http://127.0.0.1:8377/styles.css  200  34256 bytes
+      GET http://127.0.0.1:8377/app.js  200  25700 bytes
+      GET http://127.0.0.1:8377/favicon.svg  200  447 bytes
+PASS  page weight measured  [4 requests, 91813 bytes uncompressed = 89.7 KB; 4 files on disk = 91813 bytes]
+PASS  section properties on the page equal the independent values  [E 210 GPa · I 1,846 cm⁴ ; E 210 GPa · I 1,196 cm⁴ ; E 12.6 GPa · I 44,712 cm⁴]
+
+=== Viewport desktop 1440x900 (device scale 1) ===
+      requests on load: 4 -> /, /styles.css, /app.js, /favicon.svg
+PASS  desktop external requests = 0  [all 4 requests same-origin]
+PASS  desktop no horizontal overflow on load  [scrollWidth 1440 <= clientWidth 1440]
+PASS  desktop schedule filter chips  [live 3, talks 3, hands-on 4, all 10]
+PASS  desktop default state: max deflection matches independent calculation to 3 s.f.  [P=20 kN, a=1.40 m, i200: page 6.10 mm, numeric 6.09524 mm, closed form 6.09524 mm]
+PASS  desktop default state: max moment matches P*a*b/L to 3 s.f.  [page 18.2 kN.m, independent 18.2000 kN.m]
+PASS  desktop demo starts at P=20 kN, a=1.40 m, I-section
+PASS  desktop drag moved load to 1.00 m  [reported a=1.00 m]
+PASS  desktop load at 1.00 m: max deflection matches independent calculation to 3 s.f.  [P=20 kN, a=1.00 m, i200: page 4.81 mm, numeric 4.80783 mm, closed form 4.80783 mm]
+PASS  desktop load at 1.00 m: max moment matches P*a*b/L to 3 s.f.  [page 15.0 kN.m, independent 15.0000 kN.m]
+PASS  desktop drag moved load to 2.00 m  [reported a=2.00 m]
+PASS  desktop load at 2.00 m: max deflection matches independent calculation to 3 s.f.  [P=20 kN, a=2.00 m, i200: page 6.88 mm, numeric 6.88041 mm, closed form 6.88041 mm]
+PASS  desktop load at 2.00 m: max moment matches P*a*b/L to 3 s.f.  [page 20.0 kN.m, independent 20.0000 kN.m]
+PASS  desktop drag moved load to 3.20 m  [reported a=3.20 m]
+PASS  desktop load at 3.20 m: max deflection matches independent calculation to 3 s.f.  [P=20 kN, a=3.20 m, i200: page 3.99 mm, numeric 3.98556 mm, closed form 3.98556 mm]
+PASS  desktop load at 3.20 m: max moment matches P*a*b/L to 3 s.f.  [page 12.8 kN.m, independent 12.8000 kN.m]
+PASS  desktop magnitude 32 kN: max deflection matches independent calculation to 3 s.f.  [P=32 kN, a=3.20 m, i200: page 6.38 mm, numeric 6.37689 mm, closed form 6.37689 mm]
+PASS  desktop magnitude 32 kN: max moment matches P*a*b/L to 3 s.f.  [page 20.5 kN.m, independent 20.4800 kN.m]
+PASS  desktop slider set load to 32 kN
+PASS  desktop arrow keys move the load (4 x 0.05 m + Shift 0.25 m left)  [3.20 m -> 2.75 m]
+PASS  desktop after keyboard move: max deflection matches independent calculation to 3 s.f.  [P=32 kN, a=2.75 m, i200: page 9.08 mm, numeric 9.07988 mm, closed form 9.07988 mm]
+PASS  desktop after keyboard move: max moment matches P*a*b/L to 3 s.f.  [page 27.5 kN.m, independent 27.5000 kN.m]
+PASS  desktop section box150: max deflection matches independent calculation to 3 s.f.  [P=32 kN, a=2.75 m, box150: page 14.0 mm, numeric 14.00602 mm, closed form 14.00602 mm]
+PASS  desktop section box150: max moment matches P*a*b/L to 3 s.f.  [page 27.5 kN.m, independent 27.5000 kN.m]
+PASS  desktop section glulam: max deflection matches independent calculation to 3 s.f.  [P=32 kN, a=2.75 m, glulam: page 6.25 mm, numeric 6.24655 mm, closed form 6.24655 mm]
+PASS  desktop section glulam: max moment matches P*a*b/L to 3 s.f.  [page 27.5 kN.m, independent 27.5000 kN.m]
+PASS  desktop stiffness order stated on the page holds (glulam < I-section < box deflection)  [I-section 9.08 mm, box 14 mm, glulam 6.25 mm]
+PASS  desktop worst case 40 kN at mid-span on box: max deflection matches independent calculation to 3 s.f.  [P=40 kN, a=2.00 m, box150: page 21.2 mm, numeric 21.22651 mm, closed form 21.22651 mm]
+PASS  desktop worst case 40 kN at mid-span on box: max moment matches P*a*b/L to 3 s.f.  [page 40.0 kN.m, independent 40.0000 kN.m]
+PASS  desktop demo drawing stays inside its frame at the worst case, labels do not overlap
+PASS  desktop no overlapping labels at any of 71 load positions  [swept 0.25 m to 3.75 m]
+PASS  desktop reset restores defaults
+PASS  desktop empty submit shows 4 inline messages, no confirmation, focus on first invalid field  [Enter your name so we know who to expect. / Enter your email address. / Choose the session you most want to see. / Enter a whole number from 1 to 6.]
+PASS  desktop bad email and 9 visitors are rejected with 2 messages  [Enter an email address in the form name@example.org. / Enter a whole number from 1 to 6.]
+PASS  desktop no horizontal overflow with error messages shown  [scrollWidth 1440 <= 1440]
+PASS  desktop messages clear as fields are corrected
+PASS  desktop valid submit shows the confirmation panel  [You are on the list. We have saved 3 places for you. See you on 14 March. NAME Visitor A EMAIL visitor.a@example.org SESSION 15:00 Beam test to failur]
+PASS  desktop form submit made no network request  [requests before 4, after 4]
+PASS  desktop no horizontal overflow with confirmation shown  [scrollWidth 1440 <= 1440]
+PASS  desktop no console errors or warnings  [0 messages]
+PASS  desktop no failed requests  [0 of 4 requests failed]
+      screenshot preview/desktop.png  (single capture, 1440x5439 px)
+      screenshot preview/demo.png  (P=28 kN at a=2.90 m, max deflection 7.25 mm, max moment 22.3 kN.m)
+
+=== Viewport tablet 768x1024 (device scale 2) ===
+      requests on load: 4 -> /, /styles.css, /app.js, /favicon.svg
+PASS  tablet external requests = 0  [all 4 requests same-origin]
+PASS  tablet no horizontal overflow on load  [scrollWidth 768 <= clientWidth 768]
+PASS  tablet schedule filter chips  [live 3, talks 3, hands-on 4, all 10]
+PASS  tablet default state: max deflection matches independent calculation to 3 s.f.  [P=20 kN, a=1.40 m, i200: page 6.10 mm, numeric 6.09524 mm, closed form 6.09524 mm]
+PASS  tablet default state: max moment matches P*a*b/L to 3 s.f.  [page 18.2 kN.m, independent 18.2000 kN.m]
+PASS  tablet demo starts at P=20 kN, a=1.40 m, I-section
+PASS  tablet drag moved load to 1.00 m  [reported a=1.00 m]
+PASS  tablet load at 1.00 m: max deflection matches independent calculation to 3 s.f.  [P=20 kN, a=1.00 m, i200: page 4.81 mm, numeric 4.80783 mm, closed form 4.80783 mm]
+PASS  tablet load at 1.00 m: max moment matches P*a*b/L to 3 s.f.  [page 15.0 kN.m, independent 15.0000 kN.m]
+PASS  tablet drag moved load to 2.00 m  [reported a=2.00 m]
+PASS  tablet load at 2.00 m: max deflection matches independent calculation to 3 s.f.  [P=20 kN, a=2.00 m, i200: page 6.88 mm, numeric 6.88041 mm, closed form 6.88041 mm]
+PASS  tablet load at 2.00 m: max moment matches P*a*b/L to 3 s.f.  [page 20.0 kN.m, independent 20.0000 kN.m]
+PASS  tablet drag moved load to 3.20 m  [reported a=3.20 m]
+PASS  tablet load at 3.20 m: max deflection matches independent calculation to 3 s.f.  [P=20 kN, a=3.20 m, i200: page 3.99 mm, numeric 3.98556 mm, closed form 3.98556 mm]
+PASS  tablet load at 3.20 m: max moment matches P*a*b/L to 3 s.f.  [page 12.8 kN.m, independent 12.8000 kN.m]
+PASS  tablet magnitude 32 kN: max deflection matches independent calculation to 3 s.f.  [P=32 kN, a=3.20 m, i200: page 6.38 mm, numeric 6.37689 mm, closed form 6.37689 mm]
+PASS  tablet magnitude 32 kN: max moment matches P*a*b/L to 3 s.f.  [page 20.5 kN.m, independent 20.4800 kN.m]
+PASS  tablet slider set load to 32 kN
+PASS  tablet arrow keys move the load (4 x 0.05 m + Shift 0.25 m left)  [3.20 m -> 2.75 m]
+PASS  tablet after keyboard move: max deflection matches independent calculation to 3 s.f.  [P=32 kN, a=2.75 m, i200: page 9.08 mm, numeric 9.07988 mm, closed form 9.07988 mm]
+PASS  tablet after keyboard move: max moment matches P*a*b/L to 3 s.f.  [page 27.5 kN.m, independent 27.5000 kN.m]
+PASS  tablet section box150: max deflection matches independent calculation to 3 s.f.  [P=32 kN, a=2.75 m, box150: page 14.0 mm, numeric 14.00602 mm, closed form 14.00602 mm]
+PASS  tablet section box150: max moment matches P*a*b/L to 3 s.f.  [page 27.5 kN.m, independent 27.5000 kN.m]
+PASS  tablet section glulam: max deflection matches independent calculation to 3 s.f.  [P=32 kN, a=2.75 m, glulam: page 6.25 mm, numeric 6.24655 mm, closed form 6.24655 mm]
+PASS  tablet section glulam: max moment matches P*a*b/L to 3 s.f.  [page 27.5 kN.m, independent 27.5000 kN.m]
+PASS  tablet stiffness order stated on the page holds (glulam < I-section < box deflection)  [I-section 9.08 mm, box 14 mm, glulam 6.25 mm]
+PASS  tablet worst case 40 kN at mid-span on box: max deflection matches independent calculation to 3 s.f.  [P=40 kN, a=2.00 m, box150: page 21.2 mm, numeric 21.22651 mm, closed form 21.22651 mm]
+PASS  tablet worst case 40 kN at mid-span on box: max moment matches P*a*b/L to 3 s.f.  [page 40.0 kN.m, independent 40.0000 kN.m]
+PASS  tablet demo drawing stays inside its frame at the worst case, labels do not overlap
+PASS  tablet no overlapping labels at any of 71 load positions  [swept 0.25 m to 3.75 m]
+PASS  tablet reset restores defaults
+PASS  tablet empty submit shows 4 inline messages, no confirmation, focus on first invalid field  [Enter your name so we know who to expect. / Enter your email address. / Choose the session you most want to see. / Enter a whole number from 1 to 6.]
+PASS  tablet bad email and 9 visitors are rejected with 2 messages  [Enter an email address in the form name@example.org. / Enter a whole number from 1 to 6.]
+PASS  tablet no horizontal overflow with error messages shown  [scrollWidth 768 <= 768]
+PASS  tablet messages clear as fields are corrected
+PASS  tablet valid submit shows the confirmation panel  [You are on the list. We have saved 3 places for you. See you on 14 March. NAME Visitor A EMAIL visitor.a@example.org SESSION 15:00 Beam test to failur]
+PASS  tablet form submit made no network request  [requests before 4, after 4]
+PASS  tablet no horizontal overflow with confirmation shown  [scrollWidth 768 <= 768]
+PASS  tablet menu button opens and Escape closes the navigation  [links visible: open 4, closed 0]
+PASS  tablet no console errors or warnings  [0 messages]
+PASS  tablet no failed requests  [0 of 4 requests failed]
+      screenshot preview/tablet.png  (single capture, 1536x14336 px)
+
+=== Viewport mobile 390x844 (device scale 2) ===
+      requests on load: 4 -> /, /styles.css, /app.js, /favicon.svg
+PASS  mobile external requests = 0  [all 4 requests same-origin]
+PASS  mobile no horizontal overflow on load  [scrollWidth 390 <= clientWidth 390]
+PASS  mobile schedule filter chips  [live 3, talks 3, hands-on 4, all 10]
+PASS  mobile default state: max deflection matches independent calculation to 3 s.f.  [P=20 kN, a=1.40 m, i200: page 6.10 mm, numeric 6.09524 mm, closed form 6.09524 mm]
+PASS  mobile default state: max moment matches P*a*b/L to 3 s.f.  [page 18.2 kN.m, independent 18.2000 kN.m]
+PASS  mobile demo starts at P=20 kN, a=1.40 m, I-section
+PASS  mobile drag moved load to 1.00 m  [reported a=1.00 m]
+PASS  mobile load at 1.00 m: max deflection matches independent calculation to 3 s.f.  [P=20 kN, a=1.00 m, i200: page 4.81 mm, numeric 4.80783 mm, closed form 4.80783 mm]
+PASS  mobile load at 1.00 m: max moment matches P*a*b/L to 3 s.f.  [page 15.0 kN.m, independent 15.0000 kN.m]
+PASS  mobile drag moved load to 2.00 m  [reported a=2.00 m]
+PASS  mobile load at 2.00 m: max deflection matches independent calculation to 3 s.f.  [P=20 kN, a=2.00 m, i200: page 6.88 mm, numeric 6.88041 mm, closed form 6.88041 mm]
+PASS  mobile load at 2.00 m: max moment matches P*a*b/L to 3 s.f.  [page 20.0 kN.m, independent 20.0000 kN.m]
+PASS  mobile drag moved load to 3.20 m  [reported a=3.20 m]
+PASS  mobile load at 3.20 m: max deflection matches independent calculation to 3 s.f.  [P=20 kN, a=3.20 m, i200: page 3.99 mm, numeric 3.98556 mm, closed form 3.98556 mm]
+PASS  mobile load at 3.20 m: max moment matches P*a*b/L to 3 s.f.  [page 12.8 kN.m, independent 12.8000 kN.m]
+PASS  mobile magnitude 32 kN: max deflection matches independent calculation to 3 s.f.  [P=32 kN, a=3.20 m, i200: page 6.38 mm, numeric 6.37689 mm, closed form 6.37689 mm]
+PASS  mobile magnitude 32 kN: max moment matches P*a*b/L to 3 s.f.  [page 20.5 kN.m, independent 20.4800 kN.m]
+PASS  mobile slider set load to 32 kN
+PASS  mobile arrow keys move the load (4 x 0.05 m + Shift 0.25 m left)  [3.20 m -> 2.75 m]
+PASS  mobile after keyboard move: max deflection matches independent calculation to 3 s.f.  [P=32 kN, a=2.75 m, i200: page 9.08 mm, numeric 9.07988 mm, closed form 9.07988 mm]
+PASS  mobile after keyboard move: max moment matches P*a*b/L to 3 s.f.  [page 27.5 kN.m, independent 27.5000 kN.m]
+PASS  mobile section box150: max deflection matches independent calculation to 3 s.f.  [P=32 kN, a=2.75 m, box150: page 14.0 mm, numeric 14.00602 mm, closed form 14.00602 mm]
+PASS  mobile section box150: max moment matches P*a*b/L to 3 s.f.  [page 27.5 kN.m, independent 27.5000 kN.m]
+PASS  mobile section glulam: max deflection matches independent calculation to 3 s.f.  [P=32 kN, a=2.75 m, glulam: page 6.25 mm, numeric 6.24655 mm, closed form 6.24655 mm]
+PASS  mobile section glulam: max moment matches P*a*b/L to 3 s.f.  [page 27.5 kN.m, independent 27.5000 kN.m]
+PASS  mobile stiffness order stated on the page holds (glulam < I-section < box deflection)  [I-section 9.08 mm, box 14 mm, glulam 6.25 mm]
+PASS  mobile worst case 40 kN at mid-span on box: max deflection matches independent calculation to 3 s.f.  [P=40 kN, a=2.00 m, box150: page 21.2 mm, numeric 21.22651 mm, closed form 21.22651 mm]
+PASS  mobile worst case 40 kN at mid-span on box: max moment matches P*a*b/L to 3 s.f.  [page 40.0 kN.m, independent 40.0000 kN.m]
+PASS  mobile demo drawing stays inside its frame at the worst case, labels do not overlap
+PASS  mobile no overlapping labels at any of 71 load positions  [swept 0.25 m to 3.75 m]
+PASS  mobile reset restores defaults
+PASS  mobile empty submit shows 4 inline messages, no confirmation, focus on first invalid field  [Enter your name so we know who to expect. / Enter your email address. / Choose the session you most want to see. / Enter a whole number from 1 to 6.]
+PASS  mobile bad email and 9 visitors are rejected with 2 messages  [Enter an email address in the form name@example.org. / Enter a whole number from 1 to 6.]
+PASS  mobile no horizontal overflow with error messages shown  [scrollWidth 390 <= 390]
+PASS  mobile messages clear as fields are corrected
+PASS  mobile valid submit shows the confirmation panel  [You are on the list. We have saved 3 places for you. See you on 14 March. NAME Visitor A EMAIL visitor.a@example.org SESSION 15:00 Beam test to failur]
+PASS  mobile form submit made no network request  [requests before 4, after 4]
+PASS  mobile no horizontal overflow with confirmation shown  [scrollWidth 390 <= 390]
+PASS  mobile menu button opens and Escape closes the navigation  [links visible: open 4, closed 0]
+PASS  mobile no console errors or warnings  [0 messages]
+PASS  mobile no failed requests  [0 of 4 requests failed]
+      screenshot preview/mobile-2x.png  (3 segments joined, 780x17778 px)
+      screenshot preview/mobile.png  (single capture, 390x8889 px)
+      screenshot preview/demo-mobile.png
+
+=== Responsive range and themes ===
+PASS  360 px light: no horizontal overflow, no console errors  [scrollWidth 360 <= 360]
+PASS  360 px dark: no horizontal overflow, no console errors  [scrollWidth 360 <= 360]
+PASS  1600 px light: no horizontal overflow, no console errors  [scrollWidth 1600 <= 1600]
+PASS  1600 px dark: no horizontal overflow, no console errors  [scrollWidth 1600 <= 1600]
+PASS  phone emulation (Pixel 7, 412x839, touch): no horizontal overflow, no console errors  [scrollWidth 412 <= 412]
+PASS  touch drag moves the load to 3.00 m and 0.80 m, the page does not scroll under the finger, readout still correct  [target 3.00 m -> a=3.00 m, scroll change 0 px, max deflection 4.81 mm (independent 4.81); target 0.80 m -> a=0.80 m, scroll change 0 px, max deflection 3.99 mm (independent 3.99)]
+PASS  tap on the drawing moves the load to the tapped position  [a=2.00 m]
+PASS  vertical swipe over the drawing scrolls the page and leaves the load where it was  [scrolled 281 px, load still at 2.00 m]
+PASS  touch targets: every visible button, chip, field and section card is at least 36 px in both directions
+PASS  width sweep 360 to 1600 px (23 widths): no horizontal overflow, nothing spills out of its card or cell  [360, 375, 390, 414, 480, 540, 600, 640, 700, 768, 820, 860, 900, 960, 1024, 1081, 1120, 1200, 1280, 1366, 1440, 1536, 1600]
+      light  15.05:1  body text on page  (#14213d on #f7f8fc)
+      light  14.14:1  body text on tinted band  (#14213d on #eef1f9)
+      light  15.97:1  body text on card  (#14213d on #ffffff)
+      light   6.38:1  muted text on page  (#4d5b7c on #f7f8fc)
+      light   5.99:1  muted text on tinted band  (#4d5b7c on #eef1f9)
+      light   6.77:1  muted text on card  (#4d5b7c on #ffffff)
+      light   5.74:1  link text on page  (#3650e6 on #f7f8fc)
+      light   5.39:1  link text on tinted band  (#3650e6 on #eef1f9)
+      light   5.45:1  white label on primary button  (#ffffff on #3f59ec)
+      light   6.26:1  load value on card  (#9a4a06 on #ffffff)
+      light   6.57:1  error message on card  (#b42318 on #ffffff)
+      light  14.15:1  demo text on stage  (#eef1fa on #14213d)
+      light   7.89:1  demo captions on stage  (#aab6d6 on #14213d)
+      light   8.36:1  demo result labels on stage  (#a9b8ff on #14213d)
+      light   7.44:1  amber load label on stage  (#f59e0b on #14213d)
+      light   7.44:1  ink on amber badge  (#14213d on #f59e0b)
+      light  10.15:1  footer text  (#c5cee6 on #14213d)
+      light   4.08:1  focus ring against page (non-text)  (#4d6bfe on #f7f8fc)
+      light   3.83:1  focus ring against tinted band (non-text)  (#4d6bfe on #eef1f9)
+      light   4.33:1  focus ring against card (non-text)  (#4d6bfe on #ffffff)
+      light   3.42:1  control border against page (non-text)  (#7a86a6 on #f7f8fc)
+      light   3.21:1  control border against tinted band (non-text)  (#7a86a6 on #eef1f9)
+      light   3.63:1  control border against card (non-text)  (#7a86a6 on #ffffff)
+PASS  light theme: all 17 text colour pairs meet WCAG AA 4.5:1  [lowest text pair 5.39:1]
+PASS  light theme: control borders and focus rings meet WCAG AA non-text 3:1  [lowest pair 3.21:1]
+      dark  16.51:1  body text on page  (#eef1fa on #0b1224)
+      dark  15.69:1  body text on tinted band  (#eef1fa on #0f1730)
+      dark  14.57:1  body text on card  (#eef1fa on #141e3a)
+      dark   8.70:1  muted text on page  (#a6b1ce on #0b1224)
+      dark   8.27:1  muted text on tinted band  (#a6b1ce on #0f1730)
+      dark   7.68:1  muted text on card  (#a6b1ce on #141e3a)
+      dark   9.28:1  link text on page  (#a3b3ff on #0b1224)
+      dark   8.81:1  link text on tinted band  (#a3b3ff on #0f1730)
+      dark   5.45:1  white label on primary button  (#ffffff on #3f59ec)
+      dark   9.85:1  load value on card  (#fbbf24 on #141e3a)
+      dark   7.70:1  error message on card  (#ff9486 on #141e3a)
+      dark  15.27:1  demo text on stage  (#eef1fa on #101a33)
+      dark   8.52:1  demo captions on stage  (#aab6d6 on #101a33)
+      dark   9.02:1  demo result labels on stage  (#a9b8ff on #101a33)
+      dark   8.03:1  amber load label on stage  (#f59e0b on #101a33)
+      dark   7.44:1  ink on amber badge  (#14213d on #f59e0b)
+      dark  12.40:1  footer text  (#c5cee6 on #070c1a)
+      dark   9.28:1  focus ring against page (non-text)  (#a3b3ff on #0b1224)
+      dark   8.81:1  focus ring against tinted band (non-text)  (#a3b3ff on #0f1730)
+      dark   8.19:1  focus ring against card (non-text)  (#a3b3ff on #141e3a)
+      dark   4.20:1  control border against page (non-text)  (#6877a0 on #0b1224)
+      dark   3.99:1  control border against tinted band (non-text)  (#6877a0 on #0f1730)
+      dark   3.71:1  control border against card (non-text)  (#6877a0 on #141e3a)
+PASS  dark theme: all 17 text colour pairs meet WCAG AA 4.5:1  [lowest text pair 5.45:1]
+PASS  dark theme: control borders and focus rings meet WCAG AA non-text 3:1  [lowest pair 3.71:1]
+      screenshot preview/desktop-dark.png
+PASS  light theme: Tab reaches all 33 controls and every one shows a visible focus indicator  [33 focus stops, 0 without indicator]
+PASS  dark theme: Tab reaches all 33 controls and every one shows a visible focus indicator  [33 focus stops, 0 without indicator]
+
+=== Motion ===
+PASS  default motion: hero illustration animates  [8 distinct load readout values in 1.8 s]
+PASS  prefers-reduced-motion: hero illustration is still and no CSS animation runs  [load readout values seen: 90 kN; running animations 0]
+
+=== Opened from disk ===
+PASS  file:// open works with no errors and no network requests  [4 file requests, 0 network requests, default max deflection 6.10 mm]
+
+=== Summary ===
+checks passed: 143, failed: 0
+RESULT: PASS

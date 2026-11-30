@@ -108,6 +108,7 @@ html[lang^='zh'] .hero-svc-lead .lead [data-i18n] {
   body[data-i18n-page^='account-'] .sidebar h3 { margin-top: 8px; }
   body[data-i18n-page^='account-'] .main { width: 100%; max-width: none; min-width: 0; padding: 24px 20px; }
   body[data-i18n-page^='account-'] .card,
+  body.auth-page .auth-main--credentials .card,
   body[data-i18n-page^='account-'] .plan-card { padding: 20px; }
   body[data-i18n-page^='account-'] .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body[data-i18n-page^='account-'] .info-grid,
@@ -124,6 +125,17 @@ html[lang^='zh'] .hero-svc-lead .lead [data-i18n] {
    and zh-TW. Body copy still wraps to its own length, which is content, not
    chrome; only interactive controls are frozen. */
 
+@media (min-width: 761px) and (max-width: 1100px) {
+  :is(.home-page, .legal-page, .access-page) .site-header .nav-shell,
+  :is(.home-page, .legal-page, .access-page) .site-header .desktop-nav,
+  :is(.home-page, .legal-page, .access-page) .site-header .nav-primary {
+    gap: clamp(8px, 1.35vw, 16px);
+  }
+  :is(.home-page, .legal-page, .access-page) .nav-primary a {
+    font-size: clamp(14px, 1.6vw, 18px);
+  }
+}
+
 @media (min-width: 761px) {
   .desktop-nav .nav-primary > a {
     display: inline-flex;
@@ -134,12 +146,18 @@ html[lang^='zh'] .hero-svc-lead .lead [data-i18n] {
   /* Widths are the measured English labels (the longest of the three
      languages) so English renders exactly as before and Chinese centres
      inside the same box. */
-  body:not(.auth-page) .desktop-nav .nav-primary > a:nth-child(1) { width: 56px; }
-  body:not(.auth-page) .desktop-nav .nav-primary > a:nth-child(2) { width: 84px; }
-  body:not(.auth-page) .desktop-nav .nav-primary > a:nth-child(3) { width: 92px; }
-  body:not(.auth-page) .desktop-nav .nav-primary > a:nth-child(4) { width: 100px; }
-  body:not(.auth-page) .desktop-nav .nav-primary > a:nth-child(5) { width: 58px; }
+  body:not(.auth-page):not(.home-page, .legal-page, .access-page) .desktop-nav .nav-primary > a:nth-child(1) { width: 56px; }
+  body:not(.auth-page):not(.home-page, .legal-page, .access-page) .desktop-nav .nav-primary > a:nth-child(2) { width: 84px; }
+  body:not(.auth-page):not(.home-page, .legal-page, .access-page) .desktop-nav .nav-primary > a:nth-child(3) { width: 92px; }
+  body:not(.auth-page):not(.home-page, .legal-page, .access-page) .desktop-nav .nav-primary > a:nth-child(4) { width: 100px; }
+  body:not(.auth-page):not(.home-page, .legal-page, .access-page) .desktop-nav .nav-primary > a:nth-child(5) { width: 58px; }
 
+  :is(.home-page, .legal-page, .access-page) .nav-primary {
+    gap: clamp(12px, 1.9vw, 28px);
+  }
+  :is(.home-page, .legal-page, .access-page) .nav-primary > a {
+    flex: none;
+  }
   .desktop-nav .nav-secondary [data-signin]:not(.is-authenticated) { min-width: 82px; }
 
   .sida-section .download-actions .button,
@@ -148,9 +166,38 @@ html[lang^='zh'] .hero-svc-lead .lead [data-i18n] {
   .access-button { min-width: 242px; }
 }
 
+@media (min-width: 761px) and (max-width: 880px) {
+  :is(.home-page, .legal-page) .site-header .nav-shell { width: calc(100% - 32px); gap: 6px; }
+  :is(.home-page, .legal-page) .site-header .desktop-nav,
+  :is(.home-page, .legal-page) .desktop-nav .nav-secondary,
+  :is(.home-page, .legal-page) .site-header .nav-primary { gap: 6px; }
+  :is(.home-page, .legal-page) .nav-primary a { font-size: 13px; }
+  :is(.home-page, .legal-page) .brand img { width: 64px; height: 40px; }
+  :is(.home-page, .legal-page) .brand > span { font-size: 24px; }
+  :is(.home-page, .legal-page) .desktop-nav .nav-secondary .language-switcher button {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    font-size: 16px;
+  }
+}
+
 /* Two lines of hero copy are reserved: English needs them, Chinese does not,
    and without the reservation the CTAs below jump when the language changes. */
 .hero-description { min-height: calc(1.55em * 2); }
+
+.home-copy-grid {
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  vertical-align: top;
+}
+.home-copy-grid > span { grid-area: 1 / 1; }
+.home-copy-grid > [data-layout-text] { visibility: hidden; pointer-events: none; user-select: none; }
+.home-copy-grid > [data-layout-text]::before { content: attr(data-layout-text); }
 
 /* The step number used to stretch to the tallest row, so its box changed with
    the length of the step copy next to it. */
