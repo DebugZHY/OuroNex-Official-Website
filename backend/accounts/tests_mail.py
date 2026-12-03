@@ -107,7 +107,10 @@ class MicrosoftOAuthMailTests(SimpleTestCase):
     def test_authentication_is_after_starttls_and_preserves_alias_sender(self):
         self.assertEqual(self.deliver(), 1)
         self.assertEqual(self.connect.call_args.args, ('smtp.office365.com', 587))
-        self.assertEqual([call[0] for call in self.smtp.method_calls], ['starttls', 'auth', 'sendmail', 'quit'])
+        self.assertEqual(
+            [call[0] for call in self.smtp.method_calls],
+            ['starttls', 'ehlo_or_helo_if_needed', 'auth', 'sendmail', 'quit'],
+        )
         auth_method, challenge_handler = self.smtp.auth.call_args.args
         self.assertEqual(auth_method, 'XOAUTH2')
         self.assertEqual(challenge_handler(), 'user=mailbox@example.invalid\x01auth=Bearer test-token\x01\x01')

@@ -71,6 +71,8 @@ class MicrosoftOAuthEmailBackend(EmailBackend):
             if super().open() is not True:
                 self.close()
                 return None
+            # STARTTLS clears the SMTP greeting; complete EHLO before authenticating.
+            self.connection.ehlo_or_helo_if_needed()
             payload = f'user={self.mailbox}\x01auth=Bearer {token}\x01\x01'
             self.connection.auth('XOAUTH2', lambda challenge=None: payload if challenge is None else '')
         except OSError:
