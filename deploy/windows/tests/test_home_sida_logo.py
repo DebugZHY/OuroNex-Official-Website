@@ -1,22 +1,4 @@
-"""SIDA feature tab shell: two columns, no centre brand lockup.
-
-The centred ``.sida-brand-lockup`` / ``img.sida-brand-mark`` middle column was
-removed with the homepage redesign. This module now pins what replaced it:
-
-* ``.feature-tabs`` holds exactly two direct children - ``.feature-tab-list``
-  then ``.feature-panels`` - and no brand lockup node is referenced there;
-* the shared ``assets/illustrations/sida-logo.png`` is *not* retired: it ships
-  as the hero title mark and the business-flow closing card, never here;
-* the four tabs keep their order (Information Management, Complex Workflow,
-  Professional Tools, Multidisciplinary Experts), ids and ARIA wiring;
-* the desktop grid gives the tab list a fixed 396px rail and the card area
-  every remaining pixel, with no shared height driving the columns;
-* the removed overlay positioning and the retired 1000px hide rule are gone;
-* the shipped Michroma wordmark font/OFL licence and the retired FoundationOne
-  font stay verified against the manifest.
-
-Self-contained stdlib checks (regex + text slicing); no browser, no server.
-"""
+"""Feature tab wiring, SIDA brand assets and fonts."""
 
 from __future__ import annotations
 
@@ -25,6 +7,8 @@ import json
 import re
 import unittest
 from pathlib import Path
+
+from test_home_styles import find_rules
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 INDEX_HTML = REPO_ROOT / "index.html"
@@ -38,12 +22,6 @@ MANIFEST = REPO_ROOT / "package-manifest.json"
 
 COMMENT_RE = re.compile(r"/\*.*?\*/", re.S)
 RULE_RE = re.compile(r"([^{}]+)\{([^{}]*)\}")
-
-# Desktop: the list is only as wide as its widest label, the cards take the rest.
-DESKTOP_COLUMNS = "max-content minmax(0,1fr)"
-# Tablet widths keep the same content-sized directory and expanded card area.
-TABLET_COLUMNS = "max-content minmax(0,1fr)"
-SHARED_HEIGHT = "clamp(448px,52.8vh,608px)"
 
 TABS = (
     ("tab-engineering", "feature-engineering", "home.feature-engineering-title", "Information Management"),
@@ -207,51 +185,13 @@ class FeatureTabShellTests(unittest.TestCase):
 
     # -- desktop grid -----------------------------------------------------
 
-    def test_desktop_grid_uses_the_quarter_three_quarter_split(self):
-        tabs = declarations(self.base, ".feature-tabs")
-        self.assertEqual(normalise(tabs.get("grid-template-columns", "")), normalise(DESKTOP_COLUMNS))
-        self.assertEqual(tabs.get("align-items"), "center")
-        self.assertEqual(normalise(tabs.get("gap", "")), "0")
-        self.assertNotIn("--feature-height", self.base,
-                         "the shared height ramp is retired")
-
-    def test_left_column_is_a_fixed_rail_and_the_cards_reclaim_the_rest(self):
-        tabs = declarations(self.base, ".feature-tabs")
-        tracks = normalise(tabs.get("grid-template-columns", ""))
-        self.assertTrue(tracks.startswith("max-content"),
-                        "the tab list is only as wide as its labels")
-        self.assertEqual(tracks.count("minmax("), 1,
-                         "only the card column grows with the viewport")
-
-    def test_no_third_track_or_overlay_positioning_survives(self):
-        tabs = declarations(self.base, ".feature-tabs")
-        self.assertEqual(
-            tabs.get("grid-template-columns", "").count("minmax("), 1,
-            "one fixed rail plus one growing column",
-        )
-        self.assertNotIn(normalise("top:clamp(18px,2vw,28px)"), normalise(self.css))
-
-    # -- responsive -------------------------------------------------------
-
-    def test_tablet_block_stays_two_columns_without_a_logo_rule(self):
-        tablet = next((body for prelude, body in self.medias if "max-width:1200px" in prelude), None)
-        self.assertIsNotNone(tablet, "missing the @media(max-width:1200px) block")
-        tabs = declarations(tablet, ".feature-tabs")
-        self.assertEqual(normalise(tabs.get("grid-template-columns", "")), normalise(TABLET_COLUMNS))
-        self.assertIn(normalise(tabs.get("gap", "")), ("", "0"),
-                      "the rail keeps its zero gutter at tablet widths")
-        self.assertNotIn("sida-brand", tablet)
-
-    def test_mobile_stacks_to_one_column_and_no_thousand_pixel_logo_rule_exists(self):
-        mobile = next((body for prelude, body in self.medias if "max-width:760px" in prelude), None)
-        self.assertIsNotNone(mobile)
-        self.assertEqual(
-            normalise(declarations(mobile, ".feature-tabs").get("grid-template-columns", "")), "1fr"
-        )
-        for prelude, body in self.medias:
-            self.assertNotIn("sida-brand", body, f"removed logo rule in {prelude}")
-        self.assertNotIn(normalise("@media(max-width:1000px){.sida-brand-mark{display:none}}"),
-                         normalise(self.css))
+    def test_feature_directory_keeps_brand_assets_outside_the_tabs(self):
+        self.assertNotIn("sida-3d-host", self.tabs_inner)
+        layout = find_rules("sida-panels.css", ".sida-section > .feature-layout")[0]
+        self.assertIn("1140px", layout["width"])
+        row = re.search(r'<div class="sida-3d-host">(.*?)</div>', self.index, re.S)
+        self.assertIsNotNone(row)
+        self.assertIn('data-home-src="workflow-stages/features/SIDA-logo-flow.html"', row.group(1))
 
     # -- retained asset integrity ----------------------------------------
 

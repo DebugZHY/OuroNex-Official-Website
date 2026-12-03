@@ -169,7 +169,7 @@ class RegistrationEmailTests(TestCase):
         user = User.objects.get(email=self.email)
         self.assertEqual(self.client.session['_auth_user_id'], str(user.pk))
         self.assertTrue(user.check_password(self.fields['password']))
-        self.assertTrue(Profile.objects.filter(user=user).exists())
+        self.assertTrue(Profile.objects.get(user=user).email_verified)
         self.assertTrue(Subscription.objects.filter(user=user, plan__name='free').exists())
         self.assertEqual(RegistrationEmailCode.objects.get(email=self.email).digest, '')
 

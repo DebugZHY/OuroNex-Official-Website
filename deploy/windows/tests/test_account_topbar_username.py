@@ -218,7 +218,7 @@ class PreviousWorkStillHoldsTests(unittest.TestCase):
                 self.assertIn("{% include 'accounts/_topbar.html' %}", markup)
         sidebar = read(TEMPLATES / "_sidebar.html")
         self.assertNotIn("logout", sidebar.lower())
-        self.assertIn('href="/index.html#price"', sidebar)
+        self.assertIn('href="/index.html#application"', sidebar)
 
 
 if __name__ == "__main__":

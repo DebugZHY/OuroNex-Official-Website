@@ -1,295 +1,140 @@
-"""Home pricing card and comparison-table content regression tests.
+"""The homepage presents three licence choices, with accessible price controls."""
 
-Scope: the current Price layout — five cards (Pay as you go, Lite, Standard,
-Professional, Enterprise), no billing period lines, and the retuned comparison table with
-uppercase row labels, four added capability rows, one Enterprise-only custom
-models row, one priority-support row and a trailing custom integration row.
-Removed rows stay removed. Copy is pinned verbatim in the index and in all three
-dictionary languages.
-
-Everything is source inspection of the real index and dictionaries: no browser,
-no server, no network.
-"""
-
-from __future__ import annotations
-
-import html
 import json
-import re
 import unittest
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
-INDEX_HTML = REPO_ROOT / "index.html"
-HOME_JSON = REPO_ROOT / "assets" / "i18n" / "home.json"
-HOME_JS = REPO_ROOT / "assets" / "i18n" / "home.js"
+from test_home_content import descendants, find_by_id, has_class, normalised_text, parse
+from test_home_section_motion import assert_node
 
-CARD_TEXTS = (
-    "Pay as you go Buy tokens directly HK$ 0.2 /1M token Top up",
-    "Lite Efficient trial HK$ 49 / month Subscribe Now",
-    "Standard Standard choice HK$ 119 / month Subscribe Now",
-    "Professional Premium mode HK$ 469 / month Subscribe Now",
-    "Enterprise Empowerment as you wish Custom Contact Sales",
-)
-
-PRICE_COLUMNS = ("Pay as you go", "Lite", "Standard", "Professional", "Enterprise")
-
-# Row label, then the plan cells in PRICE_COLUMNS order.
-TABLE_ROWS = (
-    ("MONTHLY TOKENS", ("10M (The 1st month only)", "300M", "850M", "4B", "Custom")),
-    ("STANDARD MODELS", ("\u2713", "\u2713", "\u2713", "\u2713", "\u2713")),
-    ("CUSTOM MODELS", ("\u2014", "\u2014", "\u2014", "\u2014", "\u2713")),
-    ("FREE DOCUMENTATION", ("\u2713", "\u2713", "\u2713", "\u2713", "\u2713")),
-    ("DATA MANAGEMENT", ("\u2713", "\u2713", "\u2713", "\u2713", "\u2713")),
-    ("BUILT-IN TOOLS", ("\u2713", "\u2713", "\u2713", "\u2713", "\u2713")),
-    ("COMPUTER USE", ("\u2713", "\u2713", "\u2713", "\u2713", "\u2713")),
-    ("PRIORITY SUPPORT", ("\u2014", "\u2713", "\u2713", "\u2713", "Dedicated")),
-    ("CUSTOM INTEGRATION", ("\u2014", "\u2014", "\u2014", "\u2014", "\u2713")),
-)
-
-ALL_CHECKS = ("\u2713", "\u2713", "\u2713", "\u2713", "\u2713")
-
-# The four capability rows that every plan now includes.
-CAPABILITY_ROWS = (
-    "FREE DOCUMENTATION",
-    "DATA MANAGEMENT",
-    "BUILT-IN TOOLS",
-    "COMPUTER USE",
-)
-
-DELETED_ROWS = (
-    "24/7 priority support",
-    "API access",
-    "Web search",
-    "Early access",
-    "Community support",
-    "SLA guarantee",
-    "On-premise option",
-)
-
-DELETED_KEYS = (
-    "home.table-community",
-    "home.table-sla",
-    "home.table-onprem",
-)
-
-# Row keys retired earlier that are no longer rendered (the unused dictionary
-# entries are out of this contract's scope).
-UNRENDERED_KEYS = (
-    "home.table-247",
-    "home.table-api",
-    "home.table-search",
-    "home.table-early",
-)
-
-# Rows whose labels were rewritten to the uppercase English table style.
-RELABELLED_ROWS = (
-    ("home.table-tokens", "MONTHLY TOKENS"),
-    ("home.table-basic-models", "STANDARD MODELS"),
-    ("home.table-video-models", "CUSTOM MODELS"),
-    ("home.table-priority", "PRIORITY SUPPORT"),
-    ("home.table-integration", "CUSTOM INTEGRATION"),
-)
-
-NEW_CAPABILITY_KEYS = (
-    ("home.table-free-documentation", "FREE DOCUMENTATION"),
-    ("home.table-data-management", "DATA MANAGEMENT"),
-    ("home.table-built-in-tools", "BUILT-IN TOOLS"),
-    ("home.table-computer-use", "COMPUTER USE"),
-)
-
-LANGUAGES = ("en", "zh-CN", "zh-TW")
-CJK = re.compile(r"[\u4e00-\u9fff]")
+ROOT = Path(__file__).resolve().parents[3]
 
 
-def visible_text(fragment: str) -> str:
-    text = re.sub(r"<[^>]+>", " ", fragment)
-    return " ".join(html.unescape(text).split())
-
-
-def source() -> str:
-    return INDEX_HTML.read_text(encoding="utf-8")
-
-
-def strip_block() -> str:
-    text = source()
-    match = re.search(
-        r'<div class="plan-strip">(.*?)</div>\s*'
-        r'<div aria-label="Plan feature comparison"',
-        text,
-        re.DOTALL,
-    )
-    if not match:
-        raise AssertionError("pricing card strip not found")
-    return match.group(1)
-
-
-def pricing_cards() -> list:
-    return re.findall(r"<article\b[^>]*>(.*?)</article>", strip_block(), re.DOTALL)
-
-
-def table_rows() -> list:
-    text = source()
-    match = re.search(r'<table class="plan-table">(.*?)</table>', text, re.DOTALL)
-    if not match:
-        raise AssertionError("comparison table not found")
-    rows = []
-    for row in re.findall(r"<tr>(.*?)</tr>", match.group(1), re.DOTALL):
-        cells = re.findall(r"<t[hd]\b[^>]*>(.*?)</t[hd]>", row, re.DOTALL)
-        rows.append(tuple(visible_text(cell) for cell in cells))
-    return rows
-
-
-class HomePricingCardTests(unittest.TestCase):
-    def test_free_card_is_gone_and_five_cards_remain_in_order(self):
-        cards = pricing_cards()
-        self.assertEqual(len(cards), 5, "the Free card must be removed; Pay as you go was added")
-        names = [
-            visible_text(re.search(r"<h2[^>]*>(.*?)</h2>", card, re.DOTALL).group(1))
-            for card in cards
-        ]
-        self.assertEqual(
-            names, ["Pay as you go", "Lite", "Standard", "Professional", "Enterprise"]
-        )
-
-    def test_card_text_is_exact(self):
-        self.assertEqual(
-            tuple(visible_text(card) for card in pricing_cards()), CARD_TEXTS
-        )
-
-    def test_billing_period_lines_are_removed(self):
-        strip = strip_block()
-        self.assertNotIn("plan-period", strip)
-        self.assertNotIn("Billed monthly", strip)
-        self.assertNotIn("Contact us for pricing", strip)
-        self.assertNotIn("data-i18n=\"home.per-month\"", strip)
-        self.assertNotIn("data-i18n=\"home.contact-pricing\"", strip)
-
-    def test_enterprise_description_is_exact(self):
-        enterprise = pricing_cards()[4]
-        description = re.search(
-            r'<p class="plan-description"[^>]*>(.*?)</p>', enterprise, re.DOTALL
-        )
-        self.assertIsNotNone(description, "Enterprise needs a description line")
-        self.assertEqual(visible_text(description.group(1)), "Empowerment as you wish")
-
-    def test_prices_buttons_and_description_carriers_are_preserved(self):
-        cards = pricing_cards()
-        for card, amount in zip(cards[1:4], ("49", "119", "469")):
-            self.assertIn('class="plan-currency"', card)
-            self.assertIn('class="plan-amount">' + amount + "<", card)
-            self.assertIn('class="plan-interval">/ month<', card)
-            self.assertIn(
-                '<button class="button plan-action" data-available-soon="" type="button">', card
-            )
-            self.assertNotIn('href', card)
-            self.assertIn('data-i18n="home.subscribe-now">Subscribe Now<', card)
-            self.assertIn('class="plan-description"', card)
-        enterprise = cards[4]
-        self.assertIn('class="plan-price plan-price--text"', enterprise)
-        self.assertIn('data-i18n="home.custom">Custom<', enterprise)
-        self.assertIn('class="button-outline plan-action"', enterprise)
-        self.assertIn("data-available-soon", enterprise)
-        self.assertIn('data-i18n="home.contact-sales">Contact Sales<', enterprise)
-        for card in cards:
-            self.assertNotIn("plan-tokens", card)
-            self.assertNotIn("plan-popular", card)
-
-
-class HomePricingTableTests(unittest.TestCase):
-    def test_header_keeps_all_five_plan_columns(self):
-        header = table_rows()[0]
-        self.assertEqual(header[0], "Feature", "the sr-only cell stays")
-        self.assertEqual(header[1:], PRICE_COLUMNS)
-
-    def test_rows_and_values_are_exact(self):
-        rows = table_rows()
-        self.assertEqual(
-            rows[1:],
-            [tuple([label]) + tuple(cells) for label, cells in TABLE_ROWS],
-        )
-
-    def test_deleted_rows_are_gone(self):
-        text = source()
-        table = re.search(r'<table class="plan-table">.*?</table>', text, re.DOTALL).group(0)
-        for label in DELETED_ROWS:
-            self.assertNotIn(label, table)
-        for key in DELETED_KEYS + UNRENDERED_KEYS:
-            self.assertFalse(key in table, f"retired table row still rendered: {key}")
-
-    def test_four_capability_rows_are_checked_for_every_plan(self):
-        rows = dict(TABLE_ROWS)
-        rendered = table_rows()
-        labels = [row[0] for row in rendered[1:]]
-        for label in CAPABILITY_ROWS:
-            with self.subTest(row=label):
-                self.assertIn(label, labels)
-                self.assertEqual(rows[label], ALL_CHECKS, f"{label} must be included everywhere")
-
-    def test_custom_integration_is_the_last_row(self):
-        rendered = table_rows()
-        self.assertEqual(rendered[-1][0], "CUSTOM INTEGRATION")
-        self.assertEqual(
-            rendered[-1][1:],
-            ("\u2014", "\u2014", "\u2014", "\u2014", "\u2713"),
-        )
-
-    def test_row_labels_use_the_uppercase_english_style(self):
-        labels = [row[0] for row in table_rows()[1:]]
-        self.assertEqual(labels, [label for label, _cells in TABLE_ROWS])
-        for label in labels:
-            with self.subTest(label=label):
-                self.assertEqual(label, label.upper(), "table row labels are uppercase")
-
-    def test_only_enterprise_offers_custom_models(self):
-        row = dict(TABLE_ROWS)["CUSTOM MODELS"]
-        self.assertEqual(row, (("\u2014", "\u2014", "\u2014", "\u2014", "\u2713")))
-
-
-class HomePricingDictionaryTests(unittest.TestCase):
+class HomePricingMarkupTests(unittest.TestCase):
     @classmethod
-    def setUpClass(cls) -> None:
-        cls.home_json = json.loads(HOME_JSON.read_text(encoding="utf-8"))
-        cls.home_js = json.loads(
-            HOME_JS.read_text(encoding="utf-8")
-            .split("Object.assign(window.OuroNexI18n || {}, ", 1)[1]
-            .rstrip()
-            .rstrip(";")
-            .rstrip(")")
-        )
+    def setUpClass(cls):
+        cls.page = parse((ROOT / 'index.html').read_text(encoding='utf-8'))
+        cls.pricing = find_by_id(cls.page, 'pricing')
+        cls.tiers = [node for node in descendants(cls.pricing) if has_class(node, 'pricing-tier')]
 
-    def test_relabelled_and_new_rows_carry_all_three_languages(self):
-        for key, english in RELABELLED_ROWS + NEW_CAPABILITY_KEYS:
-            for name, data in (("home.json", self.home_json), ("home.js", self.home_js)):
-                with self.subTest(dictionary=name, key=key):
-                    self.assertIn(key, data)
-                    entry = data[key]
-                    self.assertEqual(set(entry), set(LANGUAGES))
-                    self.assertEqual(entry["en"], english)
-                    for language in LANGUAGES:
-                        self.assertTrue(entry[language].strip())
-                    for language in ("zh-CN", "zh-TW"):
-                        self.assertNotEqual(entry[language], english)
-                        self.assertRegex(
-                            entry[language], CJK, f"{key}.{language} must be Chinese"
-                        )
+    def test_tiers_offer_one_personal_and_two_commercial_choices(self):
+        self.assertEqual([node['attrs']['data-tier'] for node in self.tiers], ['none', 'starter', 'team'])
+        for index, tier in enumerate(self.tiers):
+            with self.subTest(tier=tier['attrs']['data-tier']):
+                nodes = list(descendants(tier))
+                radio, = [node for node in nodes if node['tag'] == 'input']
+                label, = [node for node in nodes if node['tag'] == 'label']
+                price, = [node for node in nodes if 'data-price' in node['attrs']]
+                self.assertEqual(radio['attrs']['type'], 'radio')
+                self.assertEqual(radio['attrs']['name'], 'licence')
+                self.assertEqual(label['attrs']['for'], radio['attrs']['id'])
+                self.assertEqual(price['attrs']['data-price'], radio['attrs']['value'])
+                self.assertEqual('checked' in radio['attrs'], index == 0)
+                self.assertEqual(has_class(tier, 'is-selected'), index == 0)
+                self.assertTrue(normalised_text(label))
+                self.assertEqual(price['attrs'].get('data-pending'), None if index == 0 else 'true')
 
-    def test_removed_row_keys_are_gone_from_both_dictionaries(self):
-        for key in DELETED_KEYS:
+    def test_billing_and_currency_have_labelled_controls_and_defaults(self):
+        nodes = list(descendants(self.pricing))
+        periods = [node for node in nodes if 'data-period' in node['attrs']]
+        self.assertEqual([(p['attrs']['data-period'], p['attrs']['aria-pressed']) for p in periods],
+                         [('monthly', 'true'), ('yearly', 'false')])
+        currencies = [node['attrs'] for node in nodes if node['attrs'].get('name') == 'pricing-currency']
+        self.assertEqual([c['value'] for c in currencies], ['USD', 'HKD', 'CNY', 'EUR'])
+        self.assertEqual([c['value'] for c in currencies if 'checked' in c], ['USD'])
+        for group in (node for node in nodes if node['attrs'].get('role') in ('group', 'radiogroup')):
+            with self.subTest(label=group['attrs']['aria-labelledby']):
+                label = find_by_id(self.pricing, group['attrs']['aria-labelledby'])
+                self.assertTrue(normalised_text(label))
+
+    def test_pricing_content_and_status_are_localized(self):
+        dictionary = json.loads((ROOT / 'assets/i18n/home.json').read_text(encoding='utf-8'))
+        nodes = list(descendants(self.pricing))
+        keys = {value for node in nodes for key, value in node['attrs'].items() if key.startswith('data-i18n')}
+        keys.update(f'pricing.fx{state}' for state in ('Base', 'Loading', 'Ready', 'Error'))
+        for key in keys:
             with self.subTest(key=key):
-                self.assertFalse(key in self.home_json, f"{key} must be removed from home.json")
-                self.assertFalse(key in self.home_js, f"{key} must be removed from home.js")
-
-    def test_compiled_dictionary_matches_the_json_source(self):
-        self.assertEqual(self.home_js, self.home_json)
-
-    def test_table_labels_resolve_in_the_dictionary(self):
-        table = re.search(
-            r'<table class="plan-table">.*?</table>', source(), re.DOTALL
-        ).group(0)
-        for key in re.findall(r'data-i18n="(home\.table-[^"]+)"', table):
-            self.assertIn(key, self.home_json, f"unresolved table key {key}")
+                self.assertEqual(set(dictionary[key]), {'en', 'zh-CN', 'zh-TW'})
+                self.assertTrue(all(dictionary[key].values()))
+        self.assertEqual(find_by_id(self.pricing, 'fx-status-text')['attrs']['role'], 'status')
 
 
-if __name__ == "__main__":
-    unittest.main(verbosity=2)
+class HomePricingBehaviourTests(unittest.TestCase):
+    def test_currency_billing_and_licence_controls_recalculate_with_or_without_reference_rates(self):
+        assert_node(self, r"""
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          import { runInNewContext } from 'node:vm';
+          const source = readFileSync('assets/home-pricing.js', 'utf8');
+          const copy = JSON.parse(readFileSync('assets/i18n/home.json', 'utf8'));
+          function element(initial = {}) {
+            const events = new Map();
+            const attrs = new Map();
+            const classes = new Set();
+            return {dataset: {}, textContent: '', attrs, classes, ...initial,
+              addEventListener(type, listener) { events.set(type, listener); },
+              fire(type) { events.get(type)({ target: this }); },
+              setAttribute(name, value) { attrs.set(name, value); },
+              classList: {toggle(name, selected) { if (selected) classes.add(name); else classes.delete(name); }},
+            };
+          }
+          function load(fetch) {
+            const starter = element();
+            const team = element();
+            const bill = element();
+            const list = element();
+            const period = [element({dataset: {period: 'monthly'}}), element({dataset: {period: 'yearly'}})];
+            const currencies = [element({value: 'USD', checked: true}), element({value: 'HKD'})];
+            const licences = [element({value: 'none', checked: true}), element({value: 'team'})];
+            const tiers = ['none', 'starter', 'team'].map(tier => element({dataset: {tier}}));
+            const singles = new Map([
+              ['[data-price="starter"]', starter], ['[data-price="team"]', team],
+              ['[data-bill="starter"]', bill], ['.pricing-list', list],
+              ['input[name="licence"]:checked', licences[0]],
+            ]);
+            const groups = new Map([
+              ['input[name="pricing-currency"]', currencies], ['[data-period]', period],
+              ['.pricing-tier[data-tier]', tiers], ['input[name="licence"]', licences],
+            ]);
+            const root = {querySelector: selector => singles.get(selector), querySelectorAll: selector => groups.get(selector)};
+            const document = {readyState: 'complete', addEventListener() {}, getElementById(id) {
+              assert.equal(id, 'pricing'); return root;
+            }};
+            runInNewContext(source, {document, window: {fetch, OuroNexI18n: copy}});
+            return {starter, team, bill, list, period, currencies, licences, tiers};
+          }
+          const offline = load();
+          assert.equal(offline.starter.dataset.pending, 'true');
+          assert.equal(offline.starter.textContent, copy['pricing.pending'].en);
+          offline.currencies[1].fire('change');
+          assert.equal(offline.starter.dataset.pending, 'false');
+          assert.match(offline.starter.textContent, /120\.00$/);
+          assert.match(offline.team.textContent, /500\.00$/);
+          offline.period[1].fire('click');
+          assert.equal(offline.period[0].attrs.get('aria-pressed'), 'false');
+          assert.equal(offline.period[1].attrs.get('aria-pressed'), 'true');
+          assert.match(offline.starter.textContent, /1,440$/);
+          assert.match(offline.team.textContent, /6,000$/);
+          assert.match(offline.bill.textContent, /year/i);
+          offline.licences[1].checked = true;
+          offline.licences[1].fire('change');
+          assert.equal(offline.list.dataset.selected, 'team');
+          assert.deepEqual(offline.tiers.map(row => row.classes.has('is-selected')), [false, false, true]);
+
+          let requests = 0;
+          const online = load(async url => {
+            requests++;
+            assert.equal(new URL(url).hostname, 'api.frankfurter.dev');
+            return {ok: true, json: async () => [['USD', .125], ['CNY', .9], ['EUR', .12]]
+              .map(([quote, rate]) => ({base: 'HKD', quote, rate, date: '2026-11-26'}))};
+          });
+          assert.equal(online.starter.dataset.pending, 'true');
+          await new Promise(setImmediate);
+          assert.equal(online.starter.dataset.pending, 'false');
+          assert.match(online.starter.textContent, /^≈ .*15\.00$/);
+          online.currencies[1].fire('change');
+          assert.match(online.starter.textContent, /120\.00$/);
+          online.currencies[0].fire('change');
+          assert.match(online.starter.textContent, /^≈ .*15\.00$/);
+          assert.equal(requests, 1);
+        """)

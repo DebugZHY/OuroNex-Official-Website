@@ -1,101 +1,38 @@
-"""Behavioural regressions for observer hysteresis and transition dwell."""
+"""Scene clocks keep an active transition stable across rapid scroll reversals."""
 
-from __future__ import annotations
-
-import json
-import shutil
-import subprocess
-import tempfile
 import unittest
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+from test_home_section_motion import assert_node
 
 
-@unittest.skipUnless(shutil.which('node'), 'Node.js is required')
 class HomeMotionHysteresisTests(unittest.TestCase):
-    maxDiff = None
+    def test_rapid_target_change_does_not_reverse_an_active_entry(self):
+        assert_node(self, """
+          import assert from 'node:assert/strict';
+          import { create } from './assets/home-scene-clock.js';
+          const clock = create({count: 2, lead: 40, enterDuration: 100, exitDuration: 60});
+          clock.setTarget([true, true]);
+          assert.equal(clock.tick(0).activePart, 0);
+          assert.equal(clock.tick(30).parts[0].enter, 0);
+          assert.equal(clock.tick(90).parts[0].enter, .5);
+          clock.setTarget([false, false]);
+          assert.equal(clock.tick(120).parts[0].phase, 'entering');
+          const exit = clock.tick(140);
+          assert.deepEqual(exit.parts[0], {enter: 1, exit: 0, phase: 'exiting'});
+          assert.equal(exit.parts[1].phase, 'hidden');
+          assert.equal(clock.tick(200).running, false);
+        """)
 
-    def test_edge_hysteresis_and_transition_dwell(self):
-        source = ROOT / 'assets' / 'home.js'
-        harness = r'''
-import { pathToFileURL } from 'node:url';
-const api = (await import(pathToFileURL(process.argv[2]).href)).default;
-  const item = {
-    attrs: {}, parentElement: {}, style: {setProperty() {}},
-    setAttribute(name, value) { this.attrs[name] = String(value); },
-    getAttribute(name) { return Object.hasOwn(this.attrs, name) ? this.attrs[name] : null; },
-    closest() { return null; }, toggleAttribute() {},
-    removeAttribute(name) { delete this.attrs[name]; },
-  };
-  const body = {attrs: {}, style: {setProperty() {}}, querySelectorAll() { return []; },
-    setAttribute(name, value) { this.attrs[name] = String(value); },
-    getAttribute(name) { return this.attrs[name] ?? null; }};
-  let callback, options;
-  class Observer {
-    constructor(cb, opts) { callback = cb; options = opts; }
-    observe() {} disconnect() {}
-  }
-  let now = 0, nextTimer = 0;
-  const timers = new Map();
-  const view = {
-    innerWidth: 1440, innerHeight: 900, IntersectionObserver: Observer,
-    matchMedia() { return {matches: false, addEventListener() {}}; },
-    addEventListener() {}, scrollTo() {},
-    performance: {now() { return now; }},
-    setTimeout(fn, delay) { const id = ++nextTimer; timers.set(id, {at: now + delay, fn}); return id; },
-    clearTimeout(id) { timers.delete(id); },
-  };
-  function advance(ms) {
-    now += ms;
-    for (const [id, timer] of [...timers].sort((a, b) => a[1].at - b[1].at)) {
-      if (timer.at <= now && timers.has(id)) { timers.delete(id); timer.fn(); }
-    }
-  }
-  const doc = {
-    body,
-    querySelector(selector) { return selector === 'main#main.home-scroll' ? {clientHeight: 900} : null; },
-    querySelectorAll() { return [item]; },
-  };
-  api.initSectionMotion(doc, view);
-  item.attrs['data-motion-variant'] = 'flip';
-  function entry(ratio, intersecting = true) {
-    callback([{target: item, isIntersecting: intersecting, intersectionRatio: ratio}]);
-  }
-  entry(.2);
-  const states = [item.attrs['data-motion-state']];
-  for (const [ratio, intersecting] of [[.08, true], [.01, true], [.03, true], [.03, true], [.08, true], [0, false], [.03, true], [.08, true]]) {
-    advance(1200); entry(ratio, intersecting); states.push(item.attrs['data-motion-state']);
-  }
-  item.attrs = {};
-  now = 0; timers.clear();
-  entry(.2);
-  const dwellStates = [item.attrs['data-motion-state']];
-  advance(10); entry(0, false); dwellStates.push(item.attrs['data-motion-state']);
-  advance(10); entry(.2); dwellStates.push(item.attrs['data-motion-state']);
-  advance(1000); dwellStates.push(item.attrs['data-motion-state']);
-  advance(200); entry(0, false); dwellStates.push(item.attrs['data-motion-state']);
-  advance(10); entry(.2); dwellStates.push(item.attrs['data-motion-state']);
-  advance(600); dwellStates.push(item.attrs['data-motion-state']);
-  console.log(JSON.stringify({thresholds: options.threshold, states, dwellStates}));
-'''
-        with tempfile.TemporaryDirectory(prefix='ouronex-motion-dwell-', dir=r'D:\tmp') as temp:
-            script = Path(temp) / 'harness.mjs'
-            script.write_text(harness, encoding='utf-8')
-            result = subprocess.run(
-                ['node', str(script), str(source)], capture_output=True,
-                text=True, encoding='utf-8', check=False, timeout=30,
-            )
-        self.assertEqual(result.returncode, 0, result.stderr)
-        observed = json.loads(result.stdout)
-        self.assertEqual(observed['thresholds'][:3], [0, .02, .08])
-        self.assertEqual(observed['states'], ['in', 'in', 'out', 'out', 'out', 'in', 'out', 'out', 'in'])
-        self.assertEqual(
-            observed['dwellStates'],
-            ['in', 'in', 'in', 'in', 'out', 'out', 'in'],
-            'Animation callbacks must coalesce during enter/exit dwell, then allow a genuine later transition.',
-        )
-
-
-if __name__ == '__main__':
-    unittest.main()
+    def test_hidden_document_pause_does_not_spend_the_remaining_transition(self):
+        assert_node(self, """
+          import assert from 'node:assert/strict';
+          import { create } from './assets/home-scene-clock.js';
+          const clock = create({count: 1, lead: 0, enterDuration: 100});
+          clock.setTarget([true]);
+          clock.tick(0);
+          clock.pause(25);
+          assert.equal(clock.tick(5000).parts[0].enter, .25);
+          clock.resume(5000);
+          assert.equal(clock.tick(5025).parts[0].enter, .5);
+          assert.equal(clock.tick(5075).parts[0].phase, 'visible');
+        """)

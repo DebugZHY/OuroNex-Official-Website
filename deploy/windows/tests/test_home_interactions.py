@@ -1,20 +1,4 @@
-"""Regression tests for the Home interaction revision.
-
-Scope of this module (interaction unit only):
-
-* six direct ``[data-home-section]`` sections, each with one direct-child
-  ``<div aria-hidden="true" class="hero-media" data-section-background>`` host;
-* one randomized dynamic background per section, drawn only from the six SVG
-  engines in ``assets/backgrounds``;
-* native ``alert('Available soon')`` for every download trigger and for the
-  Enterprise Contact Sales control, plus ``alert('Coming soon')`` for the
-  enabled Request early access control, with the custom ``dialog`` removed;
-* the About company-introduction block (intro, the founder card and the body);
-* preserved six-section structure, content and one-section navigation helpers.
-
-Everything here is source/static analysis plus pure-JS checks executed with the
-Node binary.  No browser and no server is started by this module.
-"""
+"""Homepage navigation, section backgrounds and native placeholder actions."""
 
 from __future__ import annotations
 
@@ -32,13 +16,10 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[3]
 INDEX_HTML = REPO_ROOT / "index.html"
 HOME_JS = REPO_ROOT / "assets" / "home.js"
-HOME_I18N_JSON = REPO_ROOT / "assets" / "i18n" / "home.json"
-HOME_I18N_JS = REPO_ROOT / "assets" / "i18n" / "home.js"
 MOTION_JS = REPO_ROOT / "assets" / "motion.js"
 BACKGROUND_DIR = REPO_ROOT / "assets" / "backgrounds"
-ILLUSTRATION_DIR = REPO_ROOT / "assets" / "illustrations"
 
-SECTION_IDS = ("home", "sida", "application", "price", "business", "about")
+SECTION_IDS = ("home", "sida", "application", "pricing", "business", "about")
 
 BACKGROUND_HOST_HTML = (
     '<div aria-hidden="true" class="hero-media" data-section-background></div>'
@@ -56,55 +37,6 @@ SVG_SOURCES = tuple(f"assets/backgrounds/{name}.svg" for name in SVG_BACKGROUNDS
 GRID_SOURCE = "business-grid"
 ALERT_MESSAGE = "Available soon"
 COMING_SOON_MESSAGE = "Coming soon"
-DOWNLOAD_LABELS = {
-    "home.windows": "Download for Windows",
-    "home.mac": "Download for Mac",
-}
-
-# Headings are locked so the change cannot introduce new visible copy.
-# The twelve SIDA detail-card titles are requested content, so they are part of
-# the locked heading order before the Price section.
-SIDA_CARD_TITLES = (
-    "Pain Point",
-    "Fast Retrieval",
-    "Confidentiality",
-    "Pain Point",
-    "Typical Agents",
-    "Visual Flowcharts",
-    "Pain Point",
-    "Built-in Tools",
-    "Computer Use",
-    "Pain Point",
-    "Specialist Bots",
-    "Hong Kong Library",
-)
-
-EXPECTED_HEADINGS = (
-    ("h1", "SIDASuper-Intelligent Design Agent"),
-    ("h2", "Automative Engineering Work"),
-    ("h3", "Project Planning"),
-    ("h3", "Design Optimization"),
-    ("h3", "Tendering"),
-    ("h3", "BIM Modelling"),
-    ("h2", "Pay as you go"),
-    ("h2", "Lite"),
-    ("h2", "Standard"),
-    ("h2", "Professional"),
-    ("h2", "Enterprise"),
-    ("h2", "How We Work with You"),
-    ("h3", "On-site consultation"),
-    ("h3", "Plan refinement"),
-    ("h3", "Pilot first"),
-    ("h3", "Use SIDA directly"),
-    ("h3", "Workflow automation"),
-    ("h3", "Customized SaaS"),
-    ("h3", "All needs land on the same platform - SIDA"),
-    ("h2", "An Engineering-Led AI Company"),
-    ("h3", "Dr. Jake CHAN"),
-    ("h3", "Mr. Haoyi ZHANG"),
-    ("h3", "Ir Prof. Siwei LIU"),
-)
-
 VOID_TAGS = {
     "area",
     "base",
@@ -256,8 +188,11 @@ class SectionBackgroundHostTests(HomeFixtures):
             "No extra or nested background hosts may be added",
         )
 
-    def test_no_new_headings_or_visible_section_copy(self):
-        self.assertEqual(headings(self.index), list(EXPECTED_HEADINGS))
+    def test_homepage_exposes_one_primary_heading(self):
+        primary = [text for tag, text in headings(self.index) if tag == "h1"]
+        self.assertEqual(len(primary), 1)
+        self.assertIn("SIDA", primary[0])
+        self.assertIn("Super-Intelligent Design Agent", primary[0])
 
     def test_header_navigation_opens_with_home(self):
         nav = re.search(r'<div class="nav-primary">(.*?)</div>', self.index, re.S)
@@ -270,9 +205,9 @@ class SectionBackgroundHostTests(HomeFixtures):
             [
                 ("Home", "#home"),
                 ("Features", "#sida"),
-                ("Application", "#application"),
-                ("Price", "#price"),
-                ("Business", "#business"),
+                ("Solutions", "#application"),
+                ("Pricing", "#pricing"),
+                ("Enterprise", "#business"),
                 ("About", "#about"),
             ],
             "Home is the first entry and every section has its own nav link",
@@ -296,16 +231,15 @@ class SectionBackgroundHostTests(HomeFixtures):
     def test_existing_section_content_is_preserved(self):
         for marker in (
             'class="wrap hero-inner"',
-            'class="hero-demo"',
+            'class="hero-demo hero-demo--app"',
             'class="feature-tabs" data-tabs=""',
             'class="download-row"',
             'class="download-actions"',
             'class="release-note"',
             'class="plan-strip"',
-            'class="plan-table-scroll"',
-            'class="delivery-rows"',
-            'class="delivery-row delivery-row--flip"',
-            'class="delivery-row__figure"',
+            'class="pricing-list"',
+            'class="application-workflow-stage"',
+            'class="application-workflow"',
             'class="wrap application-layout"',
             'class="flow-stage flow-stage--entry"',
             'class="flow-fan flow-fan--in"',
@@ -341,29 +275,13 @@ class NativeAvailableSoonTests(HomeFixtures):
         ):
             self.assertNotIn(forbidden, self.home_js, f"custom dialog JS remnant: {forbidden}")
 
-    def test_download_triggers_are_native_alert_buttons(self):
-        triggers = re.findall(r"<[^>]*data-download[^>]*>", self.index)
-        self.assertEqual(len(triggers), 2, "Windows and Mac download triggers must remain")
-        for trigger in triggers:
-            self.assertTrue(trigger.startswith("<button"), trigger)
-            self.assertNotIn("href", trigger, "download triggers must not navigate")
-        self.assertEqual(
-            self.index.count('<button class="button" data-download="" type="button">'), 2
-        )
-
-    def test_contact_sales_is_a_safe_native_alert_trigger(self):
+    def test_contacts_use_direct_email_and_phone_links(self):
         self.assertNotIn("contact.html", self.index)
         self.assertNotIn("/contact/", self.index)
-        self.assertEqual(self.index.count("data-available-soon"), 5)
-        contact_control = re.search(
-            r'<[^>]*data-available-soon[^>]*>(?=[^<]*<span data-i18n="home.contact-sales")',
-            self.index,
-        )
-        self.assertIsNotNone(contact_control)
-        markup = contact_control.group(0)
-        self.assertNotIn("href", markup)
-        self.assertTrue(markup.startswith("<button"), markup)
-        self.assertIn('data-i18n="home.contact-sales"', self.index)
+        address = re.search(r"<address>(.*?)</address>", self.index, re.S)
+        self.assertIsNotNone(address)
+        self.assertRegex(address.group(1), r'href="mailto:[^"\s]+"')
+        self.assertRegex(address.group(1), r'href="tel:\+\d+"')
 
     def test_home_js_alerts_with_exact_untranslated_message(self):
         self.assertRegex(
@@ -382,130 +300,11 @@ class NativeAvailableSoonTests(HomeFixtures):
             "Home JS must not translate the native alert message",
         )
 
-    def test_download_actions_and_release_note_kept_for_stacking(self):
-        actions = self.index.find('class="download-actions"')
-        windows = self.index.find("home.windows")
-        mac = self.index.find("home.mac")
-        note = self.index.find("home.public-release")
-        self.assertGreater(actions, -1)
-        self.assertLess(actions, windows)
-        self.assertLess(windows, mac)
-        self.assertLess(mac, note)
-        self.assertIn('class="release-note"', self.index)
-        self.assertIn('<div class="download-row">', self.index)
-
-
-class SidaDownloadActionsTests(HomeFixtures):
-    ACTIONS_RE = re.compile(r'<div class="download-actions">(.*?)</div>', re.S)
-    BUTTON_RE = re.compile(r"<button\b[^>]*>")
-
-    def actions_block(self):
-        match = self.ACTIONS_RE.search(self.index)
-        self.assertIsNotNone(match, "the SIDA download-actions container is required")
-        return match.group(1)
-
-    def button_segments(self, block):
-        matches = list(self.BUTTON_RE.finditer(block))
-        return [
-            block[match.start() : matches[index + 1].start() if index + 1 < len(matches) else len(block)]
-            for index, match in enumerate(matches)
-        ]
-
-    def test_english_download_labels_are_exact(self):
-        block = self.actions_block()
-        self.assertIn(
-            'data-i18n="home.windows">Download for Windows</span>', block,
-            "Windows button must read exactly Download for Windows",
-        )
-        self.assertIn(
-            'data-i18n="home.mac">Download for Mac</span>', block,
-            "Mac button must read exactly Download for Mac",
-        )
-        self.assertNotIn(">Windows</span>", self.index, "the bare Windows label must be gone")
-        self.assertNotIn(">Mac</span>", self.index, "the bare Mac label must be gone")
-
-    def test_download_buttons_have_platform_icons_before_labels(self):
-        segments = self.button_segments(self.actions_block())
-        self.assertEqual(len(segments), 2)
-        for index, key in ((0, "home.windows"), (1, "home.mac")):
-            with self.subTest(key=key):
-                match = re.search(r'<svg\b[^>]*class="download-icon"', segments[index])
-                icon = match.start() if match else -1
-                label = segments[index].find(f'data-i18n="{key}"')
-                self.assertGreaterEqual(icon, 0, f"{key}: missing platform icon")
-                self.assertGreater(label, icon, f"{key}: icon must precede the label")
-                self.assertIn('aria-hidden="true"', segments[index])
-                self.assertIn('focusable="false"', segments[index])
-
-    def test_dictionaries_carry_the_labels_in_all_three_languages(self):
-        source = json.loads(read_text(HOME_I18N_JSON))
-        runtime = json.loads(
-            read_text(HOME_I18N_JS)
-            .split("Object.assign(window.OuroNexI18n || {}, ", 1)[1]
-            .rsplit(");", 1)[0]
-        )
-        for key, label in DOWNLOAD_LABELS.items():
-            with self.subTest(key=key):
-                self.assertIn(key, source)
-                self.assertEqual(source[key]["en"], label)
-                self.assertEqual(runtime[key], source[key], f"{key}: runtime dictionary is stale")
-                platform = "Windows" if "windows" in key else "Mac"
-                for language in ("zh-CN", "zh-TW"):
-                    value = source[key][language]
-                    self.assertTrue(value.strip(), f"{key}.{language} must be translated")
-                    self.assertNotEqual(value, label, f"{key}.{language} is not translated")
-                    self.assertRegex(
-                        value, r"[\u4e00-\u9fff]", f"{key}.{language} must be Chinese: {value!r}"
-                    )
-                    self.assertIn(platform, value, f"{key}.{language} must name {platform}")
-
-    def test_two_download_buttons_share_one_container(self):
-        block = self.actions_block()
-        segments = self.button_segments(block)
-        self.assertEqual(len(segments), 2, f"expected the two downloads in one row, found {segments}")
-        self.assertIn('data-download=""', segments[0])
-        self.assertIn('data-i18n="home.windows"', segments[0])
-        self.assertIn('data-download=""', segments[1])
-        self.assertIn('data-i18n="home.mac"', segments[1])
-        self.assertIn('class="release-note"', segments[1], "the note follows the two buttons")
-        self.assertEqual(block.count('data-download=""'), 2)
-        self.assertEqual(block.count('data-coming-soon=""'), 0, "early access moved out of the download row")
-        row_start = self.index.find('<div class="download-row">')
-        self.assertGreater(row_start, -1, "the download-row wrapper must stay")
-        row = self.index[row_start : self.index.find("</section>", row_start)]
-        self.assertEqual(row.count("<button"), 2, "both downloads must sit in the row")
-
-    def test_request_early_access_is_enabled_and_native(self):
-        control = re.search(r'<button[^>]*data-coming-soon[^>]*>', self.index)
-        self.assertIsNotNone(control, "the Request early access control is required")
-        markup = control.group(0)
-        self.assertNotIn("disabled", markup, "early access must no longer be disabled")
-        self.assertNotIn("href", markup, "early access must not navigate")
-        self.assertNotIn("onclick", markup, "early access must use the shared click handler")
-        self.assertIn('type="button"', markup)
-        self.assertIn('data-i18n="home.request-access"', self.index)
-
-    def test_coming_soon_uses_the_existing_native_alert(self):
-        self.assertRegex(
-            self.home_js,
-            r"\.alert\(\s*'Coming soon'\s*\)",
-            "home.js must alert the exact English message Coming soon",
-        )
+    def test_social_placeholders_use_the_native_handler(self):
+        self.assertRegex(self.home_js, r"\.alert\(\s*'Coming soon'\s*\)")
         self.assertIn("COMING_SOON_SELECTOR = '[data-coming-soon]'", self.home_js)
         self.assertIn("handleComingSoon(event, view)", self.home_js)
-        self.assertRegex(self.home_js, r"export \{[^}]*\bCOMING_SOON_SELECTOR\b")
-        self.assertNotIn("<dialog", self.index)
-        self.assertNotIn("showModal", self.home_js)
-        self.assertNotIn("data-i18n", self.home_js)
-        self.assertNotIn(
-            "Coming soon", self.actions_block(), "the action row must not gain visible copy"
-        )
-
-    def test_available_soon_alerts_are_unchanged(self):
-        block = self.actions_block()
-        self.assertEqual(block.count('data-available-soon=""'), 0)
-        self.assertEqual(self.index.count('data-available-soon'), 5)
-        self.assertRegex(self.home_js, r"\.alert\(\s*'Available soon'\s*\)")
+        self.assertEqual(len(re.findall(r'<button\b[^>]*data-coming-soon', self.index)), 5)
 
 
 class RandomizedSectionBackgroundTests(HomeFixtures):

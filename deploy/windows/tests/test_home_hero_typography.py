@@ -1,18 +1,4 @@
-"""Hero headline typography and the retired Geist face.
-
-Frozen contract pinned here:
-
-1. ``.hero-copy h1`` — the ``SIDA - Superintelligent Design Agent`` headline — carries no
-   family override (it inherits Manrope from the body) and keeps weight 500, the base
-   ``clamp(52px,5vw,72px)`` size and the mobile step;
-2. no Geist Sans face, font file or manifest entry lingers in the tree (both Geist passes
-   were rejected by the owner);
-3. the stylesheet's manifest digest matches the bytes on disk.
-
-The SIDA directory rail is deliberately NOT pinned here: it was rebuilt as a quiet ruled
-rail after this module was written, so its geometry and type belong to that section's own
-tests.
-"""
+"""Homepage wordmark sizing, font isolation and stylesheet integrity."""
 
 from __future__ import annotations
 
@@ -22,13 +8,12 @@ import re
 import unittest
 from pathlib import Path
 
+from test_home_styles import media_block as all_breakpoint_rules
+
 REPO_ROOT = Path(__file__).resolve().parents[3]
 HOME_CSS = REPO_ROOT / "assets" / "home.css"
 MANIFEST = REPO_ROOT / "package-manifest.json"
 FONT_DIR = REPO_ROOT / "assets" / "fonts"
-
-HERO_SIZE = "clamp(52px,5vw,72px)"
-
 
 def css_text() -> str:
     return HOME_CSS.read_text(encoding="utf-8", errors="replace")
@@ -69,24 +54,6 @@ def rule(selector: str, css: str | None = None) -> str | None:
     return found
 
 
-def media_block(query: str, css: str | None = None) -> str:
-    body = css if css is not None else css_text()
-    start = body.find(query)
-    if start < 0:
-        return ""
-    depth, i = 0, body.find("{", start)
-    origin = i
-    while i < len(body):
-        if body[i] == "{":
-            depth += 1
-        elif body[i] == "}":
-            depth -= 1
-            if depth == 0:
-                return body[origin + 1:i]
-        i += 1
-    return ""
-
-
 def declarations(block: str | None) -> dict[str, str]:
     out: dict[str, str] = {}
     if not block:
@@ -106,23 +73,22 @@ class HeroHeadlineTest(unittest.TestCase):
         self.assertNotIn("font-family", decls, "the headline must inherit the body face")
         self.assertEqual(decls.get("font-weight"), "500")
 
-    def test_headline_size_ladder_is_untouched(self):
-        self.assertEqual(declarations(rule(".hero-copy h1", base_css())).get("font-size"), HERO_SIZE)
-        self.assertEqual(declarations(rule(".hero-copy h1", media_block("@media(max-width:760px)")))
-                         .get("font-size"), "clamp(34px,8vw,46px)")
-        for query in ("@media(max-width:1200px)", "@media(max-width:1000px) and (min-width:761px)",
-                      "@media(max-width:760px)"):
-            inner = declarations(rule(".hero-copy h1", media_block(query)))
-            self.assertNotIn("font-family", inner, query)
-            self.assertNotIn("font-weight", inner, query)
+    def test_wordmark_scales_down_with_room_for_the_qualifier(self):
+        desktop = declarations(rule("#hero-title", base_css()))
+        phone = all_breakpoint_rules("home.css", "(max-width:760px)")
+        mobile = declarations(rule("#hero-title", phone))
+        self.assertEqual(desktop["--sida-size"], "clamp(74px,min(10vw,12svh),120px)")
+        self.assertEqual(mobile["--sida-size"], "clamp(42px,12.7vw,66px)")
+        self.assertLess(float(desktop["--sida-rest"]), float(mobile["--sida-rest"]))
+        self.assertEqual(declarations(rule(".hero-title__rest", phone))["white-space"], "normal")
 
 
 class RetiredGeistTest(unittest.TestCase):
-    def test_no_geist_face_or_asset_remains(self):
+    def test_demo_font_does_not_replace_the_homepage_face(self):
         self.assertNotIn("Geist", css_text())
         self.assertEqual([p.name for p in FONT_DIR.glob("geist*")], [])
         entries = {e["path"]: e for e in json.loads(MANIFEST.read_text(encoding="utf-8"))["files"]}
-        self.assertEqual([p for p in entries if "geist" in p.lower()], [])
+        self.assertFalse([p for p in entries if p.startswith("assets/fonts/") and "geist" in p.lower()])
 
 
 class ManifestTest(unittest.TestCase):

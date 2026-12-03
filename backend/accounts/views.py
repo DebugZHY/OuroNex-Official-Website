@@ -111,7 +111,7 @@ def send_registration_email(request, email):
 @sensitive_variables('password')
 def create_registered_account(username, email, phone, password):
     user = User.objects.create_user(username=username, email=email, password=password)
-    Profile.objects.create(user=user, phone=phone)
+    Profile.objects.create(user=user, phone=phone, email_verified=True)
     free_plan, _ = Plan.objects.get_or_create(
         name='free',
         defaults={
@@ -364,17 +364,20 @@ def profile_view(request):
                 messages.error(request, 'Username already taken.')
             else:
                 request.user.username = username
-                request.user.save()
+                request.user.save(update_fields=['username'])
                 messages.success(request, 'Username updated.')
 
         if email and email != request.user.email:
-            request.user.email = email
-            request.user.save()
+            with transaction.atomic():
+                request.user.email = email
+                request.user.save(update_fields=['email'])
+                profile.email_verified = False
+                profile.save(update_fields=['email_verified'])
             messages.success(request, 'Email updated.')
 
         if phone != profile.phone:
             profile.phone = phone
-            profile.save()
+            profile.save(update_fields=['phone'])
             messages.success(request, 'Phone updated.')
 
         return redirect('profile')

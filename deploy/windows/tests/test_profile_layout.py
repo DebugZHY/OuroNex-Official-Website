@@ -119,7 +119,7 @@ class ProfilePageLayoutTests(unittest.TestCase):
         self.assertIn("{{ subscription.plan.price_monthly }}", plan)
         self.assertIn("account-dashboard.upgrade.a6f47e", plan)
         self.assertIn("account-dashboard.manage.bf58d1", plan)
-        self.assertIn('href="/index.html#price"', plan)
+        self.assertIn('href="/index.html#application"', plan)
 
         usage = re.search(r'<div class="profile-plan-usage">.*?</div>\s*</section>', plan, re.S)
         self.assertIsNotNone(usage)
@@ -179,7 +179,7 @@ class ProfilePageLayoutTests(unittest.TestCase):
     def test_dashboard_navigation_is_gone(self) -> None:
         self.assertNotRegex(self.sidebar, r'<a[^>]*href="/dashboard/"')
         self.assertNotIn(">Dashboard<", self.sidebar)
-        for target in ("/profile/", "/profile/security/", "/index.html#price", "/dashboard/usage/"):
+        for target in ("/profile/", "/profile/security/", "/index.html#application", "/dashboard/usage/"):
             self.assertIn(f'href="{target}"', self.sidebar)
         self.assertIn('target="_blank"', self.sidebar)
         self.assertIn('rel="noopener"', self.sidebar)

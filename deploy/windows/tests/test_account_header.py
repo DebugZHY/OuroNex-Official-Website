@@ -1,16 +1,7 @@
 """Public authentication templates and shared header styling.
 
-Scope:
-
-* login, registration and password reset use the same standalone layout;
-* the shared header mirrors the Home header: same brand lockup, same six nav items in the
-  same order with the same i18n keys, same language switcher and the same
-  Log in / Register pills (only the link targets point back at ``/index.html``);
-* ``site.css`` mirrors the Home header metrics for the ``auth-page`` body class,
-  and the standalone auth pages load ``site.css`` and ``site.js``;
-* the pills paint a pointer-tracked glow (``--mx``/``--my``) for the Log in
-  outline pill and the Register primary pill, with touch and reduced-motion
-  fallbacks, and ``site.js`` writes those custom properties.
+Login, registration and password reset share a standalone shell. The legacy
+Django header partial follows the Home navigation and responsive metrics.
 
 Source inspection only: no server, no browser, no database.
 """
@@ -35,26 +26,7 @@ AUTH_ASSETS = TEMPLATES / "_auth_assets.html"
 
 INCLUDE_TAG = "{% include 'accounts/_site_header.html' %}"
 
-NAV_LABELS = ["Home", "Features", "Application", "Price", "Business", "About"]
-NAV_KEYS = [
-    "shared.home.5c1d84",
-    "shared.features",
-    "shared.application",
-    "shared.price.3e8248",
-    "shared.business.d6663d",
-    "shared.about.6b21fb",
-]
-# Home section each label scrolls to. Features promotes the retired SIDA entry.
-NAV_SECTIONS = {
-    "Home": "home",
-    "Features": "sida",
-    "Application": "application",
-    "Price": "price",
-    "Business": "business",
-    "About": "about",
-}
-# Every entry is live now that Application owns a section.
-NAV_PLACEHOLDERS = set()
+SHARED_HOME_SELECTOR = ":is(.home-page,.legal-page,.access-page)"
 
 # Selectors whose declarations the auth pages must share with the Home header.
 MIRRORED = [
@@ -151,35 +123,25 @@ class AuthHeaderMarkupTest(unittest.TestCase):
             self.assertLess(html.index('</main>'), html.index(includes[2]))
 
     def test_nav_items_match_the_home_header(self) -> None:
-        primary = re.search(r'<div class="nav-primary">(.*?)</div>', self.header, re.S)
-        self.assertIsNotNone(primary)
-        items = [
-            (href or None, key, label)
-            for href, key, label in re.findall(
-                r'<a(?: href="([^"]+)")?[^>]*><span data-i18n="([^"]+)">([^<]+)</span></a>',
-                primary.group(1),
-            )
-        ]
-        self.assertEqual([label for _, _, label in items], NAV_LABELS)
-        self.assertEqual([key for _, key, _ in items], NAV_KEYS)
-        for href, _, label in items:
-            if label in NAV_PLACEHOLDERS:
-                self.assertIsNone(href, f"{label} is styling only and must not link anywhere")
-                continue
-            self.assertEqual(
-                href,
-                f"/index.html#{NAV_SECTIONS[label]}",
-                f"{label} must return to its Home section",
-            )
+        def primary_items(header: str) -> list[tuple[str, str, str]]:
+            primary = re.search(r'<div class="nav-primary">(.*?)</div>', header, re.S)
+            self.assertIsNotNone(primary)
+            pattern = r'<a href="([^"]+)"><span data-i18n="([^"]+)">([^<]+)</span></a>'
+            items = re.findall(pattern, primary.group(1))
+            self.assertEqual(len(items), primary.group(1).count('<a '))
+            return items
 
-        home_primary = re.search(
-            r'<div class="nav-primary">(.*?)</div>', self.index_header, re.S
+        home_items = primary_items(self.index_header)
+        self.assertTrue(home_items)
+        for href, key, label in home_items:
+            with self.subTest(label=label):
+                self.assertTrue(href.startswith('#'))
+                self.assertIn(f'id="{href[1:]}"', read(INDEX_HTML))
+                self.assertTrue(key.startswith('shared.'))
+        self.assertEqual(
+            primary_items(self.header),
+            [(f'/index.html{href}', key, label) for href, key, label in home_items],
         )
-        self.assertIsNotNone(home_primary)
-        home_items = re.findall(
-            r'<span data-i18n="([^"]+)">([^<]+)</span>', home_primary.group(1)
-        )
-        self.assertEqual(home_items, [(key, label) for _, key, label in items])
 
     def test_shared_headers_start_with_a_hidden_account_link(self) -> None:
         pages = [REPO_ROOT / name for name in ("index.html", "terms.html", "privacy.html")]
@@ -201,7 +163,7 @@ class AuthHeaderStyleTest(unittest.TestCase):
 
     def test_auth_header_metrics_mirror_the_home_header(self) -> None:
         for selector in MIRRORED:
-            home_rules = rule_declarations(self.home, f".home-page {selector}")
+            home_rules = rule_declarations(self.home, f"{SHARED_HOME_SELECTOR} {selector}")
             auth_rules = rule_declarations(self.site, f".auth-page {selector}")
             self.assertTrue(home_rules, f"home.css: no rule for .home-page {selector}")
             self.assertEqual(
@@ -213,6 +175,7 @@ class AuthHeaderStyleTest(unittest.TestCase):
 
     def test_auth_header_height_matches_home(self) -> None:
         home = rule_declarations(self.home, ".home-page")
+        home += rule_declarations(self.home, SHARED_HOME_SELECTOR)
         auth = rule_declarations(self.site, ".auth-page")
         self.assertEqual(
             [rule.get("--header-height") for rule in auth],

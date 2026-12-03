@@ -33,8 +33,7 @@ class HomeCtaEffectTests(unittest.TestCase):
         description = data["home.hero-description"]
         self.assertEqual(
             description["en"],
-            "From planning to design, SIDA automates every engineering stages with built-in "
-            "experts, connects your files and tools and turn the needs into deliverables.",
+            "Built for engineering, with long task chains, complex decisions, and effortless execution.",
         )
         self.assertNotIn("home.hero-description-2", data)
         self.assertNotIn("home.hero-slogan-rest", data)
@@ -44,7 +43,7 @@ class HomeCtaEffectTests(unittest.TestCase):
         self.assertEqual(self.index.count('class="hero-title__accent"'), 4)
 
     def test_primary_navigation_uses_20px(self) -> None:
-        self.assertIn(".home-page .nav-primary a{font-size:20px}", self.css)
+        self.assertIn(":is(.home-page,.legal-page,.access-page) .nav-primary a{font-size:20px}", self.css)
 
     def test_hero_title_splits_into_a_brand_and_a_smaller_qualifier(self) -> None:
         # The brand is now a lockup: the SIDA mark beside the wordmark, with the
@@ -71,8 +70,7 @@ class HomeCtaEffectTests(unittest.TestCase):
         self.assertIn("font-size:calc(var(--sida-size) * var(--sida-rest))", self.css)
         self.assertIn("font-weight:600", self.css)
         self.assertIn(
-            ".hero-title__logo{flex:none;height:calc(var(--sida-size) * .86);width:auto;"
-            "border-radius:23%",
+            ".hero-title__logo{flex:none;height:calc(var(--sida-size) * .86);width:auto}",
             self.css,
         )
         self.assertRegex(self.css, r"\.hero-description\{[^}]*font-size:20px")
@@ -83,8 +81,7 @@ class HomeCtaEffectTests(unittest.TestCase):
         self.assertEqual(self.index.count('class="hero-description-line"'), 1)
         self.assertIn(
             '<span class="hero-description-line" data-i18n="home.hero-description">'
-            "From planning to design, SIDA automates every engineering stages with built-in "
-            "experts, connects your files and tools and turn the needs into deliverables.</span>",
+            "Built for engineering, with long task chains, complex decisions, and effortless execution.</span>",
             self.index,
         )
         self.assertNotIn("home.hero-description-2", self.index)

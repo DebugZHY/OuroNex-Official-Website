@@ -1,26 +1,14 @@
-"""The authenticated /pricing/ page is retired.
-
-Pins the removal: no pricing route, view, template or page dictionary; the three
-paid Home Price cards and the Enterprise card all use the existing native
-``Available soon`` path (no anchor, no /pricing/ or /checkout/ destination); the
-Profile plan action points at the Home price section; and the package manifest no
-longer ships the retired page dictionary while still describing index.html
-exactly.
-
-Only real product files are read: no browser, no server, no Django needed.
-"""
+"""Only the homepage serves public pricing. The old account page stays retired."""
 
 from __future__ import annotations
 
 import hashlib
 import json
-import re
 import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 INDEX_HTML = REPO_ROOT / "index.html"
-PROFILE_HTML = REPO_ROOT / "backend" / "templates" / "accounts" / "profile.html"
 URLS_PY = REPO_ROOT / "backend" / "accounts" / "urls.py"
 VIEWS_PY = REPO_ROOT / "backend" / "accounts" / "views.py"
 PRICING_TEMPLATE = REPO_ROOT / "backend" / "templates" / "accounts" / "pricing.html"
@@ -31,37 +19,8 @@ DEPLOYMENT_TESTS = REPO_ROOT / "backend" / "accounts" / "tests_deployment.py"
 ACCOUNT_TESTS = REPO_ROOT / "backend" / "accounts" / "tests.py"
 FONT_TESTS = REPO_ROOT / "deploy" / "windows" / "tests" / "test_account_font_stability.py"
 
-SUBSCRIBE_LABEL = 'data-i18n="home.subscribe-now">Subscribe Now<'
-CONTACT_LABEL = 'data-i18n="home.contact-sales">Contact Sales<'
-
-
 def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
-
-
-def strip_block() -> str:
-    markup = read(INDEX_HTML)
-    match = re.search(
-        r'<div class="plan-strip">(.*?)</div>\s*<div aria-label="Plan feature comparison"',
-        markup,
-        re.S,
-    )
-    if not match:
-        raise AssertionError("pricing card strip not found")
-    return match.group(1)
-
-
-def cards() -> list:
-    return re.findall(r"<article\b[^>]*>(.*?)</article>", strip_block(), re.S)
-
-
-def action(card: str) -> str:
-    match = re.search(
-        r"<(?:a|button)\b[^>]*class=\"[^\"]*plan-action[^\"]*\"[^>]*>", card
-    )
-    if not match:
-        raise AssertionError(f"no plan action in card: {card[:80]}")
-    return match.group(0)
 
 
 class RetiredPricingPageTests(unittest.TestCase):
@@ -93,48 +52,12 @@ class RetiredPricingPageTests(unittest.TestCase):
                 offenders.append(str(path.relative_to(REPO_ROOT)))
         self.assertEqual(offenders, [], f"retired page still referenced: {offenders}")
 
-    def test_home_and_profile_have_no_pricing_destination(self):
-        self.assertNotIn("pricing", read(INDEX_HTML).lower())
-        profile = read(PROFILE_HTML)
-        self.assertNotIn("/pricing/", profile)
-        self.assertIn('href="/index.html#price"', action(profile))
-
-
-class HomePriceActionTests(unittest.TestCase):
-    def test_five_cards_and_native_alert_actions(self):
-        found = cards()
-        self.assertEqual(
-            len(found), 5, "Pay as you go, Lite, Standard, Professional, Enterprise"
-        )
-        for card in found:
-            with self.subTest(card=card[:60]):
-                tag = action(card)
-                self.assertTrue(tag.startswith("<button"), f"must be a button: {tag}")
-                self.assertIn("data-available-soon", tag)
-                self.assertIn('type="button"', tag)
-                self.assertNotIn("href", tag)
-
-    def test_paid_cards_keep_their_classes_and_labels(self):
-        found = cards()
-        payg = found[0]
-        self.assertIn('data-i18n="home.top-up">Top up<', payg)
-        self.assertEqual(
-            action(payg),
-            '<button class="button plan-action" data-available-soon="" type="button">',
-        )
-        for card in found[1:4]:
-            tag = action(card)
-            self.assertEqual(tag, '<button class="button plan-action" data-available-soon="" type="button">')
-            self.assertIn(SUBSCRIBE_LABEL, card)
-        enterprise = found[4]
-        self.assertIn('class="button-outline plan-action"', action(enterprise))
-        self.assertIn(CONTACT_LABEL, enterprise)
-
-    def test_strip_contains_no_links_at_all(self):
-        block = strip_block()
-        self.assertNotIn("<a ", block)
-        for forbidden in ('/pricing/', '/checkout/', "pricing"):
-            self.assertNotIn(forbidden, block.lower())
+    def test_home_pricing_stays_on_the_same_page(self):
+        markup = read(INDEX_HTML)
+        self.assertIn('href="#pricing"', markup)
+        self.assertIn('id="pricing"', markup)
+        self.assertNotIn('href="/pricing/', markup)
+        self.assertNotIn('href="/checkout/', markup)
 
 
 class UpdatedTestCoverageTests(unittest.TestCase):

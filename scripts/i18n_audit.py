@@ -12,8 +12,16 @@ ROOT = Path(__file__).resolve().parents[1]
 I18N = ROOT / 'assets' / 'i18n'
 TEMPLATES = ROOT / 'backend' / 'templates'
 manifest = json.loads((ROOT / 'package-manifest.json').read_text(encoding='utf-8'))
+# Standalone embeds and their sample documents do not use the website dictionaries.
+EMBEDDED_DEMO_HTML = {
+    'assets/sida-bot-demo/index.html',
+    'assets/sida-bot-demo/bot/index.html',
+    'assets/sida-bot-demo/media/web/site/index.html',
+}
 FILES = sorted(ROOT / entry['path'] for entry in manifest['files']
-               if entry['path'].endswith('.html') and not entry['path'].startswith('workflow-stages/'))
+               if entry['path'].endswith('.html')
+               and not entry['path'].startswith('workflow-stages/')
+               and entry['path'] not in EMBEDDED_DEMO_HTML)
 FILES.extend(sorted(path for path in TEMPLATES.rglob('*.html') if not path.name.startswith('_')))
 settings.configure(USE_I18N=False)
 engine = Engine(dirs=[str(TEMPLATES)])

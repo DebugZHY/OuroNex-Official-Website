@@ -1,24 +1,4 @@
-"""Whole-site header navigation contract: SIDA is retired, Features is promoted.
-
-The public header keeps one canonical order on every page::
-
-    Home, Features, Application, Price, Business, About
-
-* every public page carries all six entries; ``Application`` now opens the
-  delivery section (``#application``) instead of sitting inert;
-* no page carries a placeholder entry any more;
-* ``Features`` always points at the SIDA section (``#sida`` on the Home page,
-  the same page's ``#home`` prefix plus ``#sida`` everywhere else) and is never
-  inert again: no ``aria-disabled``, no ``data-nav-placeholder`` and no
-  ``nav-placeholder`` class;
-* no page may reference the retired ``shared.sida`` translation key.
-
-The footer navigation and the shared footer type scale live in
-``test_site_footer.py``; the Django login/register header is pinned in
-``backend/accounts/tests.py``.
-
-Source inspection only: no browser, no server, no network.
-"""
+"""Shared navigation links lead to the six current homepage sections."""
 
 from __future__ import annotations
 
@@ -36,9 +16,9 @@ ALL_PAGES = ("index.html", "terms.html", "privacy.html")
 HEADER_NAV = (
     ("Home", "home"),
     ("Features", "sida"),
-    ("Application", "application"),
-    ("Price", "price"),
-    ("Business", "business"),
+    ("Solutions", "application"),
+    ("Pricing", "pricing"),
+    ("Enterprise", "business"),
     ("About", "about"),
 )
 
@@ -94,20 +74,15 @@ class HeaderNavigationTests(unittest.TestCase):
                 self.assertEqual(
                     [label for label, _href, _key, _attrs in items],
                     [label for label, _section in HEADER_NAV],
-                    "Home, Features, Application, Price, Business, About",
+                    "Home, Features, Solutions, Pricing, Enterprise, About",
                 )
-                home_href = items[0][1]
-                self.assertIsNotNone(home_href, "Home must link to its section")
-                self.assertTrue(home_href.endswith("#home"), home_href)
-                prefix = home_href[: -len("#home")]
-                expected = [
-                    (label, None if section is None else prefix + "#" + section)
-                    for label, section in HEADER_NAV
-                ]
+                prefix = "" if relative == "index.html" else "/index.html"
                 self.assertEqual(
                     [(label, href) for label, href, _key, _attrs in items],
-                    expected,
+                    [(label, f"{prefix}#{section}") for label, section in HEADER_NAV],
                 )
+                for _, section in HEADER_NAV:
+                    self.assertRegex(self.markup["index.html"], rf'<section\b[^>]*\bid="{section}"')
 
     def test_features_links_to_the_sida_section_and_is_never_inert(self) -> None:
         for relative in ALL_PAGES:

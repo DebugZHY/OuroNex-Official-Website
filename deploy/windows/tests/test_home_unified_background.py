@@ -31,7 +31,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 HOME_JS = REPO_ROOT / "assets" / "home.js"
 INDEX_HTML = REPO_ROOT / "index.html"
 
-SECTION_IDS = ("home", "sida", "application", "price", "business", "about")
+SECTION_IDS = ("home", "sida", "application", "pricing", "business", "about")
 SVG_SOURCES = (
     "perspective-grid",
     "contour-field",
@@ -177,7 +177,7 @@ class UnifiedBackgroundSourceTests(unittest.TestCase):
     def test_moved_hosts_keep_their_background_contract(self) -> None:
         for marker in (
             "BACKGROUND_HOST_SELECTOR",
-            "'hero-media'",
+            "loadBackground(host, source, doc, view, 'hero-vector')",
             "data-section-background",
             "host.dataset.background = source",
             "host.replaceChildren(svg)",

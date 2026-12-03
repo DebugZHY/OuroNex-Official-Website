@@ -7,7 +7,7 @@ Scope (shared shell unit):
 * Sign out moved out of the sidebar into the topbar as the rightmost control,
   still a POST form with a CSRF token, guarded by a native ``window.confirm``
   warning available in English, zh-CN and zh-TW from data attributes;
-* the sidebar Plans link opens ``/index.html#price`` in a new browsing context
+* the sidebar Plans link opens ``/index.html#application`` in a new browsing context
   with ``rel="noopener"`` while the Usage URL is unchanged;
 * the authenticated language switcher keeps stable 34px desktop slots in the
   account mono at 12px with a fixed line height, unchanged by locale or the
@@ -216,10 +216,10 @@ class SidebarTests(unittest.TestCase):
         self.assertNotIn("sign out", lowered)
         self.assertNotIn("shared.sign-out.dc1649", self.sidebar)
 
-    def test_plans_link_opens_the_home_price_section_in_a_new_tab(self):
+    def test_plans_link_opens_the_home_solutions_section_in_a_new_tab(self):
         anchor = tag(
             self.sidebar,
-            r'<a\b[^>]*href="/index\.html#price"[^>]*>',
+            r'<a\b[^>]*href="/index\.html#application"[^>]*>',
             what="Plans link",
         )
         self.assertIn('target="_blank"', anchor)

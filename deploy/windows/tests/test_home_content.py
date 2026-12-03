@@ -1,34 +1,4 @@
-"""Static content regression tests for the About company-introduction block.
-
-Scope (content unit only):
-
-* ``#about`` holds exactly one ``.about-layout``; inside it, in source order,
-  one ``.about-intro`` (one ``h2`` then one ``p.about-lede``) and one
-  ``.about-founder`` (a three-card grid) — the closing body paragraph row was
-  removed, so the section ends on the person cards;
-* ``.about-founder`` holds exactly three ``aside.about-founder__card`` elements
-  (Dr. Jake CHAN, Mr. Haoyi ZHANG, Ir Prof. Siwei LIU); each card holds
-  ``figure.about-founder__photo``, the name ``h3`` and ``p.about-founder__role``;
-* the only images inside ``#about`` are the three portraits
-  (``assets/illustrations/haoyi-zhang.png`` 840x1080,
-  ``assets/illustrations/jake-chan.jpg`` 800x800 and
-  ``assets/illustrations/siwei-liu.jpg`` 840x1080) plus the footer logo; every
-  portrait exists on disk and is listed in ``package-manifest.json``;
-* ``.about-founder__photo`` renders a 240px wide rounded frame with ``aspect-ratio: 840/1080``
-  and a circular mask, shrinking to 208px in the ``max-width: 760px`` block;
-* every visible text node in ``#about`` (footer excluded) sits inside a span
-  carrying a ``data-i18n`` key, and every key resolves in ``home.json`` with the
-  same English text rendered in the page;
-* the director card sits between the founder and the advisor, and the retired
-  third-person copy stays out of ``#about``;
-* no ``class`` value containing ``team`` survives in ``index.html`` or
-  ``assets/home.css``, and no ``home.team-*`` key survives in the page or
-  ``home.json``;
-* ``home.json`` carries en / zh-CN / zh-TW for every About key, and the retired
-  bio keys are gone.
-
-Everything here is source inspection: no browser, no server, no network.
-"""
+"""About cards, portrait assets and homepage translation coverage."""
 
 from __future__ import annotations
 
@@ -39,6 +9,7 @@ import struct
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 INDEX_HTML = REPO_ROOT / "index.html"
@@ -58,13 +29,15 @@ EXPECTED_ABOUT_KEYS = (
     "home.about-director-role",
     "home.about-founder-name",
     "home.about-founder-role",
+    "home.about-coo-role",
     "home.about-advisor-name",
     "home.about-advisor-role",
 )
 
 DIRECTOR_KEYS = EXPECTED_ABOUT_KEYS[2:4]
 FOUNDER_KEYS = EXPECTED_ABOUT_KEYS[4:6]
-ADVISOR_KEYS = EXPECTED_ABOUT_KEYS[6:8]
+COO_KEYS = (None, "home.about-coo-role")
+ADVISOR_KEYS = EXPECTED_ABOUT_KEYS[7:9]
 BODY_KEYS = ()  # the closing paragraph row was removed
 
 # The two About blocks in document order.
@@ -85,6 +58,8 @@ FOUNDER_PHOTO = "assets/illustrations/haoyi-zhang.png"
 FOUNDER_PHOTO_SIZE = (840, 1080)
 DIRECTOR_PHOTO = "assets/illustrations/jake-chan.jpg"
 DIRECTOR_PHOTO_SIZE = (800, 800)
+COO_PHOTO = "assets/illustrations/Dr. Guanhua LI.png"
+COO_PHOTO_SIZE = (210, 294)
 ADVISOR_PHOTO = "assets/illustrations/siwei-liu.jpg"
 ADVISOR_PHOTO_SIZE = (840, 1080)
 
@@ -105,6 +80,7 @@ CARDS = (
      "Director and CEO", "Jake CHAN"),
     (FOUNDER_KEYS, FOUNDER_PHOTO, FOUNDER_PHOTO_SIZE, "Mr. Haoyi ZHANG",
      "Director and CTO", "Haoyi ZHANG"),
+    (COO_KEYS, COO_PHOTO, COO_PHOTO_SIZE, "Dr. Guanhua LI", "COO", "Dr. Guanhua LI"),
     (ADVISOR_KEYS, ADVISOR_PHOTO, ADVISOR_PHOTO_SIZE, "Ir Prof. Siwei LIU",
      "Volunteer Technical Advisor", "Siwei LIU"),
 )
@@ -114,7 +90,7 @@ PHOTO_SELECTOR = ".about-founder__photo"
 PHOTO_WIDTH = 240
 PHOTO_MOBILE_WIDTH = 208
 GRID_SELECTOR = ".about-founder"
-GRID_COLUMNS = "repeat(3,minmax(0,1fr))"
+GRID_COLUMNS = "repeat(4,minmax(0,1fr))"
 
 # Portrait files that no longer belong to #about.
 RETIRED_PERSONS = ()
@@ -435,13 +411,9 @@ class AboutStructureTests(AboutFixtures):
             ".about-layout holds exactly the intro and the founder grid",
         )
 
-    def test_founder_holds_exactly_three_cards(self):
+    def test_founder_holds_one_card_for_each_person(self):
         children = elements(self.founder)
-        self.assertEqual(
-            len(children),
-            3,
-            ".about-founder is a three-card grid and must hold exactly three children",
-        )
+        self.assertEqual(len(children), len(CARDS))
         for child, card in zip(children, self.cards):
             with self.subTest(card=normalised_text(child)[:24]):
                 self.assertEqual(child["tag"], "aside", ".about-founder holds aside cards")
@@ -492,7 +464,7 @@ class AboutStructureTests(AboutFixtures):
                          "the stylesheet must not keep the principle rules")
 
     def test_each_card_holds_the_photo_and_its_translated_lines(self):
-        self.assertEqual(len(self.cards), 3, ".about-founder must hold the three person cards")
+        self.assertEqual(len(self.cards), len(CARDS))
         for card, (keys, photo_source, photo_size, name_text, role_text, alt_text) in zip(
             self.cards, CARDS
         ):
@@ -514,21 +486,21 @@ class AboutStructureTests(AboutFixtures):
                 images = [node for node in descendants(figure) if node["tag"] == "img"]
                 self.assertEqual(len(images), 1, "the photo figure holds exactly one portrait")
                 portrait = images[0]
-                self.assertEqual(portrait["attrs"].get("src"), photo_source)
+                self.assertEqual(unquote(portrait["attrs"]["data-home-src"]), photo_source)
                 self.assertEqual(portrait["attrs"].get("alt"), alt_text)
                 self.assertEqual(portrait["attrs"].get("width"), str(photo_size[0]))
                 self.assertEqual(portrait["attrs"].get("height"), str(photo_size[1]))
 
                 for node, key in zip((name, role), keys):
-                    with self.subTest(key=key):
-                        spans = self.translated_spans(node)
-                        self.assertEqual(len(spans), 1, f"{key} needs exactly one translated span")
-                        self.assertEqual(spans[0]["attrs"]["data-i18n"], key)
-                        self.assertEqual(
-                            normalised_text(spans[0]),
-                            " ".join(self.home[key]["en"].split()),
-                            f"{key} must render the dictionary English",
-                        )
+                    with self.subTest(field=node["tag"], key=key):
+                        span, = elements(node)
+                        self.assertEqual(span["tag"], "span")
+                        if key is None:
+                            self.assertIn("data-user-input", span["attrs"])
+                            self.assertNotIn("data-i18n", span["attrs"])
+                        else:
+                            self.assertEqual(span["attrs"]["data-i18n"], key)
+                            self.assertEqual(normalised_text(span), self.home[key]["en"])
                 self.assertEqual(normalised_text(name), name_text)
                 self.assertEqual(normalised_text(role), role_text)
 
@@ -536,13 +508,14 @@ class AboutStructureTests(AboutFixtures):
         expected = [
             ("Dr. Jake CHAN", "Director and CEO"),
             ("Mr. Haoyi ZHANG", "Director and CTO"),
+            ("Dr. Guanhua LI", "COO"),
             ("Ir Prof. Siwei LIU", "Volunteer Technical Advisor"),
         ]
         self.assertEqual(len(self.cards), len(expected))
         for card, (name_text, role_text) in zip(self.cards, expected):
             with self.subTest(card=name_text):
                 name, role = elements(card)[1:3]
-                self.assertEqual(normalised_text(self.translated_spans(name)[0]), name_text)
+                self.assertEqual(normalised_text(name), name_text)
                 self.assertEqual(normalised_text(self.translated_spans(role)[0]), role_text)
 
 
@@ -559,11 +532,10 @@ class AboutCopyTests(AboutFixtures):
                     continue
                 with self.subTest(text=raw.strip()[:32]):
                     self.assertEqual(node["tag"], "span", "visible text must live in a span")
-                    self.assertIn(
-                        "data-i18n",
-                        node["attrs"],
-                        "every visible About text node needs a data-i18n key",
-                    )
+                    if raw.strip() == "Dr. Guanhua LI":
+                        self.assertIn("data-user-input", node["attrs"])
+                    else:
+                        self.assertIn("data-i18n", node["attrs"])
 
     def test_rendered_text_matches_the_dictionary_english(self):
         spans = self.translated_spans(self.layout)
@@ -630,7 +602,7 @@ class AboutRetiredTeamTests(AboutFixtures):
             with self.subTest(key=key):
                 self.assertNotIn(key, self.index, f"{key} is still referenced")
 
-    def test_the_row_reads_director_then_founder_then_advisor(self):
+    def test_the_row_reads_ceo_cto_coo_then_advisor(self):
         names = [
             normalised_text(node)
             for card in self.cards
@@ -638,8 +610,7 @@ class AboutRetiredTeamTests(AboutFixtures):
         ]
         self.assertEqual(
             names,
-            ["Dr. Jake CHAN", "Mr. Haoyi ZHANG", "Ir Prof. Siwei LIU"],
-            "the chief executive leads the row, the CTO follows, the advisor closes it",
+            ["Dr. Jake CHAN", "Mr. Haoyi ZHANG", "Dr. Guanhua LI", "Ir Prof. Siwei LIU"],
         )
 
     def test_the_retired_third_person_does_not_appear(self):
@@ -661,31 +632,32 @@ class AboutRetiredTeamTests(AboutFixtures):
 
         content_images = [node for node in images if node not in footer_images]
         self.assertEqual(
-            len(content_images), 3, "the three portraits are the only other images in #about"
+            len(content_images), len(CARDS), "only portraits sit outside the footer"
         )
         self.assertEqual(
-            [node["attrs"].get("src") for node in content_images],
-            [DIRECTOR_PHOTO, FOUNDER_PHOTO, ADVISOR_PHOTO],
+            [unquote(node["attrs"]["data-home-src"]) for node in content_images],
+            [DIRECTOR_PHOTO, FOUNDER_PHOTO, COO_PHOTO, ADVISOR_PHOTO],
         )
         photo_figures = find_all(
             self.founder, lambda node: has_class(node, "about-founder__photo")
         )
-        self.assertEqual(len(photo_figures), 3, "each card carries one photo figure")
+        self.assertEqual(len(photo_figures), len(CARDS), "each card carries one photo figure")
         for portrait in content_images:
             self.assertTrue(
                 any(portrait in descendants(figure) for figure in photo_figures),
-                "both portraits live inside .about-founder__photo figures",
+                "each portrait lives inside an About photo figure",
             )
         self.assertEqual(
             len(images),
-            4,
-            "#about holds the three portraits plus the footer logo, nothing else",
+            len(CARDS) + 1,
+            "#about holds the portraits plus the footer logo",
         )
 
     def test_portraits_are_shipped_at_their_declared_size_and_manifest_listed(self):
         for source, size, reader in (
             (FOUNDER_PHOTO, FOUNDER_PHOTO_SIZE, png_size),
             (DIRECTOR_PHOTO, DIRECTOR_PHOTO_SIZE, jpeg_size),
+            (COO_PHOTO, COO_PHOTO_SIZE, png_size),
             (ADVISOR_PHOTO, ADVISOR_PHOTO_SIZE, jpeg_size),
         ):
             with self.subTest(source=source):
@@ -725,7 +697,7 @@ class AboutRetiredTeamTests(AboutFixtures):
 
 
 class AboutPhotoStyleTests(AboutFixtures):
-    def test_founder_grid_is_three_equal_columns(self):
+    def test_founder_grid_is_four_equal_columns(self):
         rule = css_rule(self.css, GRID_SELECTOR)
         self.assertEqual(rule.get("display"), "grid")
         self.assertEqual(rule.get("grid-template-columns"), GRID_COLUMNS)
@@ -738,9 +710,7 @@ class AboutPhotoStyleTests(AboutFixtures):
         self.assertEqual(rule.get("overflow"), "hidden")
 
     def test_mobile_photo_shrinks_to_208px(self):
-        mobile = css_media_block(self.css, "@media(max-width:760px)")
-        rule = css_rule(mobile, PHOTO_SELECTOR)
-        self.assertEqual(rule.get("width"), f"{PHOTO_MOBILE_WIDTH}px")
+        self.assertRegex(self.css, r"@media\(max-width:760px\)\{[^@]*\.about-founder__photo\{width:208px", "mobile uses a smaller portrait width")
 
 
 # ---------------------------------------------------------------------------
@@ -813,13 +783,14 @@ class HomeDictionaryTests(AboutFixtures):
                     key in self.home, f"#about references unknown key {key}"
                 )
 
-    def test_every_home_key_used_in_the_page_exists_in_the_dictionary(self):
+    def test_every_home_key_used_in_the_page_exists_in_the_loaded_dictionaries(self):
+        shared = json.loads((HOME_JSON.parent / "shared.json").read_text(encoding="utf-8"))
         for key in KEY_REFERENCE.findall(self.index):
             if not key.startswith(TRANSLATION_PREFIXES):
                 continue
             with self.subTest(key=key):
                 self.assertTrue(
-                    key in self.home, f"index.html references unknown key {key}"
+                    key in self.home or key in shared, f"index.html references unknown key {key}"
                 )
 
 

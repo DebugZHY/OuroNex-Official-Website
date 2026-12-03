@@ -1,13 +1,4 @@
-"""The register page's verification row lines up as one strip.
-
-The arithmetic challenge and the Answer field are siblings in a flex row. Centring
-them (`align-items:center`) with a stray `margin-bottom:16px` on the input left the
-two controls at different heights with offset baselines, so the row must stretch
-instead and the Answer field must drop the stacking margin it inherits from
-`.card input`.
-
-Source inspection of the shared account form stylesheet.
-"""
+"""Registration email code markup and its shared form layout."""
 
 from __future__ import annotations
 
@@ -17,55 +8,50 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 FORMS_CSS = REPO_ROOT / "assets" / "pages" / "auth" / "forms.css"
+REGISTER_HTML = REPO_ROOT / "backend" / "templates" / "accounts" / "register.html"
 
 
-def style_block() -> str:
-    return FORMS_CSS.read_text(encoding="utf-8")
-
-
-def declarations(selector: str) -> dict[str, str]:
-    css = style_block()
-    match = re.search(re.escape(selector) + r"\s*\{([^{}]*)\}", css)
-    if not match:
-        raise AssertionError(f"{selector}: no such rule in forms.css")
+def declarations(css: str, selector: str) -> dict[str, str]:
+    """Collect matching declarations in source order, including grouped selectors."""
     found = {}
-    for declaration in match.group(1).split(";"):
-        if ":" not in declaration:
+    for selectors, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+        if selector not in (item.strip() for item in selectors.split(",")):
             continue
-        prop, _, value = declaration.partition(":")
-        found[prop.strip()] = value.strip()
+        for declaration in body.split(";"):
+            prop, colon, value = declaration.partition(":")
+            if colon:
+                found[prop.strip()] = value.strip()
     return found
 
 
-class CaptchaRowAlignmentTest(unittest.TestCase):
-    def test_row_stretches_its_two_controls(self) -> None:
-        row = declarations(".card .captcha-row")
-        self.assertEqual(
-            row.get("align-items"),
-            "stretch",
-            "centring a shorter box against a taller input offsets both edges",
-        )
-        self.assertEqual(row.get("display"), "flex")
+class RegistrationEmailCodeTest(unittest.TestCase):
+    def test_code_input_and_send_action_share_the_field(self) -> None:
+        html = REGISTER_HTML.read_text(encoding="utf-8")
+        form = html.split('<form data-password-check method="post">', 1)[1].split("</form>", 1)[0]
+        self.assertIn('{% csrf_token %}', form)
+        self.assertIn('<label for="register-code">', form)
+        field = form.split('<div class="reset-code-field">', 1)[1].split("</div>", 1)[0]
+        input_tag = re.search(r"<input\b[^>]*>", field).group()
+        for attr in ('id="register-code"', 'name="code"', 'required',
+                     'autocomplete="one-time-code"', 'inputmode="numeric"', 'pattern="[0-9]{6}"'):
+            self.assertIn(attr, input_tag)
+        button = re.search(r"<button\b[^>]*>", field).group()
+        for attr in ('formnovalidate', 'name="action"', 'type="submit"', 'value="send"'):
+            self.assertIn(attr, button)
+        self.assertIn('data-i18n="shared.send-code"', field)
 
-    def test_answer_field_drops_the_stacking_margin(self) -> None:
-        answer = declarations(".card .captcha-row input")
-        self.assertEqual(
-            answer.get("margin-bottom"),
-            "0",
-            ".card input carries margin-bottom:16px, which skews the row's centre line",
-        )
-        self.assertEqual(answer.get("flex"), "1")
+    def test_input_reserves_space_for_the_send_button(self) -> None:
+        css = FORMS_CSS.read_text(encoding="utf-8")
+        wrapper = declarations(css, ".reset-code-field")
+        code_input = declarations(css, ".card .reset-code-field input")
+        button = declarations(css, ".card .reset-code-field button")
 
-    def test_challenge_box_centres_its_own_text(self) -> None:
-        box = declarations(".card .captcha-q")
-        self.assertEqual(
-            box.get("display"),
-            "flex",
-            "the challenge is a flex item now, so its text needs its own centring",
-        )
-        self.assertEqual(box.get("align-items"), "center")
-        self.assertEqual(box.get("padding"), "10px 16px")
-        self.assertEqual(box.get("white-space"), "nowrap")
+        self.assertEqual(wrapper.get("position"), "relative")
+        self.assertEqual(code_input.get("margin-bottom"), "0")
+        self.assertGreaterEqual(int(code_input["padding-inline-end"].removesuffix("px")), 124)
+        self.assertEqual(button.get("position"), "absolute")
+        self.assertEqual(button.get("inset-block"), "0")
+        self.assertIn("inset-inline-end", button)
 
 
 if __name__ == "__main__":

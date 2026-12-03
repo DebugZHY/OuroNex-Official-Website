@@ -121,6 +121,8 @@ class DashboardCompatibilityTests(ProfileTestBase):
 
 class ProfileUpdateTests(ProfileTestBase):
     def test_post_without_action_updates_details_and_redirects(self):
+        self.profile.email_verified = True
+        self.profile.save(update_fields=['email_verified'])
         response = self.client.post('/profile/', {
             'username': 'renamed-user',
             'email': 'renamed@example.com',
@@ -133,10 +135,24 @@ class ProfileUpdateTests(ProfileTestBase):
         self.profile.refresh_from_db()
         self.assertEqual(self.user.username, 'renamed-user')
         self.assertEqual(self.user.email, 'renamed@example.com')
+        self.assertFalse(self.profile.email_verified)
         self.assertEqual(self.profile.phone, '+852 9999 0000')
         self.assertIn('Username updated.', message_texts(response))
         self.assertIn('Email updated.', message_texts(response))
         self.assertIn('Phone updated.', message_texts(response))
+
+    def test_keeping_the_same_email_preserves_verification(self):
+        self.profile.email_verified = True
+        self.profile.save(update_fields=['email_verified'])
+
+        response = self.client.post('/profile/', {
+            'email': f' {self.user.email} ', 'phone': '+852 9999 0000',
+        })
+
+        self.assertRedirects(response, '/profile/')
+        self.profile.refresh_from_db()
+        self.assertTrue(self.profile.email_verified)
+        self.assertEqual(self.profile.phone, '+852 9999 0000')
 
     def test_taken_username_is_rejected_and_profile_is_kept(self):
         User.objects.create_user(username='taken-user', password=self.password)

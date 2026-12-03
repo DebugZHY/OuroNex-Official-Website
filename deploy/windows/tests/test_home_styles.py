@@ -69,8 +69,8 @@ def _normalise_selector(text: str) -> str:
     return re.sub(r"\s+", "", text).lower()
 
 
-def _split_declarations(body: str) -> list[tuple[str, str]]:
-    declarations: list[tuple[str, str]] = []
+def _split_at_top_level(body: str, separator: str) -> list[str]:
+    parts: list[str] = []
     depth = 0
     current: list[str] = []
     for char in body:
@@ -78,15 +78,18 @@ def _split_declarations(body: str) -> list[tuple[str, str]]:
             depth += 1
         elif char == ")":
             depth -= 1
-        if char == ";" and depth == 0:
-            declarations.append("".join(current))
+        if char == separator and depth == 0:
+            parts.append("".join(current))
             current = []
         else:
             current.append(char)
-    declarations.append("".join(current))
+    parts.append("".join(current))
+    return parts
 
+
+def _split_declarations(body: str) -> list[tuple[str, str]]:
     parsed: list[tuple[str, str]] = []
-    for declaration in declarations:
+    for declaration in _split_at_top_level(body, ";"):
         declaration = declaration.strip()
         if not declaration or ":" not in declaration:
             continue
@@ -108,7 +111,7 @@ def rules(name: str) -> list[tuple[list[str], list[tuple[str, str]]]]:
     for match in RULE_RE.finditer(css):
         selectors = [
             _normalise_selector(part)
-            for part in match.group(1).split(",")
+            for part in _split_at_top_level(match.group(1), ",")
             if part.strip()
         ]
         if not selectors or any(part.startswith("@") for part in selectors):
@@ -532,7 +535,7 @@ class AccountLanguageSwitcherTest(CssAssertions):
 class SignInPillTest(CssAssertions):
     SIGNIN = ".desktop-nav .nav-secondary [data-signin]:not(.is-authenticated)"
     SIGNIN_HOVER = ".desktop-nav .nav-secondary [data-signin]:not(.is-authenticated):hover"
-    AVATAR = ".home-page .desktop-nav .nav-secondary [data-signin].is-authenticated"
+    AVATAR = ":is(.home-page,.legal-page,.access-page) .desktop-nav .nav-secondary [data-signin].is-authenticated"
     TOKEN = "var(--nav-pill-height)"
 
     def test_signin_capsule_is_flat_and_borderless_gradient(self) -> None:
@@ -719,7 +722,7 @@ class SignInPillTest(CssAssertions):
 
 
 class HomeLanguageSwitcherScaleTest(CssAssertions):
-    LANG = ".home-page .desktop-nav .nav-secondary .language-switcher"
+    LANG = ":is(.home-page,.legal-page,.access-page) .desktop-nav .nav-secondary .language-switcher"
     BUTTON = LANG + " button"
 
     def test_home_language_labels_are_20px(self) -> None:
@@ -747,11 +750,12 @@ class HomeLanguageSwitcherScaleTest(CssAssertions):
 
 
 class PriceTypographyTest(CssAssertions):
-    def test_plan_titles_and_prices_use_the_sans_display_font(self) -> None:
-        for selector in (".plan-mini h2", ".plan-price"):
-            rule = find_rule(HOME_CSS, selector)
-            self.assert_decl(rule, "font-family", "var(--display)", where=selector)
-            self.assertNotIn("serif", rule.get("font-family", "").lower())
+    def test_price_amounts_use_the_display_font_and_do_not_wrap(self) -> None:
+        price = find_rule("home-pricing.css", "#pricing .tier-price__amount")
+        self.assert_decl(price, "font-family", "var(--display)", where="licence price")
+        self.assert_decl(price, "white-space", "nowrap", where="licence price")
+        pending = find_rule("home-pricing.css", '#pricing .tier-price__amount[data-pending="true"]')
+        self.assertIn("min-height", pending, "pending reference prices reserve their row height")
 
 
 class HeroActionsTest(CssAssertions):
@@ -890,210 +894,18 @@ class HeroActionsTest(CssAssertions):
                 self.assertIn(selector, block, "the reduced-motion block must cover the CTA")
 
 
-class DownloadRowsTest(CssAssertions):
-    ACTIONS = ".sida-section .download-actions"
-    BUTTON = ".sida-section .download-actions .button"
-    BUTTON_HOVER = ".sida-section .download-actions .button:hover"
-    EARLY = ".sida-section .download-actions .early-access"
-    EARLY_HOVER = ".sida-section .download-actions .early-access:hover"
-    NOTE = ".sida-section .download-actions .release-note"
+class FeatureAccessLayoutTest(CssAssertions):
+    def test_logo_and_access_action_share_the_desktop_row(self) -> None:
+        desktop = squash(media_block("sida-panels.css", "(min-width: 761px)"))
+        self.assertIn("grid-template-columns:repeat(2,max-content)", desktop)
+        self.assertIn(".sida-section.download-actions{grid-column:2;justify-self:end", desktop)
+        self.assertIn(".sida-section.sida-3d-host{width:var(--feature-logo-size)", desktop)
 
-    def test_windows_mac_and_early_access_share_one_centred_row(self) -> None:
-        variants = find_rules(HOME_CSS, self.ACTIONS)
-        self.assertTrue(variants, f"{HOME_CSS}: no rule for {self.ACTIONS!r}")
-        layout_rules = [rule for rule in variants if "display" in rule]
-        self.assertTrue(layout_rules, f"{self.ACTIONS}: missing display declaration")
-        desktop = layout_rules[0]
-        self.assert_decl(desktop, "display", "grid", where=self.ACTIONS)
-        self.assert_decl(
-            desktop,
-            "grid-template-columns",
-            "repeat(3,auto)",
-            where=f"{self.ACTIONS} must size each pill to its icon and label",
-        )
-        self.assert_decl(desktop, "align-items", "center", where=self.ACTIONS)
-        self.assert_decl(desktop, "justify-content", "center", where=self.ACTIONS)
-        self.assertIn(
-            squash(desktop.get("gap", "")),
-            {"20px", "12px20px", "24px20px"},
-            f"{self.ACTIONS}: expected the widened 20px column gap",
-        )
-        width = squash(desktop.get("width", ""))
-        self.assertIn(
-            width,
-            {"min(100%,900px)", "900px"},
-            f"{self.ACTIONS}: the row must stay compact for three pills, found {width!r}",
-        )
-        for selector in (self.BUTTON, self.EARLY):
-            for rule in find_rules(HOME_CSS, selector):
-                self.assertNotIn(
-                    "grid-column",
-                    rule,
-                    f"{selector}: the action must not be forced onto its own row",
-                )
-                self.assertNotIn(
-                    "flex-direction",
-                    rule,
-                    f"{selector}: the actions must not stack vertically on desktop",
-                )
-
-    def test_narrow_layout_is_one_column_without_horizontal_overflow(self) -> None:
-        variants = find_rules(HOME_CSS, self.ACTIONS)
-        self.assertGreaterEqual(
-            len(variants), 2, f"{self.ACTIONS}: the narrow layout must be declared explicitly"
-        )
-        narrow = variants[-1]
-        self.assert_decl(narrow, "display", "grid", where=f"{self.ACTIONS} (narrow)")
-        self.assert_decl(
-            narrow,
-            "grid-template-columns",
-            "minmax(0,1fr)",
-            where=f"{self.ACTIONS} (narrow)",
-        )
-        self.assertNotIn(
-            "flex-direction", narrow, f"{self.ACTIONS}: narrow layout must stay a grid"
-        )
-        narrow_width = squash(narrow.get("width", ""))
-        self.assertIn(
-            narrow_width,
-            {"min(100%,320px)", "320px", "100%"},
-            f"{self.ACTIONS} (narrow): the row must stay inside the viewport, found {narrow_width!r}",
-        )
-        for selector in (self.BUTTON, self.EARLY):
-            narrow_action = [
-                rule for rule in find_rules(HOME_CSS, selector) if "white-space" in rule
-            ][-1]
-            self.assert_decl(
-                narrow_action,
-                "white-space",
-                "normal",
-                where=f"{selector} (narrow): long labels must wrap instead of overflowing",
-            )
-
-    def test_each_action_sizes_itself_to_its_content(self) -> None:
-        rules = find_rules(HOME_CSS, self.BUTTON)
-        self.assertTrue(
-            any(
-                rule.get("width") == "auto"
-                and rule.get("justify-content") == "flex-start"
-                and rule.get("white-space") == "nowrap"
-                for rule in rules
-            ),
-            f"{self.BUTTON}: each pill must size to its icon and label",
-        )
-
-    def test_platform_icons_keep_a_fixed_aligned_size(self) -> None:
-        selector = ".sida-section .download-actions .download-icon"
-        icon = find_rule(HOME_CSS, selector)
-        self.assert_decl(icon, "display", "block", where=selector)
-        self.assert_decl(icon, "width", "20px", where=selector)
-        self.assert_decl(icon, "height", "20px", where=selector)
-        self.assert_decl(icon, "flex", "0 0 20px", where=selector)
-
-    def test_windows_and_mac_use_the_primary_gradient_cta(self) -> None:
-        button = rule_with(HOME_CSS, self.BUTTON, "background")
-        fill = squash(background(button))
-        self.assertTrue(
-            fill.startswith("linear-gradient("),
-            f"{self.BUTTON}: expected the intentional linear-gradient fill, found {fill!r}",
-        )
-        self.assert_decl(button, "border", f"1px solid {LIGHT_BLUE}", where=self.BUTTON)
-        self.assert_decl(button, "background-size", "190% 190%", where=self.BUTTON)
-        self.assertIn(
-            "onx-cta-primary-breathe",
-            button.get("animation", ""),
-            f"{self.BUTTON}: the slow breathing animation is part of the design",
-        )
-        self.assert_in(button.get("color", ""), DARK_TEXT, what=f"{self.BUTTON} text colour")
-        metrics = rule_with(HOME_CSS, self.BUTTON, "min-height")
-        self.assert_decl(metrics, "min-height", "64px", where=self.BUTTON)
-        self.assert_decl(metrics, "border-radius", "999px", where=self.BUTTON)
-        self.assert_decl(metrics, "font-size", "20px", where=self.BUTTON)
-
-    def test_early_access_shares_the_pill_family_with_a_thin_border(self) -> None:
-        primary = rule_with(HOME_CSS, self.BUTTON, "min-height")
-        early = rule_with(HOME_CSS, self.EARLY, "min-height")
-        for prop in ("min-height", "padding", "border-radius", "font-size", "width"):
-            self.assertEqual(
-                early.get(prop),
-                primary.get(prop),
-                f"{self.EARLY}: {prop} must match the download pills, found {early.get(prop)!r}",
-            )
-        outline = rule_with(HOME_CSS, self.EARLY, "border")
-        self.assert_decl(outline, "border", "1px solid #7894c9", where=self.EARLY)
-        fill = squash(background(outline))
-        self.assertTrue(
-            fill.startswith("linear-gradient("),
-            f"{self.EARLY}: expected the dark linear-gradient fill, found {fill!r}",
-        )
-        self.assertNotIn(LIGHT_BLUE, fill, f"{self.EARLY}: must not be a filled accent pill")
-        self.assertIn(
-            "onx-cta-outline-breathe",
-            outline.get("animation", ""),
-            f"{self.EARLY}: the slow breathing animation is part of the design",
-        )
-        self.assert_decl(early, "justify-content", "center", where=self.EARLY)
-        self.assert_decl(early, "opacity", "1", where=f"{self.EARLY} must stay enabled-looking")
-        self.assert_decl(early, "white-space", "nowrap", where=self.EARLY)
-
-    def test_early_access_hover_keeps_its_geometry_with_the_shared_glow(self) -> None:
-        hover = rule_with(HOME_CSS, self.EARLY_HOVER, "transform")
-        self.assert_decl(hover, "transform", "none", where=self.EARLY_HOVER)
-        self.assertIn("box-shadow", hover, f"{self.EARLY_HOVER}: expected the shared lift shadow")
-        self.assertNotIn(
-            LIGHT_BLUE,
-            squash(background(hover)),
-            f"{self.EARLY_HOVER}: the outline pill must not become a filled accent pill",
-        )
-        glow = find_rule(
-            HOME_CSS,
-            ".sida-section .download-actions .early-access:hover::before",
-        )
-        self.assert_decl(glow, "opacity", ".45", where="early access glow on hover")
-
-    def test_download_hover_keeps_its_geometry_without_recolouring_the_pill(self) -> None:
-        hover = rule_with(HOME_CSS, self.BUTTON_HOVER, "transform")
-        self.assert_decl(hover, "transform", "none", where=self.BUTTON_HOVER)
-        self.assertIn("box-shadow", hover, f"{self.BUTTON_HOVER}: expected the lift shadow")
-        for rule in find_rules(HOME_CSS, self.BUTTON_HOVER):
-            fill = squash(background(rule))
-            self.assertNotIn(
-                fill,
-                {"#fff", "#ffffff", "var(--ink)", "var(--bg)"},
-                f"{self.BUTTON_HOVER}: hover must not flip the pill to a flat colour",
-            )
-
-    def test_release_note_is_a_centred_uppercase_slogan(self) -> None:
-        note = find_rule(HOME_CSS, self.NOTE)
-        self.assert_decl(note, "font-size", "clamp(18px,1.25vw,24px)", where=self.NOTE)
-        self.assert_decl(note, "font-weight", "500", where=self.NOTE)
-        self.assert_decl(note, "letter-spacing", ".14em", where=self.NOTE)
-        self.assert_decl(note, "text-transform", "uppercase", where=self.NOTE)
-        self.assert_decl(note, "text-wrap", "balance", where=self.NOTE)
-        self.assert_decl(note, "text-align", "center", where=self.NOTE)
-        self.assert_decl(note, "margin", "0", where=self.NOTE)
-        self.assert_decl(
-            note,
-            "grid-column",
-            "1/-1",
-            where=f"{self.NOTE} must own the row below the two buttons",
-        )
-
-    def test_plan_buttons_are_not_restyled(self) -> None:
-        for selectors, declarations in rules(HOME_CSS):
-            if not any(".plan" in selector for selector in selectors):
-                continue
-            values = " ".join(dict(declarations).values())
-            self.assertNotIn(
-                LIGHT_BLUE,
-                values,
-                f"plan controls must not pick up the download colour: {selectors}",
-            )
-
-
-# ---------------------------------------------------------------------------
-# 4. About member photos
-# ---------------------------------------------------------------------------
+    def test_early_access_remains_a_usable_touch_target(self) -> None:
+        mobile = squash(media_block(HOME_CSS, "(max-width:760px)"))
+        self.assertIn(".download-row{grid-template-columns:minmax(0,1fr)", mobile)
+        self.assertIn(".sida-section.download-actions.early-access{min-width:0;min-height:44px", mobile)
+        self.assertIn(".sida-section.download-actions.release-note{font-size:clamp(12px,3.2vw,16px)", mobile)
 
 
 class AboutLayoutTest(CssAssertions):
@@ -1153,250 +965,27 @@ class AboutLayoutTest(CssAssertions):
         self.assert_decl(section, "height", "auto", where=".home-section")
 
 
-class ExpandedSectionsTest(CssAssertions):
-    def base(self, selector: str) -> dict[str, str]:
-        matches = find_rules(HOME_CSS, selector)
-        self.assertTrue(matches, f"missing base rule: {selector}")
-        return matches[0]
-
-    def test_wide_desktop_containers_use_the_available_page(self) -> None:
-        hero = squash(self.base(".hero-inner").get("width", ""))
-        self.assertIn("1560px", hero, "the hero row must fit the 20% larger showcase card")
-        price = squash(self.base(".price-layout").get("width", ""))
-        self.assertIn("1240px", price, "the pricing column sits a little wider than the SIDA block")
-        application = squash(self.base(".application-layout").get("width", ""))
-        self.assertIn("1180px", application, "the application column keeps the 1180 block")
-        feature = squash(self.base(".feature-layout").get("width", ""))
-        self.assertIn(
-            "1332px",
-            feature,
-            "the SIDA block now spans wider than the pricing column while staying below the hero",
-        )
-        self.assertEqual(squash(self.base(".feature-layout").get("margin-inline", "")), "auto",
-                         "the wider SIDA block stays centred")
-
-    def test_hero_type_and_demo_are_larger(self) -> None:
-        self.assert_decl(self.base(".hero-copy h1"), "font-size", "clamp(52px,5vw,72px)", where=".hero-copy h1")
-        self.assert_decl(self.base(".hero-description"), "font-size", "16px", where=".hero-description")
-        self.assert_decl(
-            self.base(".hero-description-line"),
-            "display",
-            "block",
-            where=".hero-description-line keeps the two subtitle lines stacked",
-        )
-        self.assert_decl(self.base(".hero-demo__stage"), "aspect-ratio", "3200/2200", where=".hero-demo__stage")
-
-    def test_sida_tabs_panel_and_downloads_are_larger(self) -> None:
-        self.assert_decl(self.base(".feature-tabs"), "grid-template-columns", "max-content minmax(0,1fr)", where=".feature-tabs")
-        self.assert_decl(self.base(".feature-tab-list button"), "font", "500 24px/1.2 var(--display)", where=".feature-tab-list button")
-        self.assert_decl(self.base(".feature-detail-card p"), "font-size", "20px", where=".feature-detail-card p")
-        self.assert_decl(self.base(".feature-detail-card h3"), "font", "500 41px/1.16 var(--display)", where=".feature-detail-card h3")
-        self.assertIn("900px", squash(self.base(".sida-section .download-actions").get("width", "")))
-
-    def test_price_cards_and_table_are_compact(self) -> None:
-        self.assert_decl(self.base(".plan-mini"), "min-height", "250px", where=".plan-mini")
-        self.assert_decl(self.base(".plan-mini h2"), "font-size", "26px", where=".plan-mini h2")
-        self.assert_decl(self.base(".plan-table"), "font-size", "15px", where=".plan-table")
-        self.assert_decl(self.base(".plan-table"), "min-width", "1060px", where=".plan-table")
-        self.assert_decl(self.base(".plan-table th"), "height", "46px", where=".plan-table th")
-        self.assert_decl(self.base(".plan-table th"), "font-size", "15px", where=".plan-table th")
-
-
 class HomepageRedesignTest(CssAssertions):
-    """The current homepage composition: nav type scale, hero copy, the two SIDA
-    columns, the layered price cards and the uppercase comparison table."""
-
-    def html(self) -> str:
-        return INDEX_HTML.read_text(encoding="utf-8")
-
     def test_primary_nav_links_render_at_20px(self) -> None:
-        nav = find_rule(HOME_CSS, ".home-page .nav-primary a")
+        nav = find_rule(HOME_CSS, ":is(.home-page,.legal-page,.access-page) .nav-primary a")
         self.assert_decl(nav, "font-size", "20px", where="primary nav links")
 
-    def test_hero_slogan_and_one_block_subtitle_line(self) -> None:
-        html = self.html()
-        self.assertIn('<span class="hero-title__name" data-i18n="home.hero-slogan">SIDA</span>', html)
-        self.assertIn(
-            '<span class="hero-title__accent">S</span>uper-'
-            '<span class="hero-title__accent">I</span>ntelligent '
-            '<span class="hero-title__accent">D</span>esign '
-            '<span class="hero-title__accent">A</span>gent</span>',
-            html,
-            "the hero slogan keeps the four accented initials of Super-Intelligent Design Agent",
-        )
-        description = re.search(r'<p class="hero-description">(.*?)</p>', html, re.S)
-        self.assertIsNotNone(description, "the hero subtitle is required")
-        self.assertIn(
-            "From planning to design, SIDA automates every engineering stages with built-in "
-            "experts, connects your files and tools and turn the needs into deliverables.",
-            description.group(1),
-        )
-        lines = re.findall(r'<span class="hero-description-line"[^>]*>', description.group(1))
-        self.assertEqual(len(lines), 1, "the subtitle is a single block line")
-        self.assert_decl(
-            find_rules(HOME_CSS, ".hero-description-line")[0],
-            "display",
-            "block",
-            where=".hero-description-line",
-        )
-        self.assert_decl(
-            find_rules(HOME_CSS, ".hero-description")[0],
-            "font-size",
-            "16px",
-            where=".hero-description on desktop",
-        )
+    def test_hero_has_one_centered_column_and_a_scaled_demo_viewport(self) -> None:
+        layout = find_rules(HOME_CSS, ".hero-section > .hero-inner")[0]
+        self.assertEqual(squash(layout["grid-template-columns"]), "minmax(0,1fr)")
+        self.assertEqual(squash(layout["width"]), "min(1140px,calc(100%-64px))")
+        self.assertEqual(layout["justify-items"], "center")
+        self.assertEqual(squash(find_rule(HOME_CSS, ".hero-demo__viewport")["aspect-ratio"]), "3/2")
+        self.assertEqual(find_rules(HOME_CSS, ".hero-description")[0]["font-size"], "20px")
 
-    def test_sida_uses_a_quarter_column_and_one_stacked_text_column(self) -> None:
-        tabs = find_rules(HOME_CSS, ".feature-tabs")[0]
-        self.assertEqual(
-            squash(tabs.get("grid-template-columns", "")),
-            "max-contentminmax(0,1fr)",
-            "the tab list is a fixed rail and the panel column takes the rest",
-        )
-
-        # The old three-row feature-card-stack text blocks were replaced by one
-        # fixed media stage per tab: the regulation word cloud, the workflow
-        # flowchart and two product screenshots. The single second column now
-        # holds those panel stages beside the directory rail, and the shared
-        # stage height keeps the download row from moving as tabs change.
-        stage_css = (ASSETS / "sida-panels.css").read_text(encoding="utf-8")
-        compact_stage = re.sub(r"\s+", "", stage_css)
-        self.assertIn(
-            "--stage-h:clamp(460px,calc(100svh-232px),700px)",
-            compact_stage,
-            "the SIDA panel column shares one responsive stage height",
-        )
-        stage_panels = re.search(r"\.feature-panels\{([^}]*)\}", stage_css)
-        self.assertIsNotNone(stage_panels, "assets/sida-panels.css: .feature-panels is required")
-        self.assertIn(
-            "height:var(--stage-h)",
-            re.sub(r"\s+", "", stage_panels.group(1)),
-            "every tab fills the same fixed panel height",
-        )
-        stage = re.search(r"\.feature-stage\{([^}]*)\}", stage_css)
-        self.assertIsNotNone(stage, "assets/sida-panels.css: .feature-stage is required")
-        self.assertIn(
-            "height:100%",
-            re.sub(r"\s+", "", stage.group(1)),
-            "each stage fills the shared panel body",
-        )
-        panels = find_rules(HOME_CSS, ".feature-panels")[0]
-        self.assertEqual(
-            squash(panels.get("padding-left", "")),
-            "53px",
-            "the single panel column is inset from the directory rail",
-        )
-        self.assertEqual(
-            squash(panels.get("border-left", "")),
-            "1pxsolidrgba(155,181,210,.13)",
-            "the panel column keeps its hairline divider",
-        )
-        html = self.html()
-        self.assertNotIn(
-            "feature-card-stack",
-            html,
-            "the retired three-row text stacks must not return to the SIDA markup",
-        )
-        self.assertNotIn(
-            "feature-detail-card",
-            html,
-            "the retired detail cards must not return to the SIDA markup",
-        )
-
-        tab_ids = re.findall(
-            r'<button\b(?=[^>]*\brole="tab")(?=[^>]*\baria-controls="([^"]+)")[^>]*>',
-            html,
-        )
-        self.assertEqual(
-            tab_ids,
-            ["feature-engineering", "feature-workflow", "feature-free", "feature-experts"],
-            "the directory rail keeps four tabs wired to four stages",
-        )
-        self.assertEqual(
-            len(re.findall(r'class="directory-icon"', html)),
-            4,
-            "each SIDA tab keeps its directory icon",
-        )
-        articles = re.findall(r'<article\b[^>]*class="feature-panel"[^>]*>', html)
-        self.assertEqual(len(articles), 4, "the SIDA column keeps one stage per tab")
-        article_ids = [re.search(r'id="([^"]+)"', tag).group(1) for tag in articles]
-        self.assertEqual(article_ids, tab_ids, "each tab controls its own stage")
-        self.assertEqual(
-            sum("hidden" in tag for tag in articles),
-            3,
-            "only the first stage is visible until another tab is selected",
-        )
-        self.assertNotIn("hidden", articles[0])
-
-        engineering = re.search(
-            r'<article[^>]*id="feature-engineering".*?</article>', html, re.S
-        ).group(0)
-        self.assertIn('class="sida-tagcloud sida-wordcloud"', engineering)
-        self.assertIn("data-sida-wordcloud", engineering)
-        workflow = re.search(
-            r'<article[^>]*id="feature-workflow".*?</article>', html, re.S
-        ).group(0)
-        self.assertIn('class="sida-flow"', workflow)
-        self.assertIn("data-sida-flow", workflow)
-        shots = re.findall(
-            r'<figure class="feature-shot[^"]*">.*?<img[^>]*src="([^"]+)"', html, re.S
-        )
-        self.assertEqual(
-            shots,
-            [
-                "assets/illustrations/professional-tools.jpg",
-                "assets/illustrations/multidisciplinary-experts.png",
-            ],
-            "the two media stages keep their product screenshots",
-        )
-
-    def test_price_cards_use_layered_gradients_borders_and_hover(self) -> None:
-        card = find_rules(HOME_CSS, ".plan-mini")[0]
-        fill = squash(background(card))
-        self.assertTrue(
-            fill.startswith("linear-gradient("),
-            f".plan-mini: expected the layered surface gradient, found {fill!r}",
-        )
-        self.assertIn("rgba(155,181,210,.2)", squash(card.get("border", "")), card.get("border"))
-        self.assertIn("inset", card.get("box-shadow", ""), ".plan-mini: expected the inner highlight")
-        self.assert_decl(card, "border-radius", "14px", where=".plan-mini")
-        featured = find_rules(HOME_CSS, ".plan-mini:nth-child(3)")[0]
-        self.assertIn("padding-box", featured.get("background", ""), "featured card gradient frame")
-        self.assertIn("border-box", featured.get("background", ""), "featured card gradient frame")
-        hairline = find_rule(HOME_CSS, ".plan-mini::before")
-        self.assertIn("linear-gradient(", hairline.get("background", ""), "top hairline highlight")
-        glow = find_rule(HOME_CSS, ".plan-mini::after")
-        self.assertIn("radial-gradient(", glow.get("background", ""), "corner glow wash")
-        hover = rule_with(HOME_CSS, ".plan-mini:hover", "transform")
-        self.assert_decl(hover, "transform", "translatey(-4px)", where=".plan-mini:hover lift")
-        self.assertIn("box-shadow", hover, ".plan-mini:hover: expected the deeper shadow")
-
-    def test_currency_and_interval_ride_the_scaled_down_ramp(self) -> None:
-        for selector in (".plan-currency", ".plan-interval"):
-            with self.subTest(selector=selector):
-                sizes = declarations_for(HOME_CSS, selector, "font-size")
-                self.assertIn("15px", sizes, f"{selector}: expected the 15px base size")
-                self.assertEqual(
-                    set(sizes),
-                    {"14px", "15px"},
-                    f"{selector}: HK$ and / month follow the compact ramp, found {sizes}",
-                )
-
-    def test_table_row_labels_use_the_uppercase_treatment(self) -> None:
-        label = find_rules(HOME_CSS, ".plan-table tbody th")[0]
-        self.assert_decl(label, "font-size", "15px", where=".plan-table tbody th")
-        self.assert_decl(label, "font-weight", "600", where=".plan-table tbody th")
-        self.assertIn("letter-spacing", label, ".plan-table tbody th: expect the tracked label")
-        self.assertNotIn(
-            "text-transform",
-            label,
-            "uppercase labels come from the copy, not from a forced transform",
-        )
-        head = find_rules(HOME_CSS, ".plan-table thead th")[0]
-        self.assert_decl(head, "position", "sticky", where=".plan-table thead th")
-        self.assert_decl(head, "top", "0", where=".plan-table thead th")
-        yes = find_rule(HOME_CSS, ".plan-table .yes")
-        self.assertIn("color", yes, ".plan-table .yes: checks keep their accent colour")
+    def test_feature_iframes_fill_the_stage_without_changing_the_workspace_geometry(self) -> None:
+        host = find_rule("sida-panels.css", ".sida-section .feature-panels:has(.feature-embed)")
+        frame = find_rule("sida-panels.css", ".feature-stage > .feature-embed")
+        self.assertEqual(squash(host["aspect-ratio"]), "1140/652")
+        self.assertEqual(squash(frame["aspect-ratio"]), "1140/652")
+        self.assertEqual(frame["width"], "var(--workspace-width, 100%)")
+        self.assertEqual(frame["scale"], "var(--workspace-scale, 1)")
+        self.assertEqual(frame["transform-origin"], "top left")
 
     def test_reduced_motion_disables_card_motion(self) -> None:
         block = media_block(HOME_CSS, "@media(prefers-reduced-motion:reduce)")

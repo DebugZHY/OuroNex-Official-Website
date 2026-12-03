@@ -50,4 +50,6 @@ A page loads `shared.js`, its page dictionary, then `assets/i18n.js`. Account pa
 
 ## Verification
 
+The dictionary audit checks public page HTML and Django templates. The standalone SIDA showcase frames and the sample site inside the showcase ship their own content, outside the website dictionary audit.
+
 After dictionary changes, run the compiler, JavaScript syntax checks, Django checks, and a real-browser pass over English, Simplified Chinese and Traditional Chinese. Check desktop navigation, the open mobile menu, long Chinese headings, form messages and persistence after reload.
