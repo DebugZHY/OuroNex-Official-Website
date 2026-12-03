@@ -1,16 +1,13 @@
 """Email verification for account recovery."""
 
-import logging
 import re
 import secrets
 from datetime import timedelta
 
-from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
-from django.core.mail import send_mail
 from django.core.validators import validate_email
 from django.db import transaction
 from django.db.models import F
@@ -22,17 +19,18 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_post_parameters, sensitive_variables
 from django.views.decorators.http import require_http_methods
 
+from backend.mail import account_email_available, deliver_account_email
+
 from . import security
+from .login_preview import require_preview_unlock
 from .models import AuthToken, PasswordResetCode
 
-LOGGER = logging.getLogger(__name__)
 SEND_SCOPE = 'password-reset-send'
 VERIFY_SCOPE = 'password-reset-verify'
 CODE_LIFETIME = timedelta(minutes=10)
 RESEND_DELAY = timedelta(minutes=1)
 MAX_CODE_ATTEMPTS = 5
 CODE_FORMAT = re.compile(r'[0-9]{6}')
-SMTP_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 FEEDBACK = {
     'sent': 'If this email can be used for recovery, a verification code will be sent.',
     'unavailable': 'Password reset email is temporarily unavailable.',
@@ -41,12 +39,6 @@ FEEDBACK = {
     'invalid_code': 'The code is invalid or expired. Request a new code if needed.',
     'mismatch': 'Passwords do not match.',
 }
-
-
-def email_available():
-    return bool(settings.DEFAULT_FROM_EMAIL and (
-        settings.EMAIL_BACKEND != SMTP_BACKEND or settings.EMAIL_HOST
-    ))
 
 
 def unique_email_user(email):
@@ -67,27 +59,31 @@ def send_reset_code(user):
     issued_at = timezone.now()
     code = f'{secrets.randbelow(1_000_000):06d}'
     digest = code_digest(user, code, issued_at)
-    _, created = PasswordResetCode.objects.get_or_create(
+    challenges = PasswordResetCode.objects.filter(user=user)
+    previous, created = challenges.get_or_create(
         user=user, defaults={'digest': digest, 'issued_at': issued_at},
     )
-    if not created and not PasswordResetCode.objects.filter(
-        user=user, issued_at__lte=issued_at - RESEND_DELAY,
+    if not created and not challenges.filter(
+        issued_at=previous.issued_at, issued_at__lte=issued_at - RESEND_DELAY,
+        digest=previous.digest, attempts=previous.attempts,
     ).update(digest=digest, issued_at=issued_at, attempts=0):
         return
 
-    try:
-        delivered = send_mail(
-            'OuroNex password reset code',
-            f'Your OuroNex verification code is {code}. It expires in 10 minutes.\n\n'
-            'If you did not request a password reset, you can ignore this email.',
-            settings.DEFAULT_FROM_EMAIL,
-            [user.email],
-        )
-    except (OSError, ValueError):
-        delivered = 0
-    if not delivered:
-        PasswordResetCode.objects.filter(user=user, digest=digest).update(digest='')
-        LOGGER.warning('Could not deliver an OuroNex password reset email.')
+    delivered = deliver_account_email(
+        'OuroNex password reset code',
+        f'Your OuroNex verification code is {code}. It expires in 10 minutes.\n\n'
+        'If you did not request a password reset, you can ignore this email.',
+        user.email,
+    )
+    if delivered:
+        return
+
+    # Undo only this send's reservation so retries keep their original code and cooldown.
+    pending = challenges.filter(digest=digest, issued_at=issued_at)
+    if created:
+        pending.delete()
+    else:
+        pending.update(digest=previous.digest, issued_at=previous.issued_at, attempts=previous.attempts)
 
 
 @sensitive_variables('code')
@@ -155,6 +151,7 @@ def check_reset_password(request, email):
 @never_cache
 @sensitive_post_parameters('code', 'password', 'confirmation')
 @require_http_methods(['GET', 'HEAD', 'POST'])
+@require_preview_unlock
 def password_reset(request):
     email = ''
     feedback = ''
@@ -181,7 +178,7 @@ def password_reset(request):
                 feedback = 'invalid_email'
             else:
                 if send:
-                    if email_available():
+                    if account_email_available():
                         user = unique_email_user(email)
                         if user is not None:
                             send_reset_code(user)

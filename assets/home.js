@@ -1,6 +1,6 @@
 // Mount the homepage and expose the scene and navigation controls.
 import { initPointerLight } from './shared/pointer-light.js';
-import { AVAILABLE_SOON_SELECTOR, COMING_SOON_SELECTOR, handleAvailableSoon, handleComingSoon, showAvailableSoon, showComingSoon } from './pages/home/availability.js';
+import { AVAILABLE_SOON_SELECTOR, COMING_SOON_SELECTOR, handleAvailableSoon, handleComingSoon, showAvailableSoon, showComingSoon } from './shared/availability.js';
 import { BACKGROUND_HOST_SELECTOR, BACKGROUND_SOURCES, initSectionBackgrounds, initUnifiedBackgrounds, loadSectionBackgrounds, planSectionBackgrounds, selectBackgroundSource, selectHeroSource } from './pages/home/backgrounds.js';
 import { initBusinessFlow } from './pages/home/business-flow.js';
 import { DEMO_INTERVAL_MS, initHeroDemo, nextDemoIndex } from './pages/home/carousel.js';

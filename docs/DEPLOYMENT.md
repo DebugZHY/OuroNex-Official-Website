@@ -26,6 +26,7 @@ Local URLs:
 - Home: `http://localhost:8000/`
 - Login: `http://localhost:8000/login/`
 - Register: `http://localhost:8000/register/`
+- Reset password: `http://localhost:8000/password-reset/`
 - Dashboard: `http://localhost:8000/dashboard/`
 - Token Usage: `http://localhost:8000/dashboard/usage/`
 - Admin: Sign in at `http://localhost:8000/login/` with an active staff account.
@@ -37,6 +38,15 @@ there is no default production administrator.
 The website sign-in grants administrator access for that browser session and
 redirects staff to `/admin/`. Direct requests require that session, and the
 Django Admin login form is disabled. Django still enforces staff and model permissions.
+
+With no SMTP configuration, development captures registration and password reset
+messages in `outbox/development-mail/` at the repository root. After `migrate`,
+request a code in the form and read the newest `.log` file in that directory.
+Set `OURONEX_DEV_EMAIL_FILE_PATH` to use a different private writable directory.
+A configured capture directory takes precedence over SMTP in development.
+Use only test addresses and remove the captured messages when finished. They
+contain codes and email addresses. The default directory is Git-ignored and
+outside the public file allowlist.
 
 ## Environment configuration
 
@@ -56,22 +66,49 @@ Never commit the resulting `.env`.
 | `OURONEX_TRUSTED_PROXY_IPS` | Proxy addresses allowed to supply forwarded client IPs |
 | `OURONEX_AUTH_MAX_ATTEMPTS` | Failed authentication attempts per scope/IP window |
 | `OURONEX_AUTH_WINDOW_SECONDS` | Authentication throttle window |
-| `OURONEX_AUTH_TOKEN_TTL_SECONDS` | Bearer-token lifetime, default 30 days |
-| `OURONEX_SMTP_HOST` | SMTP relay hostname for password reset emails |
+| `OURONEX_WEB_LOGIN_MODE` | `preview` by default in production and `public` by default in development |
+| `OURONEX_LOGIN_PREVIEW_CODE` | Preview unlock code from the private service environment |
+| `OURONEX_DESKTOP_LOGIN_ENABLED` | `0` or `1`, defaults to `0` in preview and `1` in public mode |
+| `OURONEX_AUTH_TOKEN_TTL_SECONDS` | Lifetime in seconds for newly issued Bearer tokens. The default `0` means no expiry |
+| `OURONEX_SMTP_HOST` | SMTP relay hostname for registration and password reset emails |
 | `OURONEX_SMTP_PORT` | SMTP relay port, default 587 for STARTTLS or 465 for implicit TLS |
 | `OURONEX_SMTP_SECURITY` | `starttls` (default) or `ssl` |
 | `OURONEX_SMTP_USER` | SMTP username, if required by the relay |
 | `OURONEX_SMTP_PASSWORD` | SMTP credential, provided through the server's private environment |
 | `OURONEX_EMAIL_FROM` | Sender address authorized by the provider |
-| `OURONEX_SMTP_AUTH` | Set to `microsoft-oauth` for Exchange Online client credentials |
+| `OURONEX_SMTP_AUTH` | `smtp` (default) or `microsoft-oauth` for Exchange Online client credentials |
 | `OURONEX_SMTP_TENANT_ID` | Microsoft Entra directory (tenant) ID for OAuth |
 | `OURONEX_SMTP_CLIENT_ID` | Microsoft Entra application (client) ID for OAuth |
 | `OURONEX_SMTP_CLIENT_SECRET` | Microsoft Entra client secret value, provided through the server's private environment |
 | `OURONEX_DEV_EMAIL_FILE_PATH` | Development-only directory for capturing test emails locally |
 
-Password reset email requires a configured SMTP transport and sender address in production.
-Run the database migration before enabling the feature. Use a private directory for
-captured development emails, which contain live codes for the local database.
+In production preview mode, configure the preview code only in the private service
+environment, outside the repository and release package. With the code unset,
+account entry stays locked. Enter the code at `/login/` to unlock login,
+registration and password reset for that browser session. Changing or removing
+the code invalidates preview grants. Existing authenticated account and admin
+sessions continue to work. Set `OURONEX_WEB_LOGIN_MODE=public` to open the account
+forms and restart the service after changing environment variables. The shared
+public header shows the account link only to signed-in users in either mode.
+
+Desktop login issues Bearer tokens independently of browser sessions. Set
+`OURONEX_DESKTOP_LOGIN_ENABLED=1` explicitly to issue desktop tokens during
+preview. Existing Bearer tokens remain usable on API endpoints subject to their
+stored expiry, revocation and account status. For local preview testing set
+`OURONEX_WEB_LOGIN_MODE=preview` in the development service environment.
+
+Production needs an SMTP transport and authorized sender before registration and
+password reset can send codes. Run `python manage.py migrate` against the intended
+database and `python manage.py check --deploy` with the service environment.
+An entirely absent mail configuration leaves the rest of the site available.
+The deploy check reports `accounts.W001` and both forms show that email is
+unavailable. Partial or invalid transport configuration stops startup with the
+relevant setting names. `OURONEX_DEV_EMAIL_FILE_PATH` is development-only.
+
+For a standard SMTP relay, supply `OURONEX_SMTP_HOST` and `OURONEX_EMAIL_FROM`.
+Use STARTTLS or implicit TLS according to the relay. Set both `OURONEX_SMTP_USER`
+and `OURONEX_SMTP_PASSWORD` if the relay requires authentication. Leave both
+unset for an authorized relay that accepts connections without credentials.
 
 For Microsoft 365, set `OURONEX_SMTP_AUTH=microsoft-oauth`, set `OURONEX_SMTP_USER`
 to the mailbox that authenticates, and set `OURONEX_EMAIL_FROM` to the authorized
@@ -80,7 +117,15 @@ single-tenant app, grant its Exchange Online `SMTP.SendAsApp` application permis
 admin consent, and register its enterprise application service principal in
 Exchange Online. Grant mailbox access and Send As for the sending mailbox only.
 Confirm SMTP AUTH is allowed for the mailbox. For an alias, enable sending from
-aliases and verify the actual From address in an external recipient's inbox.
+aliases and verify the actual From address in your controlled test inbox before
+opening registration. Keep the client secret in the private service environment.
+
+If the transport fails after startup, the forms return the same send notice for
+all eligible and ineligible addresses. The application logs the mail purpose
+and exception type without logging the recipient, code or provider response.
+A failed send releases the new challenge. A failed recovery resend preserves
+the previous code until its original expiry. The registration form uses its
+normal two-minute resend timer regardless of delivery result.
 
 Production fails closed when required values are missing or unsafe. Secure
 cookies, HTTPS redirects and proxy protocol handling are enabled there; local

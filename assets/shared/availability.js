@@ -1,4 +1,4 @@
-// Handle native availability prompts for homepage controls.
+// Handle native availability prompts for site controls.
 var AVAILABLE_SOON_SELECTOR = '[data-download], [data-available-soon]';
 var COMING_SOON_SELECTOR = '[data-coming-soon]';
 

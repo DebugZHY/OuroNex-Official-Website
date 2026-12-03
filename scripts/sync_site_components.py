@@ -27,7 +27,6 @@ def main():
     manifest = json.loads((ROOT / 'package-manifest.json').read_text(encoding='utf-8'))
     pages = sorted(entry['path'] for entry in manifest['files']
                    if entry['path'].endswith('.html') and not entry['path'].startswith(('assets/', 'workflow-stages/')))
-    pages.append('news/_template.html')
     names = ('language-switcher', 'footer-socials')
     fragments = {name: (COMPONENTS / f'_{name}.html').read_text(encoding='utf-8').strip() for name in names}
     home = (ROOT / 'index.html').read_text(encoding='utf-8')
@@ -53,7 +52,8 @@ def main():
                 if count != 1:
                     raise ValueError(f'expected one {pattern.pattern} in {relative}')
         updated = stamp(updated, 'language-switcher', fragments['language-switcher'])
-        if relative != 'early-access.html':
+        # Early access and the 404 auth-style shell carry no site footer.
+        if relative not in ('early-access.html', '404.html'):
             updated = stamp(updated, 'footer-socials', fragments['footer-socials'])
         updated = updated.replace('\n', newline)
         if updated != original:

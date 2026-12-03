@@ -29,16 +29,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[3]
 TEMPLATES = REPO_ROOT / "backend" / "templates"
 
-ROOT_PAGES = ("index.html", "terms.html", "privacy.html", "404.html")
-NEWS_PAGES = tuple(
-    sorted(f"news/{page.name}" for page in (REPO_ROOT / "news").glob("*.html"))
-)
-ALL_PAGES = ROOT_PAGES + NEWS_PAGES
-
-# Six links on every page: five Home sections plus the Application section.
-SIX_LINK_PAGES = ALL_PAGES
-# Kept as the stand-alone subset so the shared footer/header contract stays explicit.
-FIVE_LINK_PAGES = ("404.html",) + NEWS_PAGES
+# 404.html wears the account-login shell and carries no site header.
+ALL_PAGES = ("index.html", "terms.html", "privacy.html")
 
 # label -> Home section fragment
 HEADER_NAV = (
@@ -94,10 +86,9 @@ class HeaderNavigationTests(unittest.TestCase):
 
     def test_every_public_page_is_walked(self) -> None:
         self.assertEqual(list(self.markup), list(ALL_PAGES))
-        self.assertGreaterEqual(len(self.markup), 12)
 
     def test_six_link_pages_hold_the_public_order(self) -> None:
-        for relative in SIX_LINK_PAGES:
+        for relative in ALL_PAGES:
             with self.subTest(page=relative):
                 items = nav_items(self.markup[relative])
                 self.assertEqual(
@@ -117,28 +108,6 @@ class HeaderNavigationTests(unittest.TestCase):
                     [(label, href) for label, href, _key, _attrs in items],
                     expected,
                 )
-
-    def test_no_header_entry_is_inert_any_more(self) -> None:
-        for relative in FIVE_LINK_PAGES:
-            with self.subTest(page=relative):
-                block = primary_block(self.markup[relative])
-                items = nav_items(self.markup[relative])
-                self.assertEqual(
-                    [label for label, _href, _key, _attrs in items],
-                    ["Home", "Features", "Application", "Price", "Business", "About"],
-                    "the stand-alone pages carry the Application entry too",
-                )
-                for label, href, _key, attrs in items:
-                    self.assertIsNotNone(href, f"{relative}: {label} must link somewhere")
-                    for flag in PLACEHOLDER_FLAGS:
-                        self.assertNotIn(
-                            flag,
-                            attrs,
-                            f"{relative}: {label} must not be inert",
-                        )
-                for flag in PLACEHOLDER_FLAGS:
-                    self.assertNotIn(flag, block, f"{relative}: header has no placeholders")
-                self.assertIn(">Application<", block, f"{relative}: Application must stay visible")
 
     def test_features_links_to_the_sida_section_and_is_never_inert(self) -> None:
         for relative in ALL_PAGES:

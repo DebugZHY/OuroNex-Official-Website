@@ -181,34 +181,16 @@ class AuthHeaderMarkupTest(unittest.TestCase):
         )
         self.assertEqual(home_items, [(key, label) for _, key, label in items])
 
-    def test_header_carries_one_login_capsule(self) -> None:
-        self.assertIn('<a data-signin="" href="/login/">', self.header)
-        self.assertIn(
-            '<span data-i18n="shared.log-in.f7c400">Log in</span>', self.header
-        )
-        self.assertNotIn(
-            "data-register",
-            self.header,
-            "the filled Register pill is retired from the header",
-        )
-        home_secondary = re.search(
-            r'<div class="nav-secondary">(.*?)</div>\s*</nav>', self.index_header, re.S
-        )
-        self.assertIsNotNone(home_secondary)
-        for fragment in (
-            '<a data-signin="" href="/login/">',
-            '<span data-i18n="shared.log-in.f7c400">Log in</span>',
-        ):
-            self.assertIn(
-                fragment,
-                home_secondary.group(1),
-                "the auth header must repeat the Home capsule markup byte for byte",
-            )
-        self.assertNotIn(
-            "data-register",
-            home_secondary.group(1),
-            "the home header must not keep a Register pill",
-        )
+    def test_shared_headers_start_with_a_hidden_account_link(self) -> None:
+        pages = [REPO_ROOT / name for name in ("index.html", "terms.html", "privacy.html")]
+        headers = {"Django": self.header}
+        for path in pages:
+            headers[str(path.relative_to(REPO_ROOT))] = path.read_text(encoding="utf-8").split("</header>")[0]
+        for name, header in headers.items():
+            with self.subTest(page=name):
+                self.assertEqual(header.count('<a data-signin="" hidden></a>'), 1)
+                self.assertNotIn('href="/login/"', header)
+                self.assertNotIn('data-register', header)
 
 
 class AuthHeaderStyleTest(unittest.TestCase):

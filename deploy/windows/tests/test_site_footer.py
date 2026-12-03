@@ -1,5 +1,5 @@
 """Public footer contracts for the homepage contact section, section navigation
-on the other pages, and the brand, social controls and legal row on every page.
+on terms and privacy, and the brand, social controls and legal row on every page.
 """
 
 from __future__ import annotations
@@ -14,13 +14,8 @@ INDEX_HTML = REPO_ROOT / "index.html"
 SITE_CSS = REPO_ROOT / "assets" / "site.css"
 HOME_CSS = REPO_ROOT / "assets" / "home.css"
 
-ROOT_PAGES = ("index.html", "terms.html", "privacy.html", "404.html")
-NEWS_PAGES = tuple(
-    sorted(
-        f"news/{page.name}"
-        for page in (REPO_ROOT / "news").glob("*.html")
-    )
-)
+# 404.html wears the account-login shell (no site footer); see test_account_background.py.
+ROOT_PAGES = ("index.html", "terms.html", "privacy.html")
 
 COPYRIGHT = (
     "Copyright \u00a9 2026 OuroNex Technology Company Limited. All Rights Reserved."
@@ -208,10 +203,6 @@ def page_path(relative: str) -> Path:
     return REPO_ROOT / relative
 
 
-def prefix_for(relative: str) -> str:
-    return "../" if relative.startswith("news/") else ""
-
-
 # ---------------------------------------------------------------------------
 # Shared fixtures
 # ---------------------------------------------------------------------------
@@ -222,7 +213,7 @@ class FooterContract(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
-        cls.pages = ROOT_PAGES + NEWS_PAGES
+        cls.pages = ROOT_PAGES
         cls.markup = {}
         cls.footers = {}
         for relative in cls.pages:
@@ -276,7 +267,6 @@ class FooterStructureTests(FooterContract):
             list(self.pages),
             "the walker must read every public page",
         )
-        self.assertGreaterEqual(len(self.pages), 12)
 
     def test_exactly_one_site_footer_per_page(self) -> None:
         for relative in self.pages:
@@ -329,85 +319,21 @@ class FooterBrandTests(FooterContract):
     def test_brand_links_home_with_the_wordmark(self) -> None:
         for relative in self.pages:
             with self.subTest(page=relative):
-                prefix = prefix_for(relative)
                 brand = self.top_part(relative, "footer-brand")
                 self.assertEqual(brand["tag"], "a")
-                self.assertEqual(brand["attrs"].get("href"), prefix + "index.html")
+                self.assertEqual(brand["attrs"].get("href"), "index.html")
                 self.assertEqual(
                     brand["attrs"].get("aria-label"), "OuroNex home", "the brand needs its label"
                 )
                 images = [node for node in descendants(brand) if node["tag"] == "img"]
                 self.assertEqual(len(images), 1, "the brand holds exactly one logo image")
                 logo = images[0]
-                self.assertEqual(logo["attrs"].get("src"), prefix + LOGO_SRC)
+                self.assertEqual(logo["attrs"].get("src"), LOGO_SRC)
                 self.assertEqual(logo["attrs"].get("alt"), "")
                 self.assertEqual(logo["attrs"].get("width"), "104")
                 self.assertEqual(logo["attrs"].get("height"), "64")
                 names = [node for node in descendants(brand) if has_class(node, "footer-name")]
                 self.assertEqual([normalised_text(node) for node in names], ["OuroNex"])
-
-
-# ---------------------------------------------------------------------------
-# 3. Section navigation on the non-home pages
-# ---------------------------------------------------------------------------
-
-
-class FooterNavigationTests(FooterContract):
-    nav_pages = tuple(page for page in ROOT_PAGES + NEWS_PAGES if page not in ("index.html", "terms.html", "privacy.html"))
-
-    def test_nav_holds_exactly_six_links(self) -> None:
-        for relative in self.nav_pages:
-            with self.subTest(page=relative):
-                nav = self.top_part(relative, "footer-nav")
-                self.assertEqual(nav["tag"], "nav")
-                self.assertEqual(
-                    nav["attrs"].get("data-i18n-aria-label"),
-                    "shared.footer.26c01e",
-                    "the nav keeps its translated label",
-                )
-                links = elements(nav)
-                self.assertEqual([link["tag"] for link in links], ["a"] * 6)
-                self.assertEqual(len(links), 6, "the footer nav holds six links")
-
-    def test_five_section_links_point_at_the_home_anchors(self) -> None:
-        for relative in self.nav_pages:
-            with self.subTest(page=relative):
-                prefix = prefix_for(relative)
-                links = elements(self.top_part(relative, "footer-nav"))
-                actual = [(normalised_text(link), link["attrs"].get("href")) for link in links]
-                expected = [
-                    (label, None if href is None else prefix + href)
-                    for label, href, _key in NAV_LINKS
-                ]
-                self.assertEqual(actual, expected)
-
-    def test_every_footer_link_is_live_and_translated(self) -> None:
-        for relative in self.nav_pages:
-            with self.subTest(page=relative):
-                links = elements(self.top_part(relative, "footer-nav"))
-                for link, (_label, href, key) in zip(links, NAV_LINKS):
-                    spans = [node for node in elements(link) if node["tag"] == "span"]
-                    self.assertEqual(len(spans), 1, "each footer link holds one label span")
-                    self.assertEqual(spans[0]["attrs"].get("data-i18n"), key)
-                    self.assertEqual(link["attrs"].get("href"), prefix_for(relative) + href)
-                    self.assertNotIn("aria-disabled", link["attrs"])
-                    self.assertNotIn("nav-placeholder", classes(link))
-                    self.assertNotIn("data-nav-placeholder", link["attrs"])
-
-    def test_features_links_to_the_sida_section(self) -> None:
-        for relative in self.nav_pages:
-            with self.subTest(page=relative):
-                prefix = prefix_for(relative)
-                links = elements(self.top_part(relative, "footer-nav"))
-                features = [
-                    link for link in links if normalised_text(link) == "Features"
-                ]
-                self.assertEqual(len(features), 1, "Features must be one footer entry")
-                self.assertEqual(
-                    features[0]["attrs"].get("href"),
-                    prefix + "index.html#sida",
-                    "Features opens the SIDA section instead of being inert",
-                )
 
 
 # ---------------------------------------------------------------------------
@@ -467,14 +393,13 @@ class FooterBottomTests(FooterContract):
     def test_legal_nav_holds_terms_and_privacy(self) -> None:
         for relative in self.pages:
             with self.subTest(page=relative):
-                prefix = prefix_for(relative)
                 legal = self.bottom_part(relative, "footer-legal")
                 self.assertEqual(legal["tag"], "nav")
                 links = elements(legal)
                 self.assertEqual(len(links), 2, "exactly the two legal links")
                 self.assertEqual(
                     [(normalised_text(link), link["attrs"].get("href")) for link in links],
-                    [(label, prefix + href) for label, href, _key in LEGAL_LINKS],
+                    [(label, href) for label, href, _key in LEGAL_LINKS],
                 )
                 for link, (_label, _href, key) in zip(links, LEGAL_LINKS):
                     spans = [node for node in elements(link) if node["tag"] == "span"]

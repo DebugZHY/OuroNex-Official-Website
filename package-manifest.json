@@ -3,9 +3,9 @@
   "files": [
     {
       "path": "404.html",
-      "bytes": 7360,
-      "sha256": "34216df8017dbab0ddd760122b3749371d5902799237ede5e356b3294801b288",
-      "size": 7360
+      "bytes": 3839,
+      "sha256": "a70f2dc67d2801d8cd02ed6ae3d4852263513894f7e8c4bdf073d6fd91d4c649",
+      "size": 3839
     },
     {
       "path": "SIDA-Logo-3D/建造者机器人立体图标.glb",
@@ -225,15 +225,15 @@
     },
     {
       "path": "assets/home.css",
-      "bytes": 54962,
-      "sha256": "7847a11ba026300b0c81e15a7962eb5468aa799f03efb4f01595643e97a554ff",
-      "size": 54962
+      "bytes": 54693,
+      "sha256": "777cdd2a59a374916e80f86d87e445f8d542ac2ad3bf2e3d679adc15053ec799",
+      "size": 54693
     },
     {
       "path": "assets/home.js",
-      "bytes": 11658,
-      "sha256": "b144ea79dd3acc502216d3d087b9c4744ac0b8c069078478e42e62a8f74ec9a2",
-      "size": 11658
+      "bytes": 11654,
+      "sha256": "50462726d115f2f2bd77f79db6d952628de7342fb3044f0f04256978ac02aee1",
+      "size": 11654
     },
     {
       "path": "assets/i18n.css",
@@ -249,9 +249,9 @@
     },
     {
       "path": "assets/i18n/404.js",
-      "bytes": 1424,
-      "sha256": "482b947b30b626ffbd222ced5a6a52c6053a32755b87e2554f6a0717eb699a49",
-      "size": 1424
+      "bytes": 1110,
+      "sha256": "5a50b7f765f72cdad11f81d78fc5c8a4b9e9fcb9707006d2363f998791329cc6",
+      "size": 1110
     },
     {
       "path": "assets/i18n/account-dashboard.js",
@@ -261,9 +261,9 @@
     },
     {
       "path": "assets/i18n/account-login.js",
-      "bytes": 2832,
-      "sha256": "a86f0a0488a1e5344dab165ccb0e4a3a731b0d0b8016d2b9000bc656f0bddb75",
-      "size": 2832
+      "bytes": 3918,
+      "sha256": "3f57e493cf2fb49b7c0ae9fcdff04793c326aa95eef413155a73697415e88ab3",
+      "size": 3918
     },
     {
       "path": "assets/i18n/account-profile.js",
@@ -302,58 +302,10 @@
       "size": 38029
     },
     {
-      "path": "assets/i18n/news-template.js",
-      "bytes": 1568,
-      "sha256": "33f8db74b2dfe971a8a7487292518c99e7213498631d4e2058663abc5a5c72b6",
-      "size": 1568
-    },
-    {
       "path": "assets/i18n/privacy.js",
       "bytes": 107893,
       "sha256": "a4046de87c0091e1c3c221253bd5eec750af74b06b1f1a58c12b6a43f79223b4",
       "size": 107893
-    },
-    {
-      "path": "assets/i18n/sample-drawings-as-engineer.js",
-      "bytes": 9106,
-      "sha256": "d3f6b6c6dafaf2363cb776b9c09a8bb36fb06eaeb2fd86d8d3269ff2a02d8072",
-      "size": 9106
-    },
-    {
-      "path": "assets/i18n/sample-hong-kong-gba.js",
-      "bytes": 8519,
-      "sha256": "7828acf6082bed803ff063dc201d8b87364e1d9f570cb3e27cd5b0589d9ce146",
-      "size": 8519
-    },
-    {
-      "path": "assets/i18n/sample-llm-drawing-review.js",
-      "bytes": 8540,
-      "sha256": "6e522dbd20ba00f17b96380a2e1ce8729cd67c021cbdb4242126b90f2506d4a5",
-      "size": 8540
-    },
-    {
-      "path": "assets/i18n/sample-pilot-to-practice.js",
-      "bytes": 8189,
-      "sha256": "d1ad4304661d6b23699ba74a3525aca3b003ea3f3c9b607dab5693e4960fb225",
-      "size": 8189
-    },
-    {
-      "path": "assets/i18n/sample-review-as-product.js",
-      "bytes": 8514,
-      "sha256": "4994bae18c58f19f69194596f1f49cb449e2dbaffcff0a4cd4c46179156e4b3f",
-      "size": 8514
-    },
-    {
-      "path": "assets/i18n/sample-sida-2026.js",
-      "bytes": 9315,
-      "sha256": "5e8bc7cac59e8ee6a469704b7f4e038addb2c1ac0037855170f384cac5a013c7",
-      "size": 9315
-    },
-    {
-      "path": "assets/i18n/sample-soda-assumptions.js",
-      "bytes": 9017,
-      "sha256": "60fdd016b448bf6f21efc13e74a27b7d2e82a4c40ffcd51797c60d0fff350f0a",
-      "size": 9017
     },
     {
       "path": "assets/i18n/shared.js",
@@ -441,15 +393,15 @@
     },
     {
       "path": "assets/site.css",
-      "bytes": 21850,
-      "sha256": "7fd429a374c84bc52559a2bd4e5ac18e9ea41c6920621f2f78f2609c05fb98f3",
-      "size": 21850
+      "bytes": 20841,
+      "sha256": "882b2c90ee4de2f4f72ce991725ed5529afd5f8cc65adb1b5807143785b68be3",
+      "size": 20841
     },
     {
       "path": "assets/site.js",
-      "bytes": 847,
-      "sha256": "0517b625b299fec18ac1eee6b475092080c78343fc3624ba535756a7896e3317",
-      "size": 847
+      "bytes": 843,
+      "sha256": "01b55f9ed3fc72d850ff46b1ee083d328ba2415e04d5d05438955e51f7a579d5",
+      "size": 843
     },
     {
       "path": "assets/solutions.css",
@@ -477,57 +429,15 @@
     },
     {
       "path": "index.html",
-      "bytes": 31773,
-      "sha256": "736afbfd9291b2ed35510b55a140b001c2ef967e779ee90524251e02495210e3",
-      "size": 31773
-    },
-    {
-      "path": "news/sample-drawings-as-engineer.html",
-      "bytes": 13638,
-      "sha256": "a541bc1c68f0315cd2e36e6c6cfc0730501ce713b58e76ba0a117faa93d749f3",
-      "size": 13638
-    },
-    {
-      "path": "news/sample-hong-kong-gba.html",
-      "bytes": 13337,
-      "sha256": "965b7da719db4819808bdc8e7a86d703bee7e9b13f42cafbdd916aa0d529ae7d",
-      "size": 13337
-    },
-    {
-      "path": "news/sample-llm-drawing-review.html",
-      "bytes": 13493,
-      "sha256": "1242c42ff04bb742903be341697f984df21299b06598358310ed74bac68d0240",
-      "size": 13493
-    },
-    {
-      "path": "news/sample-pilot-to-practice.html",
-      "bytes": 13281,
-      "sha256": "e27a71fe08a2689ae1a31e2d690432da8b1ffbc275792233242e3e70552334b6",
-      "size": 13281
-    },
-    {
-      "path": "news/sample-review-as-product.html",
-      "bytes": 13473,
-      "sha256": "b8096036787f756e9cc0e0ad1e9e620364d3133b6497db66db321465c81093ab",
-      "size": 13473
-    },
-    {
-      "path": "news/sample-sida-2026.html",
-      "bytes": 13579,
-      "sha256": "50d924de79c2ff7cc6054168625f6553c007c55088b1bed66b519fc5a5bfcc70",
-      "size": 13579
-    },
-    {
-      "path": "news/sample-soda-assumptions.html",
-      "bytes": 13736,
-      "sha256": "0a4efc73827dc0a69faaa9cd96f5114073a9616f0290b86c01a8c0c70b33daff",
-      "size": 13736
+      "bytes": 31619,
+      "sha256": "5e198c9e0888ea88fa343b9c93f1ccb2973c668c7efad8c131a919c4e93050c9",
+      "size": 31619
     },
     {
       "path": "privacy.html",
-      "bytes": 58094,
-      "sha256": "2cb94a23ec2b9d7c140ab665195566e11c7452ba10c86a124dfe00091d694166",
-      "size": 58094
+      "bytes": 58027,
+      "sha256": "e2d1dfa1a269a8533f1f32a7b0bbdd70869f56c0704e7168633ae5150bb80c91",
+      "size": 58027
     },
     {
       "path": "robots.txt",
@@ -543,15 +453,15 @@
     },
     {
       "path": "sitemap.xml",
-      "bytes": 1230,
-      "sha256": "e5b7906c83c7de64620eacadb464389a5e64fdadad2f0ac6b5c202d536724910",
-      "size": 1230
+      "bytes": 392,
+      "sha256": "0641fc1890f9610cb869040ce194ee281cca1395ec18c57fc7eca59ad103faba",
+      "size": 392
     },
     {
       "path": "terms.html",
-      "bytes": 64551,
-      "sha256": "c1ceb8ba6c6a7ff7ba83374f6d4370fa5d7b740424a4af378b7ae0d37aa1d0bf",
-      "size": 64551
+      "bytes": 64484,
+      "sha256": "364f42db34332927084b9720ce3258e9607acd5bcf6f18e63382b7f617b1d89f",
+      "size": 64484
     },
     {
       "path": "workflow-stages/features/SIDA-logo-flow.html",
@@ -927,15 +837,15 @@
     },
     {
       "path": "assets/pages/auth/forms.css",
-      "bytes": 8624,
-      "sha256": "82e7c96560e9939444ee92619c96f6c7c6a117b13a854aeb07a7c01fa1e5e373",
-      "size": 8624
+      "bytes": 9235,
+      "sha256": "e7d567af9c0b3eb8dcd92a3e7a5bbffdc10e11dddfe500cb5d8c136bf821623e",
+      "size": 9235
     },
     {
       "path": "assets/pages/auth/forms.js",
-      "bytes": 7215,
-      "sha256": "26fa90ce3724d2e1daba29c0b42166207861d0b9c72c75650a9bd7cdc2883b85",
-      "size": 7215
+      "bytes": 6932,
+      "sha256": "885860a297944d93770da607e84c0f674599a56d0400abf34e0d90cde99eab77",
+      "size": 6932
     },
     {
       "path": "assets/pages/home/application-tabs.js",
@@ -944,10 +854,10 @@
       "size": 2367
     },
     {
-      "path": "assets/pages/home/availability.js",
-      "bytes": 2121,
-      "sha256": "5629def4cb2c7263d268dd7c5e0edfd46904166efddff9a3ddd0611dd15742e6",
-      "size": 2121
+      "path": "assets/shared/availability.js",
+      "bytes": 2117,
+      "sha256": "f4cab388a85565adadbfb7abc7d1daedea541f13503787d8c58ef0c279f36c35",
+      "size": 2117
     },
     {
       "path": "assets/pages/home/backgrounds.js",
@@ -1029,9 +939,9 @@
     },
     {
       "path": "assets/shared/session-link.js",
-      "bytes": 4523,
-      "sha256": "684d078417478d6c2e5e9722280a03b061fe68039f2b388fbc07cb2b8fa9a402",
-      "size": 4523
+      "bytes": 4262,
+      "sha256": "17c0c15490df1f7f2a416677da379ab7c47601fc7deaefa9c81ae8e4d0b78f1f",
+      "size": 4262
     },
     {
       "path": "assets/shared/tabs.js",
@@ -1887,9 +1797,9 @@
     },
     {
       "path": "assets/sida-bot-demo/bot/viewer3d.js",
-      "bytes": 819960,
-      "sha256": "1b7007974bc8a53aa9b779bf9f8624d16fce958511bed887a86566446518f8dd",
-      "size": 819960
+      "bytes": 819968,
+      "sha256": "7004db549647eb2153e1b7f597d1d3b5610ca3ac283d214ce19f29bd31278619",
+      "size": 819968
     },
     {
       "path": "assets/sida-bot-demo/index.html",

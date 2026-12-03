@@ -10,6 +10,41 @@ window.OuroNexI18n = Object.assign(window.OuroNexI18n || {}, {
     "zh-CN": "登录",
     "zh-TW": "登入"
   },
+  "account-login.preview-title": {
+    "en": "Login preview — OuroNex",
+    "zh-CN": "登录预览 — OuroNex",
+    "zh-TW": "登入預覽 — OuroNex"
+  },
+  "account-login.preview-heading": {
+    "en": "Login preview",
+    "zh-CN": "登录预览",
+    "zh-TW": "登入預覽"
+  },
+  "account-login.preview-code": {
+    "en": "Preview code",
+    "zh-CN": "预览口令",
+    "zh-TW": "預覽通行碼"
+  },
+  "account-login.preview-continue": {
+    "en": "Continue",
+    "zh-CN": "继续",
+    "zh-TW": "繼續"
+  },
+  "account-login.preview-unavailable": {
+    "en": "Account login is currently unavailable.",
+    "zh-CN": "账户登录暂未开放。",
+    "zh-TW": "帳戶登入暫未開放。"
+  },
+  "account-login.preview-limited": {
+    "en": "Too many attempts. Please try again later.",
+    "zh-CN": "尝试次数过多，请稍后再试。",
+    "zh-TW": "嘗試次數過多，請稍後再試。"
+  },
+  "account-login.preview-invalid": {
+    "en": "The preview code is incorrect.",
+    "zh-CN": "预览口令不正确。",
+    "zh-TW": "預覽通行碼不正確。"
+  },
   "account-login.password-login": {
     "en": "Account login",
     "zh-CN": "账号密码登录",

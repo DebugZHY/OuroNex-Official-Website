@@ -27,7 +27,7 @@ Successful response, HTTP 200:
     {
       "access_token": "onx_example_token_returned_once",
       "token_type": "Bearer",
-      "expires_in": 2592000,
+      "expires_in": null,
       "user": {
         "uid": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
         "username": "example-user",
@@ -37,7 +37,12 @@ Successful response, HTTP 200:
       }
     }
 
-`expires_in` is measured in seconds. The default lifetime is 30 days. `uid` and `plan` can be `null`; `phone` can be an empty string. The raw token is returned only in this response. Django stores only its SHA-256 hash.
+`expires_in` is `null` for tokens with no expiry, the default for newly issued
+tokens. If the service sets a positive lifetime, the value is the remaining time
+in seconds. Consumers should handle both values and use `invalid_token` from the
+API to detect a token that is no longer valid. `uid` and `plan` can be `null`.
+`phone` can be an empty string. Django returns the raw token only at issuance
+and stores its SHA-256 hash.
 
 ## GET /api/v1/auth/me/
 
@@ -87,6 +92,7 @@ Error responses have a stable envelope:
 | 400 | `invalid_json` | The body is not valid JSON or is not a JSON object. |
 | 401 | `invalid_credentials` | Username/password authentication failed. |
 | 401 | `invalid_token` | The Bearer token is missing, unknown, expired, revoked, or belongs to an inactive user. |
+| 403 | `desktop_login_disabled` | Desktop token issuance is disabled by the service. It defaults to disabled during production web preview. |
 | 405 | `method_not_allowed` | The endpoint was called with the wrong HTTP method. |
 | 429 | `too_many_requests` | The login scope/IP exceeded its failed-attempt window. |
 
@@ -121,8 +127,19 @@ The application should ignore unknown user fields and must never depend on Djang
 
 ## Operations
 
-Set `OURONEX_AUTH_TOKEN_TTL_SECONDS` to change the token lifetime. Apply migrations
-as part of a stopped-service release:
+Set `OURONEX_AUTH_TOKEN_TTL_SECONDS` to a positive number of seconds to give newly
+issued tokens a deadline. Omit it or set `0` for no expiry. Restart the service
+to load configuration changes. Each token keeps the expiry it was issued with,
+including existing tokens migrated from the previous schema. Logout and password
+reset still revoke the applicable tokens, and inactive accounts cannot use their
+tokens.
+
+Staff with the Auth token change permission can edit one token’s `Expires at`
+in Django admin. Locate the record using its ID or the account and issue time.
+Clear the date and time for no expiry. The admin form exposes neither the raw
+token nor its hash and keeps revocation read-only.
+
+Apply migrations as part of a stopped-service release:
 
     python manage.py migrate
 

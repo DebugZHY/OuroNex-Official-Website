@@ -72,15 +72,9 @@ const styleAvatar = image => {
 const setSignedIn = (link, user) => {
   const username = typeof user.username === 'string' ? user.username.trim() : '';
   if (!username) return;
-  /* A signed-in visitor sees an avatar in place of the Log in capsule. */
   const avatar = safeAvatarUrl(user.avatar);
   link.setAttribute('href', '/dashboard/');
   link.classList.add('is-authenticated');
-  link.removeAttribute('data-i18n');
-  link.removeAttribute('data-i18n-dynamic');
-  delete link.dataset.i18nDynamicKey;
-  link.removeAttribute('data-i18n-aria-label');
-  link.removeAttribute('data-i18n-title');
   link.setAttribute('aria-label', username);
   link.setAttribute('title', username);
 
@@ -98,9 +92,10 @@ const setSignedIn = (link, user) => {
     }, { once: true });
     link.replaceChildren(image);
     image.src = avatar;
-    return;
+  } else {
+    link.replaceChildren(makeInitials(username));
   }
-  link.replaceChildren(makeInitials(username));
+  link.hidden = false;
 };
 export const loadSignedInUser = () => {
   const links = [...document.querySelectorAll('[data-signin]')];
@@ -117,6 +112,6 @@ export const loadSignedInUser = () => {
     if (!payload || !payload.user || typeof payload.user !== 'object') return;
     links.forEach(link => setSignedIn(link, payload.user));
   }).catch(() => {
-    /* Anonymous and offline visitors keep the normal Log in destination. */
+    /* The account link stays hidden when the session cannot be confirmed. */
   });
 };

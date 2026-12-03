@@ -124,8 +124,9 @@ class UnifiedBackgroundSourceTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         gateway = HOME_JS.read_text(encoding="utf-8")
         pages = HOME_JS.parent / "pages" / "home"
+        shared = HOME_JS.parent / "shared"
         cls.source = "\n".join(path.read_text(encoding="utf-8") for path in (
-            HOME_JS, pages / "availability.js", pages / "backgrounds.js", pages / "sections.js",
+            HOME_JS, shared / "availability.js", pages / "backgrounds.js", pages / "sections.js",
             HOME_JS.parent / "shared" / "backgrounds.js",
         ))
         cls.index = INDEX_HTML.read_text(encoding="utf-8")

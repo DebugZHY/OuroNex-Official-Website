@@ -361,6 +361,12 @@ The launcher rejects any value that still looks like a template placeholder
 non-sensitive summary (`secret key: set, N characters, value hidden`) and the
 loopback health command; it never prints a setting value.
 
+Configure one account mail transport in the same private file before opening
+registration or password reset. The commented SMTP and Microsoft 365 examples
+in `.env.example` list the relevant settings. `manage.py check --deploy` reports
+`accounts.W001` when account email is disabled. See the transport and Exchange
+permissions in [DEPLOYMENT.md](DEPLOYMENT.md#environment-configuration).
+
 Install the service with WinSW (elevated; the XML is an example, not an installed
 service), running it under the dedicated account from section 3:
 

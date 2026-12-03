@@ -1,5 +1,7 @@
 # OuroNex 腾讯云轻量服务器部署包
 
+账户部署需要另行授权，见[未来启用 Django 账户](DJANGO-ACCOUNTS.md)。下文的 IP、端口与发布包日期记录的是原静态发布场景，当前域名站点的绑定、证书和路由以获准部署时的配置为准。
+
 ## 目标
 
 把当前 OuroNex 静态网站发布到腾讯云轻量应用服务器：
@@ -18,6 +20,7 @@
 
 - deploy-ouronex.sh：在已有 Nginx 站点上备份并复制静态包；不修改 Nginx 配置。
 - nginx-ouronex.conf：仅在没有现成站点、需要新建 Nginx server 时使用。
+- `nginx-ouronex-accounts.conf`、`nginx-ouronex-django-proxy.conf`：未来在现有 HTTPS 站点中启用账户时使用的示例片段，随运维配置单独交付。
 - 部署包（在服务器外生成）：ouronex-public-20261108.tar.gz 和 .zip，内含 public/、本脚本、Nginx 示例和校验和。
 
 发布包使用 package-manifest 生成，共 139 个文件；package-manifest.json、backend、deploy、_scratch、node_modules 均不进入 public。
@@ -43,7 +46,7 @@
     ls -la /www/wwwroot 2>/dev/null || true
     ps -ef | grep -E '[n]ginx|[a]pache|[h]ttpd'
 
-找到当前返回 OuroNex 旧页面的 server 的 root。后面的 WEB_ROOT 就是该目录，例如：
+当前生产站点使用 `/opt/ouronex-official-website/current/public`。未来账户部署沿用此公开目录。以下为其他静态站点可能使用的路径示例：
 
     /www/wwwroot/ouronex
     /www/wwwroot/150.109.55.6
@@ -153,7 +156,7 @@
 
 ## 重要限制
 
-- 交付包是纯静态网站。首页的 Log in 已隐藏；/login/、/dashboard/、/api/v1/... 等后端路由不会由静态包提供。如果要把账号/早鸟表单接到服务器端，需要另外部署 Django/Waitress + 反向代理，不能只替换静态文件。
-- early-access 表单目前是浏览器端本地确认，不会提交到服务器。
+- 静态交付包只提供 `public/` 里的文件。账户页面和 API 需要另行接入 Django/Waitress。
+- 当前源码的 early-access 表单依赖 `POST /api/v1/early-access/`。静态交付只提供页面和资源，提交结果取决于该接口是否单独接入。
 - 空白口令页是前端遮挡，不是真正的访问控制；口令写在 gate.js 中，查看源码或开发者工具可以绕过。若要真正防止未授权访问，需要 Nginx auth、Cloudflare Access 或其他服务端认证。
-- 当前 443 未开放，先使用 http://150.109.55.6/。正式对外建议绑定域名并配置 HTTPS，之后再处理 canonical、CSP 和证书。
+- 上述直接访问 IP 的步骤用于原 HTTP 静态部署。域名的 HTTPS 入口见[账户部署说明](DJANGO-ACCOUNTS.md)。

@@ -131,6 +131,33 @@ class AuthBackgroundMarkupTest(unittest.TestCase):
                 )
 
 
+class NotFoundShellTest(unittest.TestCase):
+    """The static 404 page reuses the account-login shell verbatim."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.html = read(REPO_ROOT / "404.html")
+
+    def test_404_mounts_the_auth_background_before_main(self) -> None:
+        html = self.html
+        layer = '<div aria-hidden="true" class="auth-background" data-auth-background></div>'
+        self.assertIn('<body class="auth-page"', html)
+        self.assertEqual(html.count(layer), 1)
+        self.assertEqual(html.count(SCRIPT_TAG), 1)
+        self.assertLess(html.index(layer), html.index("<main"))
+
+    def test_404_keeps_brand_card_home_link_and_language_switcher(self) -> None:
+        main = self.html.split('<main class="auth-main" id="main">', 1)[1].split("</main>", 1)[0]
+        self.assertIn('class="brand auth-login-brand"', main)
+        self.assertIn('class="card"', main)
+        self.assertIn('class="notfound-code">404<', main)
+        self.assertIn('<a class="notfound-home" href="/">', main)
+        self.assertIn('class="language-switcher"', main)
+        self.assertNotIn('class="site-header"', self.html)
+        self.assertNotIn('class="site-footer"', self.html)
+        self.assertIn('class="auth-copyright"', self.html)
+
+
 class AuthBackgroundScriptTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:

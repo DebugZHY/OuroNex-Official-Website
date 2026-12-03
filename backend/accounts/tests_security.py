@@ -19,12 +19,13 @@ from unittest.mock import patch
 from django.contrib.auth.models import User
 from django.core import mail
 from django.core.cache import cache
+from django.db import IntegrityError
 from django.test import Client, RequestFactory, TestCase, modify_settings, override_settings
 from django.utils import timezone
 
 from . import security
-from .models import Profile, RegistrationEmailCode
-from .registration_email import CODE_SENT, INVALID_CODE
+from .models import Profile, RegistrationEmailCode, Subscription
+from .registration_email import CODE_SENT, INVALID_CODE, MAIL_UNAVAILABLE
 
 CSRF_MIDDLEWARE = 'django.middleware.csrf.CsrfViewMiddleware'
 CSRF_ONLY = modify_settings(MIDDLEWARE={'append': CSRF_MIDDLEWARE})
@@ -165,8 +166,51 @@ class RegistrationEmailTests(TestCase):
         self.assertEqual(len(mail.outbox), 1)
         response = self.client.post('/register/', {**self.fields, 'code': code})
         self.assertRedirects(response, '/dashboard/', fetch_redirect_response=False)
-        self.assertTrue(User.objects.filter(email=self.email).exists())
+        user = User.objects.get(email=self.email)
+        self.assertEqual(self.client.session['_auth_user_id'], str(user.pk))
+        self.assertTrue(user.check_password(self.fields['password']))
+        self.assertTrue(Profile.objects.filter(user=user).exists())
+        self.assertTrue(Subscription.objects.filter(user=user, plan__name='free').exists())
         self.assertEqual(RegistrationEmailCode.objects.get(email=self.email).digest, '')
+
+    @override_settings(EMAIL_BACKEND='django.core.mail.backends.smtp.EmailBackend', EMAIL_HOST='')
+    def test_unconfigured_transport_reports_unavailable(self):
+        response = self.client.post('/register/', {'action': 'send', 'email': self.email})
+        self.assertContains(response, MAIL_UNAVAILABLE)
+        self.assertNotIn('registration_email_timer', self.client.session)
+        self.assertFalse(RegistrationEmailCode.objects.exists())
+
+    def test_delivery_failure_clears_reservation_and_allows_retry(self):
+        with patch('backend.mail.send_mail', side_effect=OSError('simulated outage')):
+            with self.assertLogs('backend.mail', level='WARNING') as logs:
+                response = self.client.post('/register/', {'action': 'send', 'email': self.email})
+        self.assertContains(response, CODE_SENT)
+        self.assertNotIn(self.email, ' '.join(logs.output))
+        self.assertNotIn('simulated outage', ' '.join(logs.output))
+        self.assertFalse(RegistrationEmailCode.objects.exists())
+        code = self.send_code()
+        self.assertRedirects(self.client.post('/register/', {**self.fields, 'code': code}), '/dashboard/', fetch_redirect_response=False)
+
+    def test_registered_email_has_the_same_send_notice_without_sending_mail(self):
+        User.objects.create_user('existing', self.email.upper(), 'AlreadyRegistered-97!')
+        with patch('backend.mail.send_mail') as send:
+            response = self.client.post('/register/', {'action': 'send', 'email': self.email})
+        self.assertContains(response, CODE_SENT)
+        self.assertIn('registration_email_timer', self.client.session)
+        send.assert_not_called()
+
+    def test_account_creation_failure_rolls_back_the_account_and_code_claim(self):
+        code = self.send_code()
+        challenge = RegistrationEmailCode.objects.get(email=self.email)
+        with patch('accounts.views.Subscription.objects.create', side_effect=IntegrityError('simulated database failure')):
+            with self.assertLogs('django.request', level='ERROR'):
+                with self.assertRaises(IntegrityError):
+                    self.client.post('/register/', {**self.fields, 'code': code})
+        self.assertFalse(User.objects.filter(email=self.email).exists())
+        self.assertFalse(Profile.objects.filter(user__email=self.email).exists())
+        challenge.refresh_from_db()
+        self.assertTrue(challenge.digest)
+        self.assertRedirects(self.client.post('/register/', {**self.fields, 'code': code}), '/dashboard/', fetch_redirect_response=False)
 
     def test_missing_wrong_or_other_email_code_does_not_create_account(self):
         code = self.send_code()

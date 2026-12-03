@@ -47,12 +47,6 @@ def manifest_paths():
     }
 
 
-def retained_public_pages():
-    root = repo_root()
-    return [root / path for path in sorted(manifest_paths())
-            if path == '404.html' or (path.startswith('news/') and path.endswith('.html'))]
-
-
 def production_env(**overrides):
     env = {
         'OURONEX_ENV': 'production',
@@ -93,7 +87,10 @@ class ProductionConfigTests(SimpleTestCase):
         self.assertEqual(config['OURONEX_TRUSTED_PROXY_IPS'], ('127.0.0.1', '10.0.0.9'))
         self.assertEqual(config['OURONEX_AUTH_MAX_ATTEMPTS'], 3)
         self.assertEqual(config['OURONEX_AUTH_WINDOW_SECONDS'], 60)
-        self.assertEqual(config['OURONEX_AUTH_TOKEN_TTL_SECONDS'], 2592000)
+        self.assertEqual(config['OURONEX_AUTH_TOKEN_TTL_SECONDS'], 0)
+        self.assertEqual(config['OURONEX_WEB_LOGIN_MODE'], 'preview')
+        self.assertEqual(config['OURONEX_AUTH_PREVIEW_CODE_DIGEST'], '')
+        self.assertFalse(config['OURONEX_DESKTOP_LOGIN_ENABLED'])
         self.assertEqual(config['STATIC_URL'], '/static/')
         public_root = Path(project_settings.REPO_ROOT).parent / 'public'
         self.assertEqual(Path(config['STATIC_SITE_ROOT']), public_root)
@@ -128,9 +125,35 @@ class ProductionConfigTests(SimpleTestCase):
         self.assertEqual(config['OURONEX_TRUSTED_PROXY_IPS'], ('127.0.0.1', '::1'))
         self.assertEqual(config['OURONEX_AUTH_MAX_ATTEMPTS'], 10)
         self.assertEqual(config['OURONEX_AUTH_WINDOW_SECONDS'], 300)
-        self.assertEqual(config['OURONEX_AUTH_TOKEN_TTL_SECONDS'], 2592000)
+        self.assertEqual(config['OURONEX_AUTH_TOKEN_TTL_SECONDS'], 0)
+        self.assertEqual(config['OURONEX_WEB_LOGIN_MODE'], 'public')
+        self.assertTrue(config['OURONEX_DESKTOP_LOGIN_ENABLED'])
         self.assertEqual(config['STATIC_URL'], '/static/')
         self.assertEqual(Path(config['STATIC_SITE_ROOT']), Path(project_settings.REPO_ROOT))
+
+    def test_explicit_account_configuration(self):
+        config = project_settings.build_config(production_env(
+            OURONEX_WEB_LOGIN_MODE='public', OURONEX_DESKTOP_LOGIN_ENABLED='0',
+            OURONEX_AUTH_TOKEN_TTL_SECONDS='900',
+        ))
+        self.assertEqual(config['OURONEX_WEB_LOGIN_MODE'], 'public')
+        self.assertFalse(config['OURONEX_DESKTOP_LOGIN_ENABLED'])
+        self.assertEqual(config['OURONEX_AUTH_TOKEN_TTL_SECONDS'], 900)
+        local_preview = project_settings.build_config({'OURONEX_WEB_LOGIN_MODE': 'preview'})
+        self.assertFalse(local_preview['OURONEX_DESKTOP_LOGIN_ENABLED'])
+        preview_with_desktop = project_settings.build_config(production_env(OURONEX_DESKTOP_LOGIN_ENABLED='1'))
+        self.assertEqual(preview_with_desktop['OURONEX_WEB_LOGIN_MODE'], 'preview')
+        self.assertTrue(preview_with_desktop['OURONEX_DESKTOP_LOGIN_ENABLED'])
+
+    def test_invalid_account_configuration_is_rejected(self):
+        for name, value in (
+            ('OURONEX_WEB_LOGIN_MODE', 'disabled'),
+            ('OURONEX_DESKTOP_LOGIN_ENABLED', 'yes'),
+            ('OURONEX_AUTH_TOKEN_TTL_SECONDS', '-1'),
+            ('OURONEX_AUTH_TOKEN_TTL_SECONDS', '1.5'),
+        ):
+            with self.subTest(name=name, value=value), self.assertRaisesMessage(ImproperlyConfigured, name):
+                project_settings.build_config(production_env(**{name: value}))
 
     def test_unknown_environment_is_rejected(self):
         with self.assertRaises(ImproperlyConfigured):
@@ -307,7 +330,7 @@ class PublicSitePathTests(SimpleTestCase):
         self.public_site = importlib.import_module('backend.public_site')
 
     def test_normalize_accepts_manifest_style_paths(self):
-        for value in ('index.html', 'assets/site.css', 'news/sample-hong-kong-gba.html'):
+        for value in ('index.html', 'assets/site.css', 'workflow-stages/sida-demo.html'):
             with self.subTest(value=value):
                 self.assertEqual(self.public_site.normalize_public_path(value), value)
 
@@ -398,6 +421,9 @@ class PublicSitePageTests(TestCase):
         for path, content_type in (
             ('/index.html', 'text/html'),
             ('/terms.html', 'text/html'),
+            ('/privacy.html', 'text/html'),
+            ('/early-access.html', 'text/html'),
+            ('/404.html', 'text/html'),
             ('/assets/site.css', 'text/css'),
         ):
             with self.subTest(path=path):
@@ -433,6 +459,7 @@ class PublicSitePageTests(TestCase):
 
     def test_retired_pages_return_404(self):
         for page in (
+            'news', 'news/', 'news/sample-hong-kong-gba.html',
             'news.html', 'platform.html', 'pricing.html', 'business.html', 'about-us.html',
             'contact.html', 'contact/', 'arena.html', 'assets/i18n/arena.js',
         ):
@@ -501,8 +528,9 @@ class SitemapAndManifestIntegrityTests(SimpleTestCase):
             for element in root.iter()
             if element.tag.endswith('loc') and element.text and element.text.strip()
         ]
-        self.assertGreaterEqual(len(locations), 9)
-        self.assertIn('https://ouronex.com/', locations)
+        self.assertTrue({
+            'https://ouronex.com/', 'https://ouronex.com/terms.html', 'https://ouronex.com/privacy.html',
+        }.issubset(locations))
         allowed = manifest_paths()
         for location in locations:
             with self.subTest(location=location):
@@ -523,23 +551,19 @@ class SitemapAndManifestIntegrityTests(SimpleTestCase):
         self.assertEqual(retired, [])
         self.assertNotIn('arena.html', paths)
         self.assertNotIn('assets/i18n/arena.js', paths)
+        self.assertFalse(any(path.startswith('news/') for path in paths))
 
 
 class RetainedContactControlTests(SimpleTestCase):
-    def test_owned_public_pages_do_not_reference_the_retired_contact_url(self):
-        pages = retained_public_pages()
-        self.assertGreaterEqual(len(pages), 8)
-        for page in pages:
-            with self.subTest(page=page.name):
-                text = page.read_text(encoding='utf-8')
-                for marker in CONTACT_URL_MARKERS:
-                    self.assertNotIn(marker, text)
+    def test_404_does_not_reference_the_retired_contact_url(self):
+        text = (repo_root() / '404.html').read_text(encoding='utf-8')
+        for marker in CONTACT_URL_MARKERS:
+            self.assertNotIn(marker, text)
 
-    def test_waiting_list_controls_are_coming_soon_buttons(self):
-        for page in retained_public_pages():
-            text = page.read_text(encoding='utf-8')
-            with self.subTest(page=page.name):
-                self.assertGreaterEqual(
-                    text.count('data-coming-soon'), 1,
-                    'the page must ask through a coming-soon button',
-                )
+    def test_404_loads_every_asset_and_link_from_the_site_root(self):
+        # nginx serves 404.html for any missing URL, so relative paths would break.
+        text = (repo_root() / '404.html').read_text(encoding='utf-8')
+        for marker in ('href="assets/', 'src="assets/', 'href="index.html', 'href="terms.html'):
+            self.assertNotIn(marker, text)
+        self.assertIn('<script type="module" src="/assets/auth-bg.js"></script>', text)
+        self.assertIn('<link href="/assets/pages/auth/forms.css" rel="stylesheet"/>', text)

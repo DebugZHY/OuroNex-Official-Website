@@ -1,5 +1,6 @@
 import re
 from datetime import timedelta
+from unittest.mock import patch
 
 from django.contrib.auth.models import User
 from django.core import mail
@@ -48,8 +49,17 @@ class PasswordResetTests(TestCase):
         response = self.confirm(code, follow=True)
         self.assertRedirects(response, reverse('login'))
         self.assertContains(response, 'Password reset. You can now log in.')
-        self.assertFalse(self.client.login(username=self.user.username, password='OriginalTest-97!'))
-        self.assertTrue(self.client.login(username=self.user.username, password=self.new_password))
+        credentials = {'username': self.user.email.upper(), 'accept_terms': 'yes'}
+        self.assertContains(
+            self.client.post(reverse('login'), {**credentials, 'password': 'OriginalTest-97!'}),
+            'The password is incorrect.',
+        )
+        self.assertNotIn('_auth_user_id', self.client.session)
+        self.assertRedirects(
+            self.client.post(reverse('login'), {**credentials, 'password': self.new_password}),
+            reverse('dashboard'), fetch_redirect_response=False,
+        )
+        self.assertEqual(self.client.session['_auth_user_id'], str(self.user.pk))
         self.assertContains(self.confirm(code), FEEDBACK['invalid_code'])
         self.assertFalse(old_session.get(reverse('dashboard')).wsgi_request.user.is_authenticated)
         token.refresh_from_db()
@@ -62,6 +72,30 @@ class PasswordResetTests(TestCase):
         User.objects.create_user('duplicate', self.user.email.upper(), 'AnotherTest-47!')
         self.assertContains(self.send(), FEEDBACK['sent'])
         self.assertEqual(len(mail.outbox), 1)
+
+    def test_failed_first_delivery_allows_immediate_retry(self):
+        with patch('backend.mail.send_mail', return_value=0):
+            with self.assertLogs('backend.mail', level='WARNING'):
+                self.assertContains(self.send(), FEEDBACK['sent'])
+        self.assertFalse(PasswordResetCode.objects.filter(user=self.user).exists())
+        self.assertRedirects(self.confirm(self.sent_code()), reverse('login'))
+
+    def test_failed_resend_preserves_the_previous_code_and_attempt_count(self):
+        issued_at = timezone.now() - timedelta(seconds=61)
+        with patch('accounts.password_reset.timezone.now', return_value=issued_at):
+            code = self.sent_code()
+        wrong = '000000' if code != '000000' else '000001'
+        self.assertContains(self.confirm(wrong), FEEDBACK['invalid_code'])
+        previous = PasswordResetCode.objects.get(user=self.user)
+        with patch('backend.mail.send_mail', side_effect=OSError('simulated outage')):
+            with self.assertLogs('backend.mail', level='WARNING'):
+                self.assertContains(self.send(), FEEDBACK['sent'])
+        current = PasswordResetCode.objects.get(user=self.user)
+        self.assertEqual(
+            (current.digest, current.issued_at, current.attempts),
+            (previous.digest, previous.issued_at, previous.attempts),
+        )
+        self.assertRedirects(self.confirm(code), reverse('login'))
 
     def test_bad_attempts_lock_code_across_client_addresses(self):
         code = self.sent_code()

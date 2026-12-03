@@ -67,7 +67,7 @@ curl -sS -X POST https://your-ouro-nex.example/api/v1/auth/login/ \
 {
   "access_token": "<opaque bearer token>",
   "token_type": "Bearer",
-  "expires_in": 86400,
+  "expires_in": null,
   "user": { "uid": "<uid>", "username": "<username>", "email": "<email>", "phone": "", "plan": "Pro" }
 }
 ```

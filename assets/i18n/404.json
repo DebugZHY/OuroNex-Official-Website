@@ -4,15 +4,15 @@
     "zh-CN": "找不到页面 — OuroNex",
     "zh-TW": "找不到頁面 — OuroNex"
   },
-  "404.this-page-is-not-on-the-drawings.e18272": {
-    "en": "This page is not on the drawings.",
-    "zh-CN": "此页面不在图纸上。",
-    "zh-TW": "此頁面不在圖紙上。"
+  "404.page-not-found": {
+    "en": "Page not found",
+    "zh-CN": "页面不存在",
+    "zh-TW": "頁面不存在"
   },
-  "404.the-address-you-followed-does-not-matc.524235": {
-    "en": "The address you followed does not match anything we have built — it may have moved, or it may never have existed.",
-    "zh-CN": "您访问的地址与我们所构建的任何内容都不匹配——它可能已移动，也可能从未存在。",
-    "zh-TW": "您瀏覽的地址與我們所建立的任何內容都不相符——它可能已遷移，亦可能從未存在。"
+  "404.may-have-moved": {
+    "en": "The page may have moved or no longer exists.",
+    "zh-CN": "该页面可能已移动或不再存在。",
+    "zh-TW": "該頁面可能已移動或不再存在。"
   },
   "404.back-to-the-home-page.bc5fe1": {
     "en": "Back to the home page",

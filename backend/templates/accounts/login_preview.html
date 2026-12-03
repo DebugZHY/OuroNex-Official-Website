@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex"/>
+<title data-i18n="account-login.preview-title">Login preview — OuroNex</title>
+<link href="/assets/ouronex-mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="/assets/site.css" rel="stylesheet"/>
+<link href="/assets/pages/auth/forms.css" rel="stylesheet"/>
+<link href="/assets/i18n.css" rel="stylesheet"/>
+<script defer src="/assets/i18n/shared.js"></script>
+<script defer src="/assets/i18n/account-login.js"></script>
+<script defer src="/assets/i18n.js"></script>
+</head>
+<body class="auth-page login-preview" data-i18n-page="account-login">
+<main class="auth-main">
+{% include 'accounts/_auth_brand.html' %}
+<section class="card" aria-labelledby="preview-title">
+<h1 id="preview-title" data-i18n="account-login.preview-heading">Login preview</h1>
+{% if can_unlock %}
+{% if feedback == 'limited' %}
+<p class="error" role="alert" data-i18n="account-login.preview-limited">Too many attempts. Please try again later.</p>
+{% elif feedback == 'invalid' %}
+<p class="error" role="alert" data-i18n="account-login.preview-invalid">The preview code is incorrect.</p>
+{% endif %}
+<form method="post">
+{% csrf_token %}
+<input type="hidden" name="action" value="unlock-preview"/>
+<label for="preview-code" data-i18n="account-login.preview-code">Preview code</label>
+<input id="preview-code" name="preview_code" type="password" autocomplete="off" required/>
+<button type="submit" data-i18n="account-login.preview-continue">Continue</button>
+</form>
+{% else %}
+<p data-i18n="account-login.preview-unavailable">Account login is currently unavailable.</p>
+{% endif %}
+</section>
+{% include 'components/_language-switcher.html' %}
+</main>
+{% include 'accounts/_auth_copyright.html' %}
+</body>
+</html>

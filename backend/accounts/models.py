@@ -148,18 +148,18 @@ class AuthToken(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='auth_tokens')
     key_hash = models.CharField(max_length=64, unique=True)
     created_at = models.DateTimeField(auto_now_add=True)
-    expires_at = models.DateTimeField()
+    expires_at = models.DateTimeField(null=True, blank=True)
     last_used_at = models.DateTimeField(null=True, blank=True)
     revoked_at = models.DateTimeField(null=True, blank=True)
 
     @classmethod
     def issue(cls, user):
         raw_token = f"onx_{secrets.token_urlsafe(32)}"
-        ttl = timedelta(seconds=settings.OURONEX_AUTH_TOKEN_TTL_SECONDS)
+        ttl = settings.OURONEX_AUTH_TOKEN_TTL_SECONDS
         token = cls.objects.create(
             user=user,
             key_hash=hashlib.sha256(raw_token.encode()).hexdigest(),
-            expires_at=timezone.now() + ttl,
+            expires_at=timezone.now() + timedelta(seconds=ttl) if ttl else None,
         )
         return raw_token, token
 
@@ -168,8 +168,8 @@ class AuthToken(models.Model):
         key_hash = hashlib.sha256(raw_token.encode()).hexdigest()
         now = timezone.now()
         token = cls.objects.select_related('user').filter(
+            models.Q(expires_at__isnull=True) | models.Q(expires_at__gt=now),
             key_hash=key_hash,
-            expires_at__gt=now,
             revoked_at__isnull=True,
             user__is_active=True,
         ).first()

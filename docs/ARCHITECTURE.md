@@ -14,7 +14,7 @@ Django 公共路由 ──> package-manifest.json ──> 公开 HTML 与资源
 | 位置 | 职责 |
 | --- | --- |
 | `index.html` | 首页内容、栏目锚点和功能模块入口 |
-| `early-access.html`、`terms.html`、`privacy.html`、`404.html`、`news/` | 各自的内容与页面脚本入口 |
+| `early-access.html`、`terms.html`、`privacy.html`、`404.html` | 各自的内容与页面脚本入口 |
 | `assets/site.js` | 装配公共导航、页脚链接、显现效果和会话入口 |
 | `assets/shared/header.js` | 移动菜单、焦点恢复和阅读进度。页面可用 `data-site-scroll` 声明自己的滚动容器 |
 | `assets/shared/session-link.js` | 从 Django `/api/v1/auth/me/` 读取会话并渲染账号入口 |
@@ -27,7 +27,8 @@ Django 公共路由 ──> package-manifest.json ──> 公开 HTML 与资源
 | `assets/pages/home/scene-elements.js`、`sections.js` | DOM 元素分类、栏目查询和滚轮交互判定 |
 | `assets/pages/home/feature-tabs.js`、`application-tabs.js` | 功能页签切换动画、Solutions 同源 iframe 的页签接口 |
 | `assets/pages/home/section-resources.js`、`business-flow.js` | 按可见性加载嵌入页面、图片和企业流程图 |
-| `assets/pages/home/backgrounds.js`、`availability.js`、`carousel.js` | 首页背景布局、原生提示和可选轮播 |
+| `assets/pages/home/backgrounds.js`、`carousel.js` | 首页背景布局和可选轮播 |
+| `assets/shared/availability.js` | 首页和公共页共用的原生提示 |
 | `backend/templates/accounts/`、`assets/pages/auth/forms.css` | Django 表单、共用消息和样式。登录与注册各自管理字段和提交 |
 | `backend/templates/components/` | 语言开关和页脚社交按钮的源片段 |
 | `backend/accounts/`、`backend/backend/public_site.py` | 账号及 API 逻辑、公开发布清单的读取与文件服务 |

@@ -1,6 +1,6 @@
 # Website translation dictionaries
 
-The public site, news articles and Django account pages support English (`en`), Simplified Chinese (`zh-CN`) and Traditional Chinese (`zh-TW`). English remains the default. The selected language is stored locally in the browser under `ouronex.language`; switching does not reload the page or change URLs.
+The public site and Django account pages support English (`en`), Simplified Chinese (`zh-CN`) and Traditional Chinese (`zh-TW`). English remains the default. The selected language is stored locally in the browser under `ouronex.language`; switching does not reload the page or change URLs.
 
 ## Proofread existing content
 
@@ -8,7 +8,6 @@ Canonical dictionaries are the JSON files in `assets/i18n/`:
 
 - `shared.json`: shared header, navigation and footer text.
 - `home.json`, `business.json`, `platform.json`, and the other page-named files: static page content and SEO/accessibility strings.
-- `sample-*.json`: individual news articles.
 - `account-*.json`: Django account templates.
 - `dynamic.json`: server-rendered account messages, plan names, plan features and subscription states.
 

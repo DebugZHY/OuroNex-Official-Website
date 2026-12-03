@@ -14,6 +14,7 @@ DEFAULT_WINDOW_SECONDS = 300
 DEFAULT_TRUSTED_PROXY_IPS = ('127.0.0.1', '::1')
 KEY_PREFIX = 'ouronex:auth-throttle'
 
+PREVIEW_UNLOCK_SCOPE = 'preview-unlock'
 WEB_LOGIN_SCOPE = 'web-login'
 API_LOGIN_SCOPE = 'api-login'
 REGISTER_SCOPE = 'register'

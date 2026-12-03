@@ -210,8 +210,9 @@ class HomeFixtures(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.index = read_text(INDEX_HTML)
         pages = HOME_JS.parent / "pages" / "home"
+        shared = HOME_JS.parent / "shared"
         cls.home_js = "\n".join(read_text(path) for path in (
-            HOME_JS, pages / "availability.js", pages / "backgrounds.js", pages / "sections.js",
+            HOME_JS, shared / "availability.js", pages / "backgrounds.js", pages / "sections.js",
             HOME_JS.parent / "shared" / "backgrounds.js",
         ))
         cls.motion_js = read_text(MOTION_JS) if MOTION_JS.is_file() else ""

@@ -64,6 +64,18 @@ body.auth-page {
   backdrop-filter: blur(4px);
 }
 
+.login-preview {
+  background: radial-gradient(ellipse at 50% 38%, #1b3050 0%, var(--bg) 64%);
+}
+
+.login-preview .auth-main .card {
+  max-width: 420px;
+  background: rgba(13, 22, 35, .78);
+}
+
+.login-preview .card p:not(.error) { color: var(--muted); }
+.login-preview .card .error { margin-bottom: 16px; }
+
 .auth-copyright {
   padding: 0 16px 16px;
   color: var(--muted);
@@ -109,18 +121,21 @@ body.auth-page {
   .card .auth-error-dismiss:is(:hover, :focus-visible, :active) { color: LinkText; }
 }
 
-.auth-main .card form > button[type='submit']:focus-visible {
+.auth-main .card form > button[type='submit']:focus-visible,
+.auth-main .card .notfound-home:focus-visible {
   outline: 2px solid #a7ceff;
   outline-offset: 3px;
   box-shadow: 0 4px 20px #2563eb55;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .auth-main .card form > button[type='submit']:enabled {
+  .auth-main .card form > button[type='submit']:enabled,
+  .auth-main .card .notfound-home {
     transition: background-color 180ms ease, box-shadow 220ms ease, transform 160ms ease;
   }
 
-  .auth-main .card form > button[type='submit']:enabled:active {
+  .auth-main .card form > button[type='submit']:enabled:active,
+  .auth-main .card .notfound-home:active {
     transform: translateY(1px) scale(.99);
     box-shadow: inset 0 2px 8px #0b174c55;
   }
@@ -147,13 +162,15 @@ body.auth-page {
     .auth-main .card:hover::before { opacity: 1; }
   }
 
-  .auth-main .card form > button[type='submit']:enabled {
+  .auth-main .card form > button[type='submit']:enabled,
+  .auth-main .card .notfound-home {
     position: relative;
     isolation: isolate;
     overflow: hidden;
   }
 
-  .auth-main .card form > button[type='submit']:enabled::before {
+  .auth-main .card form > button[type='submit']:enabled::before,
+  .auth-main .card .notfound-home::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -163,12 +180,14 @@ body.auth-page {
     transform: translateX(-100%);
   }
 
-  .auth-main .card form > button[type='submit']:enabled:hover:not(:active) {
+  .auth-main .card form > button[type='submit']:enabled:hover:not(:active),
+  .auth-main .card .notfound-home:hover:not(:active) {
     transform: translateY(-1px);
     box-shadow: 0 6px 22px #2563eb66;
   }
 
-  .auth-main .card form > button[type='submit']:enabled:hover::before {
+  .auth-main .card form > button[type='submit']:enabled:hover::before,
+  .auth-main .card .notfound-home:hover::before {
     transform: translateX(100%);
     transition: transform 540ms ease-out;
   }

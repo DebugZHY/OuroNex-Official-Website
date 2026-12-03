@@ -1,6 +1,6 @@
 from django.contrib import admin
 from .early_access import notify_contact
-from .models import EarlyAccessRequest, Profile, Plan, Subscription, TokenUsage, TokenUsageRecord
+from .models import AuthToken, EarlyAccessRequest, Profile, Plan, Subscription, TokenUsage, TokenUsageRecord
 
 
 @admin.register(EarlyAccessRequest)
@@ -51,3 +51,21 @@ class TokenUsageRecordAdmin(admin.ModelAdmin):
     list_filter = ['day', 'model', 'source']
     search_fields = ['user__username', 'session_id', 'title']
     readonly_fields = ['created_at', 'updated_at']
+
+
+@admin.register(AuthToken)
+class AuthTokenAdmin(admin.ModelAdmin):
+    list_display = ['id', 'user', 'created_at', 'expires_at', 'last_used_at', 'revoked_at']
+    search_fields = ['user__username', 'user__email']
+    fields = ['user', 'created_at', 'expires_at', 'last_used_at', 'revoked_at']
+    readonly_fields = ['user', 'created_at', 'last_used_at', 'revoked_at']
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def save_model(self, request, obj, form, change):
+        # Preserve revocation and usage timestamps written by concurrent API requests.
+        obj.save(update_fields=['expires_at'])

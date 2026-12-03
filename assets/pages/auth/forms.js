@@ -87,7 +87,6 @@ if (passwordForm) {
 
   const { password, username, email, code, csrfmiddlewaretoken } = passwordForm.elements;
   const confirmation = passwordForm.elements.confirmation || passwordForm.elements.password2;
-  const submit = passwordForm.querySelector('button[type="submit"]:not([value="send"])');
   const policyFields = [password, username, email, passwordForm.hasAttribute('data-password-reset') ? code : null].filter(Boolean);
   let check;
   let confirmationTouched = false;
@@ -120,33 +119,24 @@ if (passwordForm) {
     return data;
   }
 
-  function syncSubmit() {
-    const matches = Boolean(password.value) && password.value === confirmation.value;
-    submit.disabled = !matches || !check?.approved || check.key !== checkData().toString();
-    return matches;
-  }
-
   async function validatePassword() {
     if (!password.value) return;
     const data = checkData();
     const key = data.toString();
     if (check?.key === key) return;
-    const pending = { key, approved: false };
+    const pending = { key };
     check = pending;
-    syncSubmit();
     try {
       const response = await fetch(passwordForm.getAttribute('action') || window.location.pathname, { method: 'POST', body: data, cache: 'no-store' });
       if (!response.ok) throw new Error('Password check failed');
       const result = await response.json();
       if (check !== pending || key !== checkData().toString()) return;
-      pending.approved = result.approved;
       showErrors(passwordFeedback, result.errors);
     } catch {
       if (check !== pending) return;
       check = undefined;
       showErrors(passwordFeedback, ['Could not check the password. Try again.']);
     }
-    syncSubmit();
   }
 
   passwordForm.addEventListener('input', event => {
@@ -155,13 +145,12 @@ if (passwordForm) {
       if (passwordFeedback.childElementCount) showErrors(passwordFeedback, []);
     }
     if (event.target === confirmation && confirmationFeedback.childElementCount) showErrors(confirmationFeedback, []);
-    syncSubmit();
   });
 
   passwordForm.addEventListener('focusout', event => {
     if (event.target === confirmation) confirmationTouched = true;
     if (confirmationTouched && (event.target === password || event.target === confirmation)) {
-      const mismatch = confirmation.value && !syncSubmit();
+      const mismatch = confirmation.value && password.value !== confirmation.value;
       showErrors(confirmationFeedback, mismatch ? ['Passwords do not match.'] : []);
     }
     if (event.relatedTarget?.matches('button[value="send"]')) return;
@@ -169,8 +158,10 @@ if (passwordForm) {
   });
 
   passwordForm.addEventListener('submit', event => {
-    syncSubmit();
-    if (event.submitter?.value !== 'send' && submit.disabled) event.preventDefault();
+    if (event.submitter?.value === 'send' || password.value === confirmation.value) return;
+    event.preventDefault();
+    confirmationTouched = true;
+    showErrors(confirmationFeedback, ['Passwords do not match.']);
+    confirmation.focus();
   });
-  syncSubmit();
 }

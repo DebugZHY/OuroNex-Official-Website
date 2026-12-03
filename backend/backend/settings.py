@@ -11,6 +11,8 @@ from urllib.parse import urlsplit
 from uuid import UUID
 
 from django.core.exceptions import ImproperlyConfigured
+from django.utils.crypto import salted_hmac
+from django.views.decorators.debug import sensitive_variables
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = BASE_DIR.parent
@@ -167,6 +169,7 @@ def _database_path(environ, production):
     return path
 
 
+@sensitive_variables('env', 'environ', 'secret_key', 'preview_code')
 def build_config(environ=None):
     """Build the environment-dependent settings.
 
@@ -203,7 +206,14 @@ def build_config(environ=None):
     proxies = _parse_proxy_ips(_env_value(env, 'OURONEX_TRUSTED_PROXY_IPS', '127.0.0.1,::1'))
     auth_attempts = _positive_int(env, 'OURONEX_AUTH_MAX_ATTEMPTS', 10)
     auth_window = _positive_int(env, 'OURONEX_AUTH_WINDOW_SECONDS', 300)
-    token_ttl = _positive_int(env, 'OURONEX_AUTH_TOKEN_TTL_SECONDS', 2592000)
+    token_ttl = _nonnegative_int(env, 'OURONEX_AUTH_TOKEN_TTL_SECONDS', 0)
+    login_mode = _env_value(env, 'OURONEX_WEB_LOGIN_MODE', 'preview' if production else 'public')
+    if login_mode not in ('preview', 'public'):
+        raise ImproperlyConfigured('OURONEX_WEB_LOGIN_MODE must be preview or public.')
+    preview_code = env.get('OURONEX_LOGIN_PREVIEW_CODE', '')
+    desktop_login = _env_value(env, 'OURONEX_DESKTOP_LOGIN_ENABLED', '0' if login_mode == 'preview' else '1')
+    if desktop_login not in ('0', '1'):
+        raise ImproperlyConfigured('OURONEX_DESKTOP_LOGIN_ENABLED must be 0 or 1.')
 
     return {
         'OURONEX_ENV': mode,
@@ -225,6 +235,12 @@ def build_config(environ=None):
         'OURONEX_AUTH_MAX_ATTEMPTS': auth_attempts,
         'OURONEX_AUTH_WINDOW_SECONDS': auth_window,
         'OURONEX_AUTH_TOKEN_TTL_SECONDS': token_ttl,
+        'OURONEX_WEB_LOGIN_MODE': login_mode,
+        'OURONEX_AUTH_PREVIEW_CODE_DIGEST': (
+            salted_hmac('accounts.preview.code', preview_code, secret=secret_key, algorithm='sha256').hexdigest()
+            if preview_code.strip() else ''
+        ),
+        'OURONEX_DESKTOP_LOGIN_ENABLED': desktop_login == '1',
         'STATIC_URL': STATIC_URL,
         'STATIC_ROOT': STATIC_ROOT,
         'STATICFILES_DIRS': STATICFILES_DIRS,
@@ -242,40 +258,92 @@ def build_config(environ=None):
     }
 
 
+def build_email_config(env, *, development):
+    mode = _env_value(env, 'OURONEX_SMTP_AUTH', 'smtp').lower()
+    if mode not in ('smtp', 'microsoft-oauth'):
+        raise ImproperlyConfigured('OURONEX_SMTP_AUTH must be smtp or microsoft-oauth.')
+
+    def required_for_mail(name):
+        value = _env_value(env, name)
+        if not value:
+            raise ImproperlyConfigured(f'{name} is required for the configured mail transport.')
+        return value
+
+    file_path = _env_value(env, 'OURONEX_DEV_EMAIL_FILE_PATH')
+    if file_path and not development:
+        raise ImproperlyConfigured('OURONEX_DEV_EMAIL_FILE_PATH is only supported in development.')
+    options = {
+        'EMAIL_BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        'EMAIL_HOST': '',
+        'DEFAULT_FROM_EMAIL': _env_value(env, 'OURONEX_EMAIL_FROM', ''),
+        'EMAIL_TIMEOUT': 10,
+    }
+    smtp_requested = mode == 'microsoft-oauth' or any(_env_value(env, name) for name in (
+        'OURONEX_SMTP_AUTH', 'OURONEX_SMTP_HOST', 'OURONEX_SMTP_PORT', 'OURONEX_SMTP_SECURITY',
+        'OURONEX_SMTP_USER', 'OURONEX_SMTP_PASSWORD', 'OURONEX_SMTP_TENANT_ID',
+        'OURONEX_SMTP_CLIENT_ID', 'OURONEX_SMTP_CLIENT_SECRET',
+    ))
+    if development and (file_path or not smtp_requested):
+        return {
+            **options,
+            'EMAIL_BACKEND': 'django.core.mail.backends.filebased.EmailBackend',
+            'EMAIL_FILE_PATH': (
+                Path(file_path).expanduser() if file_path else REPO_ROOT / 'outbox' / 'development-mail'
+            ),
+            'DEFAULT_FROM_EMAIL': options['DEFAULT_FROM_EMAIL'] or 'no-reply@example.invalid',
+        }
+    if not smtp_requested and not options['DEFAULT_FROM_EMAIL']:
+        return options  # The site can serve pages while account email is disabled.
+
+    options['DEFAULT_FROM_EMAIL'] = required_for_mail('OURONEX_EMAIL_FROM')
+    if mode == 'microsoft-oauth':
+        try:
+            tenant_id = str(UUID(required_for_mail('OURONEX_SMTP_TENANT_ID')))
+            client_id = str(UUID(required_for_mail('OURONEX_SMTP_CLIENT_ID')))
+        except ValueError:
+            raise ImproperlyConfigured('Microsoft SMTP OAuth tenant and client IDs must be UUIDs.') from None
+        return {
+            **options,
+            'EMAIL_BACKEND': 'backend.mail.MicrosoftOAuthEmailBackend',
+            'EMAIL_HOST': 'smtp.office365.com',
+            'EMAIL_PORT': 587,
+            'EMAIL_USE_TLS': True,
+            'EMAIL_USE_SSL': False,
+            'EMAIL_HOST_USER': required_for_mail('OURONEX_SMTP_USER'),
+            'OURONEX_SMTP_TENANT_ID': tenant_id,
+            'OURONEX_SMTP_CLIENT_ID': client_id,
+            'OURONEX_SMTP_CLIENT_SECRET': required_for_mail('OURONEX_SMTP_CLIENT_SECRET'),
+        }
+
+    if any(_env_value(env, name) for name in (
+        'OURONEX_SMTP_TENANT_ID', 'OURONEX_SMTP_CLIENT_ID', 'OURONEX_SMTP_CLIENT_SECRET',
+    )):
+        raise ImproperlyConfigured('Microsoft SMTP OAuth credentials require OURONEX_SMTP_AUTH=microsoft-oauth.')
+    host = required_for_mail('OURONEX_SMTP_HOST')
+    username = _env_value(env, 'OURONEX_SMTP_USER', '')
+    password = env.get('OURONEX_SMTP_PASSWORD', '')
+    if bool(username) != bool(password.strip()):
+        raise ImproperlyConfigured('Set both OURONEX_SMTP_USER and OURONEX_SMTP_PASSWORD, or omit both for a relay.')
+    security = _env_value(env, 'OURONEX_SMTP_SECURITY', 'starttls').lower()
+    if security not in ('starttls', 'ssl'):
+        raise ImproperlyConfigured('OURONEX_SMTP_SECURITY must be starttls or ssl.')
+    port = _positive_int(env, 'OURONEX_SMTP_PORT', 465 if security == 'ssl' else 587)
+    if port > 65535:
+        raise ImproperlyConfigured('OURONEX_SMTP_PORT must be between 1 and 65535.')
+    return {
+        **options,
+        'EMAIL_HOST': host,
+        'EMAIL_HOST_USER': username,
+        'EMAIL_HOST_PASSWORD': password if username else '',
+        'EMAIL_PORT': port,
+        'EMAIL_USE_TLS': security == 'starttls',
+        'EMAIL_USE_SSL': security == 'ssl',
+    }
+
+
 CONFIG = build_config()
 globals().update(CONFIG)
-
-EMAIL_HOST = _env_value(os.environ, 'OURONEX_SMTP_HOST', '')
-EMAIL_HOST_USER = _env_value(os.environ, 'OURONEX_SMTP_USER', '')
-EMAIL_HOST_PASSWORD = os.environ.get('OURONEX_SMTP_PASSWORD', '')
-DEFAULT_FROM_EMAIL = _env_value(os.environ, 'OURONEX_EMAIL_FROM', '')
-EMAIL_TIMEOUT = 10
-if EMAIL_HOST:
-    email_security = _env_value(os.environ, 'OURONEX_SMTP_SECURITY', 'starttls').lower()
-    if email_security not in ('starttls', 'ssl'):
-        raise ImproperlyConfigured('OURONEX_SMTP_SECURITY must be starttls or ssl.')
-    EMAIL_USE_TLS = email_security == 'starttls'
-    EMAIL_USE_SSL = email_security == 'ssl'
-    EMAIL_PORT = _positive_int(os.environ, 'OURONEX_SMTP_PORT', 465 if EMAIL_USE_SSL else 587)
-
-if CONFIG['DEBUG'] and (email_file_path := _env_value(os.environ, 'OURONEX_DEV_EMAIL_FILE_PATH')):
-    EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
-    EMAIL_FILE_PATH = email_file_path
-    DEFAULT_FROM_EMAIL = DEFAULT_FROM_EMAIL or 'no-reply@example.invalid'
-elif _env_value(os.environ, 'OURONEX_SMTP_AUTH') == 'microsoft-oauth':
-    EMAIL_BACKEND = 'backend.mail.MicrosoftOAuthEmailBackend'
-    try:
-        OURONEX_SMTP_TENANT_ID = str(UUID(_required(os.environ, 'OURONEX_SMTP_TENANT_ID')))
-        OURONEX_SMTP_CLIENT_ID = str(UUID(_required(os.environ, 'OURONEX_SMTP_CLIENT_ID')))
-    except ValueError:
-        raise ImproperlyConfigured('Microsoft SMTP OAuth tenant and client IDs must be UUIDs.') from None
-    OURONEX_SMTP_CLIENT_SECRET = _required(os.environ, 'OURONEX_SMTP_CLIENT_SECRET')
-    EMAIL_HOST_USER = _required(os.environ, 'OURONEX_SMTP_USER')
-    DEFAULT_FROM_EMAIL = _required(os.environ, 'OURONEX_EMAIL_FROM')
-    EMAIL_HOST = 'smtp.office365.com'
-    EMAIL_PORT = 587
-    EMAIL_USE_TLS = True
-    EMAIL_USE_SSL = False
+globals().update(build_email_config(os.environ, development=CONFIG['DEBUG']))
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -288,6 +356,7 @@ INSTALLED_APPS = [
 ]
 
 ROOT_URLCONF = 'backend.urls'
+DEFAULT_EXCEPTION_REPORTER_FILTER = 'accounts.login_preview.PreviewExceptionReporterFilter'
 
 TEMPLATES = [
     {

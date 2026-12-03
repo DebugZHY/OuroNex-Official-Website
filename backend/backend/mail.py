@@ -1,12 +1,36 @@
 """Microsoft Exchange Online SMTP authentication for unattended mail delivery."""
 
 import json
+import logging
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
 from django.conf import settings
+from django.core.mail import send_mail
 from django.core.mail.backends.smtp import EmailBackend
 from django.views.decorators.debug import sensitive_variables
+
+
+LOGGER = logging.getLogger(__name__)
+SMTP_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+
+
+def account_email_available():
+    return bool(settings.DEFAULT_FROM_EMAIL and (
+        settings.EMAIL_BACKEND != SMTP_BACKEND or settings.EMAIL_HOST
+    ))
+
+
+@sensitive_variables('body', 'recipient')
+def deliver_account_email(subject, body, recipient):
+    try:
+        if send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, [recipient]) == 1:
+            return True
+    except (OSError, ValueError) as error:
+        LOGGER.warning('Account email delivery failed (%s): %s.', type(error).__name__, subject)
+    else:
+        LOGGER.warning('Account email transport did not accept the message: %s.', subject)
+    return False
 
 
 @sensitive_variables()

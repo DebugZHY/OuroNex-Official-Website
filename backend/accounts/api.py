@@ -1,7 +1,9 @@
 import json
+import math
 import re
 from datetime import date
 
+from django.conf import settings
 from django.contrib.auth import authenticate
 from django.http import JsonResponse
 from django.utils import timezone
@@ -39,6 +41,8 @@ def serialize_user(user):
 def login(request):
     if request.method != 'POST':
         return api_error('method_not_allowed', 'Use POST for this endpoint.', 405)
+    if not settings.OURONEX_DESKTOP_LOGIN_ENABLED:
+        return api_error('desktop_login_disabled', 'Desktop login is currently unavailable.', 403)
     try:
         payload = json.loads(request.body)
     except (json.JSONDecodeError, UnicodeDecodeError):
@@ -63,10 +67,13 @@ def login(request):
         return api_error('invalid_credentials', 'Invalid username or password.', 401)
     security.clear_login_success(security.API_LOGIN_SCOPE, request, username)
     raw_token, token = AuthToken.issue(user)
+    expires_in = None
+    if token.expires_at is not None:
+        expires_in = max(0, math.ceil((token.expires_at - timezone.now()).total_seconds()))
     return JsonResponse({
         'access_token': raw_token,
         'token_type': 'Bearer',
-        'expires_in': max(0, int((token.expires_at - timezone.now()).total_seconds())),
+        'expires_in': expires_in,
         'user': serialize_user(user),
     })
 

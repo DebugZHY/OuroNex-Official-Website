@@ -38,7 +38,7 @@ Success: `200 OK`
 {
   "access_token": "<opaque bearer token>",
   "token_type": "Bearer",
-  "expires_in": 86400,
+  "expires_in": null,
   "user": {
     "uid": "<uid>",
     "username": "<username>",
@@ -53,7 +53,7 @@ Success: `200 OK`
 |---|---|---|
 | `access_token` | string | Send it as `Authorization: Bearer <access_token>`. |
 | `token_type` | string | Always `Bearer`. |
-| `expires_in` | integer | Seconds until the token expires. |
+| `expires_in` | integer or null | Remaining seconds for a token with a deadline, or `null` when it has no expiry (the default). |
 | `user` | object | `uid`, `username`, `email`, `phone`, `plan`; `plan` is `null` without an active subscription. |
 
 Errors:

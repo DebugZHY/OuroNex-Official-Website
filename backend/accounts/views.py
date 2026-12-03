@@ -13,10 +13,13 @@ from django.db import IntegrityError, models, transaction
 from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_post_parameters, sensitive_variables
 from django.views.decorators.http import require_GET, require_POST
+
+from backend.mail import account_email_available
+
 from . import registration_email, security
 from .admin_access import ADMIN_SESSION_KEY, has_admin_session
+from .login_preview import UNLOCK_ACTION, lock_screen, preview_required, require_preview_unlock
 from .models import Profile, Plan, Subscription, TokenUsage
-from .password_reset import email_available
 
 LOGIN_REDIRECT_NAME = 'dashboard'
 AVATAR_MAX_BYTES = 2 * 1024 * 1024
@@ -96,7 +99,7 @@ def send_registration_email(request, email):
     security.record_failure(scope, request)
     if not valid_registration_email(email):
         messages.error(request, 'Enter a valid email address.')
-    elif not email_available():
+    elif not account_email_available():
         messages.error(request, registration_email.MAIL_UNAVAILABLE)
     else:
         expires_at = registration_email.send_registration_code(email)
@@ -126,6 +129,7 @@ def create_registered_account(username, email, phone, password):
 @never_cache
 @sensitive_post_parameters('password', 'password2', 'code')
 @sensitive_variables('password', 'password2', 'code')
+@require_preview_unlock
 def register(request):
     if request.method == 'POST':
         fields = registration_fields(request)
@@ -200,6 +204,8 @@ def resolve_login_account(identifier):
     return matches[0] if len(matches) == 1 else None
 
 
+@never_cache
+@sensitive_post_parameters('password', 'preview_code')
 def login_view(request):
     if request.user.is_authenticated:
         if has_admin_session(request):
@@ -207,7 +213,12 @@ def login_view(request):
         if not request.user.is_staff:
             return redirect(LOGIN_REDIRECT_NAME)
 
+    if preview_required(request):
+        return lock_screen(request)
+
     if request.method == 'POST':
+        if request.POST.get('action') == UNLOCK_ACTION:
+            return redirect(request.get_full_path())
         identifier = request.POST.get('username', '').strip()
         password = request.POST.get('password', '')
         if request.POST.get('accept_terms') != 'yes':
@@ -273,9 +284,8 @@ def token_usage(request):
     return render(request, 'accounts/token_usage.html', {'subscription': subscription, 'profile': profile})
 
 
-def account_overview(user):
+def account_overview(user, profile):
     """Build the account context: profile, active subscription and token total."""
-    profile = user.profile
     subscription = user.subscriptions.filter(status='active').select_related('plan').first()
     token_usage = user.token_usages.aggregate(total=models.Sum('tokens_used'))['total'] or 0
     return {
@@ -340,7 +350,7 @@ def avatar_view(request):
 
 @login_required
 def profile_view(request):
-    profile = request.user.profile
+    profile, _ = Profile.objects.get_or_create(user=request.user)
     if request.method == 'POST':
         if request.POST.get('action') == 'avatar':
             return store_avatar(request, profile)
@@ -369,7 +379,7 @@ def profile_view(request):
 
         return redirect('profile')
 
-    return render(request, 'accounts/profile.html', account_overview(request.user))
+    return render(request, 'accounts/profile.html', account_overview(request.user, profile))
 
 
 @login_required

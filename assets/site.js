@@ -2,7 +2,7 @@
 import { initHeader } from './shared/header.js';
 import { initReveal } from './shared/reveal.js';
 import { loadSignedInUser } from './shared/session-link.js';
-import { handleComingSoon } from './pages/home/availability.js';
+import { handleComingSoon } from './shared/availability.js';
 
 initHeader();
 if (document.body.classList.contains('legal-page')) {

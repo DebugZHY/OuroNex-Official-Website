@@ -65,6 +65,29 @@ class DashboardCompatibilityTests(ProfileTestBase):
         self.assertEqual(response.status_code, 302)
         self.assertEqual(response['Location'], '/profile/')
 
+    def test_login_creates_missing_profile_and_existing_edit_flow_saves_it(self):
+        self.client.logout()
+        imported = User.objects.create_user(
+            username='imported-user', email='imported@example.invalid', password=self.password,
+        )
+        self.assertFalse(Profile.objects.filter(user=imported).exists())
+
+        response = self.client.post('/login/', {
+            'username': imported.email, 'password': self.password, 'accept_terms': 'yes',
+        }, follow=True)
+        self.assertEqual(response.redirect_chain, [('/dashboard/', 302), ('/profile/', 302)])
+        self.assertEqual(response.status_code, 200)
+        profile = Profile.objects.get(user=imported)
+        self.assertEqual(response.context['profile'], profile)
+        self.assertFalse(profile.email_verified)
+
+        response = self.client.post('/profile/', {
+            'username': imported.username, 'email': imported.email, 'phone': '+852 9999 0000',
+        })
+        self.assertRedirects(response, '/profile/')
+        profile.refresh_from_db()
+        self.assertEqual(profile.phone, '+852 9999 0000')
+
     def test_dashboard_requires_login(self):
         self.client.logout()
         response = self.client.get('/dashboard/')

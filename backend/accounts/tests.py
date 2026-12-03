@@ -6,7 +6,7 @@ from pathlib import Path
 
 from django.conf import settings
 from django.contrib.auth.models import User
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.utils import timezone
 
 from backend.public_site import load_public_paths
@@ -38,7 +38,7 @@ class AuthApiTests(TestCase):
         self.assertEqual(response.status_code, 200)
         body = response.json()
         self.assertEqual(body['token_type'], 'Bearer')
-        self.assertGreater(body['expires_in'], 0)
+        self.assertIsNone(body['expires_in'])
         self.assertTrue(body['access_token'])
         self.assertEqual(body['user'], {
             'uid': self.profile.uid,
@@ -51,6 +51,24 @@ class AuthApiTests(TestCase):
         stored_token = AuthToken.objects.get(user=self.user)
         self.assertNotEqual(stored_token.key_hash, body['access_token'])
         self.assertNotIn(body['access_token'], stored_token.key_hash)
+        self.assertIsNone(stored_token.expires_at)
+
+    def test_lifetime_setting_applies_only_to_new_tokens(self):
+        raw_token, permanent = AuthToken.issue(self.user)
+        start = timezone.now()
+        with override_settings(OURONEX_AUTH_TOKEN_TTL_SECONDS=60):
+            response = self.post_json('/api/v1/auth/login/', {
+                'username': self.user.username, 'password': self.password,
+            })
+            self.assertEqual(response.status_code, 200)
+            self.assertGreater(response.json()['expires_in'], 0)
+            self.assertLessEqual(response.json()['expires_in'], 60)
+            self.assertEqual(AuthToken.verify(raw_token).pk, permanent.pk)
+        finite = AuthToken.verify(response.json()['access_token'])
+        self.assertGreaterEqual(finite.expires_at, start + timedelta(seconds=60))
+        self.assertLessEqual(finite.expires_at, timezone.now() + timedelta(seconds=60))
+        permanent.refresh_from_db()
+        self.assertIsNone(permanent.expires_at)
 
     def test_login_rejects_invalid_credentials(self):
         response = self.post_json('/api/v1/auth/login/', {
